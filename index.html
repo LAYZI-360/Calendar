@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <title>Рабочий календарь</title>
 <style>
@@ -75,6 +75,7 @@ input{font:inherit;background:var(--bg);color:var(--fg);border:1px solid var(--l
 .sr{display:grid;grid-template-columns:38px 1fr auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:14px;cursor:pointer}.sr small{display:block;font-size:11px}.bar{height:8px;border-radius:4px;background:var(--red);min-width:2px}.up{color:#30d158}.dw{color:#ff453a}
 #dr p[data-a]{cursor:pointer}
 #pv{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;z-index:9;padding:16px}#pv.on{display:flex}#pv img{max-width:100%;max-height:75vh;border-radius:12px}#pv p{color:#fff}
+html,body{overscroll-behavior:none;overflow-x:hidden;touch-action:pan-y;-webkit-text-size-adjust:100%}body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input{-webkit-user-select:text;user-select:text}
 </style></head><body>
 <div id="app"></div><div id="sheet"></div>
 <div id="dr"><div><p class="a" data-a="cal">Рабочий календарь</p><p data-a="stats">Статистика</p><p class="m">Скоро: заметки</p></div></div><div id="pv"></div>
@@ -242,6 +243,8 @@ const pput=(k,v)=>pdo('readwrite',s=>s.put(v,k)),pget=k=>pdo('readonly',s=>s.get
 const shrink=f=>new Promise((ok,no)=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const z=Math.min(1,1280/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*z);c.height=Math.round(im.height*z);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?ok(b):no(),'image/jpeg',.72)};im.onerror=no;im.src=u});
 async function purge(){try{const lim=Date.now()-183*864e5;let ch=0;for(const k in S.d){const x=S.d[k];if(x.p===true||(x.p&&x.p<lim)){delete x.p;pdel(k);ch=1}}for(const k of await pkeys())if(!S.d[k]||!S.d[k].p)pdel(k);if(ch){save();render()}}catch(e){}}
 if(tg){tg.ready();tg.expand();const th=()=>{document.documentElement.dataset.theme=tg.colorScheme};th();tg.onEvent('themeChanged',th);if(tg.isVersionAtLeast('7.7'))tg.disableVerticalSwipes();if(tg.isVersionAtLeast('6.1')){tg.BackButton.onClick(()=>{S.v='m';render()});document.addEventListener('click',e=>{if(e.target.closest('[data-a]'))tg.HapticFeedback.selectionChanged()})}}
+['gesturestart','gesturechange','gestureend'].forEach(n=>document.addEventListener(n,e=>e.preventDefault()));
+document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
 render();
 cloudLoad(st=>{cok=st==='empty'||st==='loaded';render();purge();if(cok)persist()});
 </script></body></html>
