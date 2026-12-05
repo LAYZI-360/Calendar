@@ -63,7 +63,7 @@ input{font:inherit;background:var(--bg);color:var(--fg);border:1px solid var(--l
 .mg{display:grid;grid-template-columns:repeat(7,1fr);font-size:9px;text-align:center;row-gap:3px}
 .mg .t{background:var(--red);color:#fff;border-radius:50%}.mg .w{color:var(--mut)}.mm{cursor:pointer}
 #sheet{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-radius:20px 20px 0 0;padding:14px 16px calc(14px + env(safe-area-inset-bottom,0px));transform:translateY(110%);transition:transform .25s;box-shadow:0 -4px 20px rgba(0,0,0,.25);max-width:480px;margin:0 auto}
-#sheet.on{transform:none}
+#sheet.on{transform:none}#sheet{max-height:78vh;overflow-y:auto}.sh2{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;font-size:14px;color:var(--mut)}.ctl{display:flex;align-items:center;gap:8px}.ctl .ti{width:76px}.sh2 b{color:var(--fg);font-size:16px}
 .dots{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;min-height:34px}
 .dots button{width:34px;height:34px;border-radius:50%;padding:0}.dots button.on{outline:3px solid var(--mut);outline-offset:2px}
 .sx{display:flex;gap:8px;margin-top:12px;align-items:center;justify-content:center;font-size:13px;color:var(--mut)}
@@ -108,7 +108,7 @@ const tm=n=>{n%=1440;const h=Math.floor(n/60),m=n%60;return String(h).padStart(2
 const sch=o=>[o.s??480,o.e??1020];
 const win=(x,o)=>{const[s,e]=sch(o);return[x.f??s,x.t??e]};
 const pay=(x,o)=>{const[s,e]=sch(o),[a,b]=win(x,o);if(o.u==='p')return Math.round(o.r*(x.q||0));if(o.u==='%')return Math.round((x.q||0)*o.r/100);if(o.u==='c'||e<=s)return 0;const w=Math.max(0,b-a);if(o.u==='h')return Math.ceil(o.r*w/60);if(w===e-s)return o.r;return Math.round(o.r*w/(e-s)/50)*50};
-const dp=(x,o)=>(x.m!=null?x.m:pay(x,o))+(x.bp||0)-(x.bm||0);
+const dp=(x,o)=>(o.u==='c'?(x.m||0):pay(x,o))+(x.bp||0)-(x.bm||0);
 const money=n=>{n=Math.round(n);return n>=1000&&n%100==0?+(n/1000).toFixed(1)+'к':String(n)};
 const bts=(o,i)=>{const t=S.st[o.id];return t?'<button class="gb" data-a="'+(t==='del'?'delok':'save')+'" data-i="'+i+'">✓</button><button class="rb" data-a="cancel" data-i="'+i+'">✕</button>':'<button class="sb" data-a="exp" data-i="'+i+'">'+(S.open[o.id]?'▴':'▾')+'</button><button class="sb" data-a="delq" data-i="'+i+'"'+(o.done?' disabled':'')+'>🗑</button>'};
 const advBts=(o,i)=>S.adv[o.id]==='edit'?'<button class="gb" data-a="advok" data-i="'+i+'">✓</button><button class="rb" data-a="advno" data-i="'+i+'">✕</button>':'';
@@ -138,7 +138,8 @@ function dataView(){return'<div class="top" style="justify-content:space-between
 +'<div class="leg dg"><h4>Для чего это нужно</h4><p style="margin:0;font-size:14px;line-height:1.4">Резервная копия — это снимок всех твоих работ, дней, сумм и заметок к дням. Сохрани её, если меняешь бота или адрес приложения, боишься случайно удалить данные или хочешь перенести их на другой телефон. Фото в копию не входят.</p></div>'
 +'<div class="leg dg"><h4>Сохранить копию</h4><button data-a="expcopy">Скопировать данные</button><button data-a="expfile">Скачать файл</button><p class="hn">Лучше всего вставить скопированный текст в «Избранное» Telegram: так он не потеряется.</p></div>'
 +'<div class="leg dg"><h4>Загрузить копию</h4><textarea id="imp" class="ta" placeholder="Вставь сюда скопированные данные"></textarea><button data-a="impgo">Загрузить из текста</button><label><input type="file" accept=".json,.txt,application/json" data-a="impfile" hidden><button style="pointer-events:none">Выбрать файл</button></label><p class="hn">Загрузка заменит текущие данные на этом устройстве. Сначала сохрани копию.</p></div><p id="dmsg" style="margin:10px 4px;font-size:13px"></p>'}
-function after(){const am={cal:S.v==='m'||S.v==='y',stats:S.v==='s',data:S.v==='d'};document.querySelectorAll('#dr p[data-a]').forEach(p=>p.classList.toggle('a',!!am[p.dataset.a]));if(tg&&tg.isVersionAtLeast('6.1'))S.v==='m'?tg.BackButton.hide():tg.BackButton.show()}
+function upDT(){const e=$('#dt');if(!e||!S.sel)return;const x=S.d[dk(S.sel)]||{},o=MO(S.y,S.m).o.find(q=>q.id===x.o);if(o)e.textContent=fmt(dp(x,o))+' ₽'}
+function after(){upDT();const am={cal:S.v==='m'||S.v==='y',stats:S.v==='s',data:S.v==='d'};document.querySelectorAll('#dr p[data-a]').forEach(p=>p.classList.toggle('a',!!am[p.dataset.a]));if(tg&&tg.isVersionAtLeast('6.1'))S.v==='m'?tg.BackButton.hide():tg.BackButton.show()}
 function render(){render0();after()}
 function render0(){
  const y=S.y,m=S.m,t=$('#app');if(S.v==='s'){t.innerHTML=stats();return}if(S.v==='d'){t.innerHTML=dataView();return}
@@ -156,7 +157,7 @@ function render0(){
  for(let d=1;d<=n;d++){
   const x=S.d[dk(d)]||{},o=M.o.find(q=>q.id===x.o),wd=(off+d-1)%7>4,td=y==now.getFullYear()&&m==now.getMonth()&&d==now.getDate();
   const fr=!o&&isFree(x),pv=o?dp(x,o):(fr?(x.m||0):0);if(o)sum[o.id]=(sum[o.id]||0)+pv;if(fr)sum.f=(sum.f||0)+pv;if(o&&x.sj)sum.f=(sum.f||0)+x.sj;
-  const tl=o?(((o.u&&o.u!=='d'&&o.u!=='h')||(x.m!=null&&x.f==null&&x.t==null))?'':win(x,o).map(tm).join('–')):(fr&&(x.f!=null||x.t!=null)?(x.f!=null?tm(x.f):'…')+'–'+(x.t!=null?tm(x.t):'…'):'');
+  const tl=o?(((o.u&&o.u!=='d'&&o.u!=='h')||(false))?'':win(x,o).map(tm).join('–')):(fr&&(x.f!=null||x.t!=null)?(x.f!=null?tm(x.f):'…')+'–'+(x.t!=null?tm(x.t):'…'):'');
   h+='<div class="c'+(wd?' we':'')+(td?' td':'')+(S.sel==d?' sel':'')+'" data-a="day" data-d="'+d+'"><span class="n">'+d+'</span>'+((o||fr)?'<i class="dot'+(o?'':' ring')+'"'+(o?' style="background:'+o.c+'"':(x.fc?' style="border-color:'+x.fc+'"':''))+'></i><small>'+tl+(x.p?' 📎':'')+'</small>'+((o||x.m!=null)?'<span class="am" style="--oc:'+(o?o.c:(x.fc||'#8e8e93'))+'">'+money(pv)+'</span>':'')+(o&&x.sj?'<span class="am" style="--oc:#8e8e93">+'+money(x.sj)+'</span>':'')+(x.nt?'<span class="nt2'+(o?'':' wh')+'">'+E(x.nt)+'</span>':''):'')+'</div>'}
  const fm=sum.f||0,fa=Object.values(S.d).reduce((a,x)=>a+(isFree(x)?x.m||0:0),0),tot=Object.keys(sum).filter(k=>k!=='f').reduce((a,k)=>a+sum[k],0)+fm;
  const gtHtml=tot?'<div class="gt"><span>Всего за месяц</span><b>'+fmt(tot)+' ₽</b></div>':'';
@@ -168,11 +169,14 @@ function sheet(){
  const sh=$('#sheet');
  if(!S.sel){sh.classList.remove('on');return}
  const M=MO(S.y,S.m),x=S.d[dk(S.sel)]||{},o=M.o.find(q=>q.id===x.o),r=o||M.o.find(q=>!q.done)||{},[s,e]=sch(r),cr=o&&o.u&&o.u!=='d'&&o.u!=='h';
+ const row=(l,c)=>'<div class="sh2"><span>'+l+'</span><div class="ctl">'+c+'</div></div>',inp=(a,v,ph)=>'<input class="ti" inputmode="numeric" data-a="'+a+'" value="'+v+'" placeholder="'+ph+'">',hasT=x.o===0||(o&&(!o.u||o.u==='d'||o.u==='h'));
  sh.innerHTML='<div class="dots">'+M.o.filter(q=>!q.done).map(q=>'<button data-a="setc" data-id="'+q.id+'" class="'+(x.o===q.id?'on':'')+'" style="background:'+q.c+'"></button>').join('')+'</div><div class="fgrp"><span>Подработка</span><button data-a="setf" class="ringb'+(x.o===0&&!x.fc?' on':'')+'"></button>'+FC.map(c=>'<button data-a="setf" data-fc="'+c+'" class="ringb'+(x.o===0&&x.fc===c?' on':'')+'" style="border-color:'+c+'"></button>').join('')+'</div>'
- +'<div class="sx"><input class="ti sm" inputmode="numeric" data-a="m" value="'+(x.m!=null?x.m:'')+'" placeholder="'+(o?dp({...x,m:undefined,bp:0,bm:0},o):'Сумма ₽')+'"> ₽'+(cr?'<span hidden>':'')+' · с <input class="ti" inputmode="numeric" data-a="f" value="'+(x.f!=null?tm(x.f):'')+'" placeholder="'+(o?tm(s):'')+'"> до <input class="ti" inputmode="numeric" data-a="t" value="'+(x.t!=null?tm(x.t):'')+'" placeholder="'+(o?tm(e):'')+'">'+(cr?'</span>':'')+'</div>'
- +(o&&(o.u==='p'||o.u==='%')?'<div class="sx">'+(o.u==='%'?'Оборот, ₽':'Количество')+' <input class="ti sm" inputmode="numeric" data-a="q" value="'+(x.q!=null?x.q:'')+'" placeholder="0"></div>':'')
- +(x.o?'<div class="sx">Доплата + <input class="ti sm" inputmode="numeric" data-a="bp" value="'+(x.bp||'')+'" placeholder="0"> Штраф − <input class="ti sm" inputmode="numeric" data-a="bm" value="'+(x.bm||'')+'" placeholder="0"></div>':'')
- +(x.o?'<div class="sx">+ подработка в этот день <input class="ti sm" inputmode="numeric" data-a="sj" value="'+(x.sj!=null?x.sj:'')+'" placeholder="Сумма ₽"> ₽</div>':'')
+ +(hasT?row('Время',inp('f',x.f!=null?tm(x.f):'',o?tm(s):'')+'<span>–</span>'+inp('t',x.t!=null?tm(x.t):'',o?tm(e):'')):'')
+ +(x.o===0||(o&&o.u==='c')?row(o?'Сумма за день, ₽':'Сумма подработки, ₽',inp('m',x.m!=null?x.m:'',o?'0':'Сумма')):'')
+ +(o&&(o.u==='p'||o.u==='%')?row(o.u==='%'?'Оборот за день, ₽':'Количество',inp('q',x.q!=null?x.q:'','0')):'')
+ +(x.o?row('Доплата / штраф','<span>+</span>'+inp('bp',x.bp||'','0')+'<span>−</span>'+inp('bm',x.bm||'','0')):'')
+ +(x.o?row('Подработка в этот день, ₽',inp('sj',x.sj!=null?x.sj:'','0')):'')
+ +(o?row('Итого за работу','<b id="dt">'+fmt(dp(x,o))+' ₽</b>'):'')
  +'<div class="sx"><input class="nt" data-a="nt" maxlength="120" value="'+E(x.nt||'')+'" placeholder="Заметка: за что"><label><input type="file" accept="image/*" data-a="ph" hidden><button class="ph" style="pointer-events:none">'+(x.p?'📎 ✓':'📎')+'</button></label>'+(x.p?'<button class="ph" data-a="vph">👁</button>':'')+'<button class="ok" data-a="done">✓</button><button class="no" data-a="cancelday">✕</button></div>';
  sh.classList.add('on')}
 const rndC=M=>{let f=PAL.filter(c=>!M.o.some(q=>q.c===c));if(!f.length)return null;const g=f.filter(c=>c!==S.lastc);if(g.length)f=g;const c=f[Math.floor(Math.random()*f.length)];S.lastc=c;return c};
