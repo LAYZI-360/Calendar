@@ -2,7 +2,7 @@
 <html lang="ru"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-<title>Personal OS v190.78</title>
+<title>Personal OS v190.79</title>
 <meta name="application-name" content="Personal OS">
 <meta name="apple-mobile-web-app-title" content="Personal OS">
 <meta name="description" content="Personal OS — персональная система управления жизнью: сферы жизни, цели, планирование, тренировки и личная история.">
@@ -1465,7 +1465,7 @@ html,body{overflow-x:hidden!important;overflow-x:clip!important;}
 .archive-record-title{margin-top:1px!important}
 .archive-record-status.is-complete{color:#8be3a5!important;background:rgba(46,170,86,.13)!important;border-color:rgba(93,211,129,.42)!important}
 </style>
-<meta name="personal-os-version" content="190.78">
+<meta name="personal-os-version" content="190.79">
 
 <style id="v137-sphere-directions-modal">
 #pv{padding:12px!important;}
@@ -2003,6 +2003,60 @@ dialog.fndir[open]{display:flex;flex-direction:column;max-height:min(80dvh,670px
 @media(max-width:355px){#app .diary .di-moods button[data-diary=begin]{font-size:10px}.path-next small{font-size:11px}#app .diary .di-week button[data-diary=day]{font-size:14px}}
 
 </style>
+<style>
+#app .td-top{display:flex;align-items:center;gap:7px;margin:6px 0 19px}
+#app .td-top>div{flex:1}
+#app .td-top h2{margin:0 0 3px;font-size:30px;letter-spacing:-.7px;line-height:1.12}
+#app .td-top small{color:var(--mut);font-size:13px;text-transform:none}
+#app .td-top .dash-icon{width:39px;height:39px;padding:8px}
+#app .td-tile button,#app .td-actions button{margin:0;min-width:0;height:auto;color:var(--fg);padding:0;border:0;background:transparent;box-shadow:none;border-radius:0;text-align:left;overflow-wrap:anywhere;white-space:normal}
+#app .td-actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-bottom:14px}
+#app .td-actions button{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;padding:12px 0;background:var(--surface,var(--card));border:1px solid var(--line);border-radius:15px;font-size:12px;font-weight:600;min-height:44px}
+.td-actions svg{color:var(--accent)}
+.td-actions button:nth-child(3) svg{color:#98aaff}
+.td-actions button:nth-child(4) svg{color:#edb868}
+#app .td-tile{padding:9px 14px 10px;background:var(--surface,var(--card));border-radius:20px;border:1px solid var(--line);margin:0 0 13px}
+#app .td-agenda{background:linear-gradient(145deg,rgba(var(--accent-rgb),.07),transparent 65%),var(--surface,var(--card))}
+#app .td-tile button.td-head{width:100%;display:flex;align-items:center;justify-content:space-between;min-height:40px;font-size:17px}
+.td-head small{font-size:12px;display:flex;align-items:center;color:var(--mut);gap:4px}
+.td-head svg,.td-event svg{color:var(--mut);width:15px;height:15px}
+.td-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;padding:6px 0 12px;border-bottom:1px solid var(--line);margin-bottom:4px}
+#app .td-week button{border-radius:13px;padding:7px 0 5px;display:flex;flex-direction:column;gap:4px;align-items:center;font-size:16px}
+.td-week small{font-size:11px;opacity:.7}
+.td-week i{height:4px;width:4px;border-radius:50%}
+.td-week i.has-events{background:var(--accent)}
+#app .td-week [aria-current=date]{background:var(--accent);color:var(--bg)}
+.td-week [aria-current=date] i.has-events{background:currentColor}
+#app .td-tile .td-event{display:grid;grid-template-columns:57px minmax(0,1fr) 16px;align-items:center;width:100%;padding:10px 0;gap:8px}
+.td-event time{font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+.td-event span{border-left:3px solid;padding-left:11px;display:grid;gap:4px;font-size:14px}
+.td-event small{color:var(--mut);font-size:12px}
+.td-track{height:5px;border-radius:4px;background:var(--line);margin:5px 0 8px;overflow:hidden}
+.td-track i{height:100%;background:var(--accent);display:block;border-radius:4px}
+#app .td-tile .td-check,#app .td-tile .td-empty{display:flex;align-items:center;width:100%;gap:11px;font-size:14px;min-height:42px}
+.td-check i{flex:none;display:grid;place-items:center;width:23px;height:23px;border:1px solid var(--mut);border-radius:50%;font-weight:800;font-style:normal}
+#app .td-tile .td-check[aria-pressed=true]{color:var(--mut)}
+.td-check[aria-pressed=true] i{background:var(--accent);border-color:transparent;color:var(--bg)}
+#app .td-tile .td-balance{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;padding:6px 0;gap:8px}
+.td-balance span{font-size:12px;color:var(--mut)}
+.td-balance b{display:block;color:var(--fg);font-size:17px;margin-top:5px}
+.td-balance span:first-child b{color:var(--accent)}
+
+@media(max-width:350px){#app .td-top h2{font-size:23px}#app .td-top small{font-size:11px}#app .td-top .dash-icon{width:35px;height:35px}.td-event time{font-size:12px}}
+#app .td-top>div{min-width:0}
+#app .td-actions button{text-align:center}
+.td-reduce{border-top:1px solid var(--line);margin-top:5px;padding-top:9px}
+.td-reduce small{color:var(--mut);font-size:12px}
+#app .td-reduce button.td-head{gap:10px;font-size:14px;min-height:44px}
+.td-reduce button span{flex:1}
+.td-reduce button small{flex:none;max-width:56%;text-align:right}
+.td-reduce svg{flex:none}
+#app .td-tile .td-goal{display:flex;align-items:center;width:100%;gap:8px;font-size:14px;min-height:44px;padding:5px 0}
+.td-goal span{flex:1}
+.td-goal small{display:block;color:var(--mut);margin-top:3px}
+.td-goal svg{flex:none;color:var(--mut);width:15px;height:15px}
+</style>
+
 </head><body>
 <div id="app" aria-label="Personal OS"></div><div id="global-history-toast" role="status" aria-live="polite"><span class="ght-message"></span><button type="button" data-global-history-toast-undo hidden>Отменить</button></div><nav id="bottom-nav"><button data-a="tab" data-v="home"><b>⌂</b>Главная</button><button data-a="tab" data-v="m" title="Переключить календарь доходов и событий" aria-label="Календарь: нажмите, чтобы переключить календарь доходов и событий"><b class="nav-calendar-icon">▦</b>Календарь</button><button data-a="menu"><b>☰</b>Меню</button></nav><div id="sheet"></div>
 <div id="dr"><div><div style="display:flex;justify-content:space-between;align-items:center;margin:0 4px 18px"><b style="font-size:20px">Меню</b><button aria-label="Закрыть меню" data-a="close-menu">✕</button></div><button type="button" class="p-action menu-search" data-dash="search" aria-haspopup="dialog"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10" cy="10" r="6.6"/><path d="m15 15 6 6"/></svg>Поиск по приложению</button><section class="menu-group"><div class="menu-group-title">МОЯ ЖИЗНЬ</div><p data-a="activity">Сферы жизни и цели</p><p data-a="habits">Привычки</p><p data-a="skills">Навыки</p><p data-a="journal">Дневник</p><p data-a="workouts">Тренировки</p><p data-a="finance">Финансы</p><p data-a="archive">Архив и итоги</p></section><section class="menu-group menu-group-system"><div class="menu-group-title">ПРИЛОЖЕНИЕ</div><p data-a="appearance">Оформление</p><p data-a="data">Данные и резервная копия</p></section><p class="m" style="margin-top:18px;border-top:1px solid var(--line)">Статистика календаря находится внутри календаря.</p></div></div><div id="pv"></div>
@@ -2940,7 +2994,7 @@ function timelineEntryHTML(item,compact=false){
 }
 // Presentation preferences belong to the current local profile, outside the user's records.
 const dashboard=(()=>{
- const sections={welcome:'Быстрые действия',progress:'Текущий прогресс',focus:'Цели в фокусе',recent:'Последние события'};
+ const sections={quick:'Быстрые действия',agenda:'Планы на день',habits:'Привычки',finance:'Финансы',focus:'Цели в фокусе',more:'Другие разделы',progress:'Текущий прогресс',recent:'Последние события'};
  const defaults=()=>({order:Object.keys(sections),hidden:[],mask:false});
  let prefs=defaults();
  function init(){
@@ -2948,7 +3002,10 @@ const dashboard=(()=>{
    const p=JSON.parse(localStorage.getItem(localSlot()+'_home'));
    if(!p)return;
    const keys=Object.keys(sections);
-   prefs.order=[...new Set([...(p.order||[]),...keys])].filter(k=>keys.includes(k));
+   // The former welcome card never contained the shortcuts. Keep the existing blocks in their saved order.
+   const order=Array.isArray(p.order)?p.order:[];
+   const before=order.includes('welcome')?['quick','agenda','habits','finance']:[];
+   prefs.order=[...new Set([...before,...order,...keys])].filter(k=>keys.includes(k));
    prefs.hidden=keys.filter(k=>p.hidden?.includes(k));
    prefs.mask=p.mask===true;
   }catch{}
@@ -2969,8 +3026,12 @@ const dashboard=(()=>{
   return '<button class="dash-icon" data-dash="mask" title="'+title+'" aria-label="'+title+'">'+icon('eye',prefs.mask)+'</button>';
  }
  function home(blocks){
-  return personalHeader('Главная','')+'<div class="dash-line"><button data-dash="search">'+icon('search')+'Поиск по приложению</button>'+eye()+'<button class="dash-icon" aria-label="Настроить главную" data-dash="tune">'+icon('tune')+'</button></div>'+
-   Life.tabs()+Life.today()+prefs.order.filter(k=>!prefs.hidden.includes(k)).map(k=>'<section data-home-block="'+k+'">'+blocks[k]()+'</section>').join('');
+  const stamp=calDateLabel(calISO(new Date()),{weekday:'long',day:'numeric',month:'long'});
+  const header='<div class="li-top td-top"><div><h2>Сегодня</h2><small>'+stamp.charAt(0).toUpperCase()+stamp.slice(1)+'</small></div><button class="dash-icon" data-dash="search" aria-label="Поиск по приложению">'+icon('search')+'</button>'+eye()+'<button class="dash-icon" aria-label="Настроить главную" data-dash="tune">'+icon('tune')+'</button></div>';
+  const list=prefs.order.filter(k=>!prefs.hidden.includes(k));
+  const rows=list.map(k=>'<section data-home-block="'+k+'">'+blocks[k]()+'</section>');
+  rows.splice(list[0]==='quick'?1:0,0,Life.today());
+  return header+Life.tabs()+rows.join('');
  }
  const dlg=document.createElement('dialog');
  dlg.id='dash-dialog';document.body.append(dlg);
@@ -3437,6 +3498,7 @@ const Life=(()=>{
  function open(id=null){
   S.v='home';overview=true;selected=id;render();window.scrollTo(0,0);
  }
+ function resetHome(){overview=false;selected=null}
  function back(){
   if(dlg.open){dlg.close();return true}
   if(S.v!=='home'||!overview||document.querySelector('dialog[open],#pv.on,#dr.on'))return false;
@@ -3448,10 +3510,17 @@ const Life=(()=>{
   const b=e.target.closest('[data-life]');if(!b)return;
   const action=b.dataset.life;
   if(action==='cancel'){dlg.close();return}
-  if(action==='today'){overview=false;selected=null;render();window.scrollTo(0,0);return}
+  if(action==='today'){resetHome();render();window.scrollTo(0,0);return}
   if(action==='overview')return open();
   if(action==='choose')return choose();
   if(action==='expand'){showAll=!showAll;render();return}
+  if(action==='todayGoals'){
+   const id=b.dataset.id;
+   goalsTab=true;S.v='activity';S.lifeSphereId=null;S.openGoalStagesId=id||null;render();
+   const card=id&&Array.from(document.querySelectorAll('[data-goal-card]')).find(el=>el.dataset.goalCard===id);
+   if(card)card.scrollIntoView({block:'start'});else window.scrollTo(0,0);
+   return;
+  }
   if(action==='areas'||action==='allGoals'){goalsTab=action==='allGoals';render();return}
   if(action==='toggleHabits'){
    const id=b.dataset.sid;
@@ -3475,19 +3544,78 @@ const Life=(()=>{
    s.outlook.done=s.outlook.done?0:Date.now();save();render();
   }
  });
- return {icon,moods,view,tabs,today,valid,open,back,areas,sphereHeader,otherHabits,showAllGoals:()=>goalsTab};
+ return {icon,moods,view,tabs,today,resetHome,valid,open,back,areas,sphereHeader,otherHabits,showAllGoals:()=>goalsTab};
 })();
 function homeView(){return Life.view()}
+const dayIcons={
+ event:'M4 5h16v16H4z M8 3v4m8-4v4M4 10h16m-8 3v5m-2.5-2.5h5',
+ out:'M5 5l14 14m-11 0h11V8',
+ note:'M15 5l4 4M4 20l5-1L21 7l-4-4L5 15z',
+ in:'M5 19L19 5M8 5h11v11',
+ right:'M9 5l7 7-7 7'
+};
+function dayIcon(k){return '<svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="'+dayIcons[k]+'"/></svg>'}
 function todayView(){
- ensurePersonal();
- const goals=S.activity.goals,inWork=goals.filter(g=>g.status!=='done'),done=goals.length-inWork.length,workouts=S.workouts.slice().sort((a,b)=>b.date-a.date),today=new Date();
-  const monthJournalEntries=(S.activity.journalEntries||[]).filter(entry=>{const d=String(entry.date||'').match(/^(\d{4})-(\d{2})-(\d{2})$/);return d&&Number(d[1])===today.getFullYear()&&Number(d[2])===today.getMonth()+1}).length;
- const focus=inWork.slice(0,3),recent=personalTimeline().slice(0,3),homeYear=today.getFullYear(),homeYearIncome=[...Array(12)].reduce((sum,_,i)=>sum+mInc(K(homeYear,i)).t,0),homeAverageMonthlyIncome=homeYearIncome/12;
+ ensurePersonal();calEnsure();
+ const today=new Date(),date=calISO(today);
+ const goals=S.activity.goals,inWork=goals.filter(g=>g.status!=='done'),done=goals.length-inWork.length;
+ const heading=(action,name,more)=>'<button class="td-head" data-a="'+action+'"><b>'+name+'</b><small>'+more+' '+dayIcon('right')+'</small></button>';
+ const actions=[['out','Расход','today-out'],['in','Доход','today-in'],['event','Событие','cal-new-event'],['note','Запись','journal-new']];
+ function agenda(){
+  const events=d=>calEventsForDate(d).filter(x=>x.status!=='cancelled');
+  const list=events(date),active=list.filter(x=>x.status!=='done');
+  const week=Array.from({length:7},(_,i)=>{
+   const iso=calShift(date,i-(today.getDay()+6)%7);
+   return '<button data-a="today-planner" data-date="'+iso+'" aria-label="'+calDateLabel(iso)+'" aria-current="'+(iso===date?'date':'false')+'"><small>'+['Пн','Вт','Ср','Чт','Пт','Сб','Вс'][i]+'</small><b>'+Number(iso.slice(-2))+'</b><i class="'+((iso===date?list:events(iso)).length?'has-events':'')+'"></i></button>';
+  }).join('');
+  return '<div class="td-tile td-agenda">'+heading('today-planner','Планы',active.length?'Осталось '+active.length:'Календарь')+
+   '<div class="td-week">'+week+'</div>'+
+   (active.length?active.slice(0,3).map(({ev})=>{
+    const c=calCategory(ev.categoryId),color=/^#[0-9a-f]{6}$/i.test(c?.color)?c.color:'var(--accent)';
+    return '<button data-a="cal-edit-event" data-id="'+E(ev.id)+'" data-date="'+date+'" class="td-event"><time>'+(ev.allDay?'Весь день':E(ev.start||'—'))+'</time><span style="border-color:'+color+'"><b>'+E(ev.title)+'</b><small>'+E([c?.name,ev.location].filter(Boolean).join(' · '))+'</small></span>'+dayIcon('right')+'</button>';
+   }).join(''):'<button class="td-empty" data-a="cal-new-event" data-date="'+date+'">'+(list.length?'Все планы выполнены':'На сегодня планов нет')+' · Добавить</button>')+'</div>';
+ }
+ function habits(){
+  const active=S.activity.habits.filter(h=>!h.archivedAt);
+  const marked=h=>h.records?.some(r=>r.date===date);
+  const useful=active.filter(h=>h.type==='build'&&(marked(h)||(
+    (h.periodStarts?.at(-1)?.date||h.initialPeriodStartDate||h.startDate||'')<=date&&
+    (h.frequency?.type!=='weekdays'||h.frequency.days?.includes(today.getDay()||7)))));
+  const reduce=active.filter(h=>h.type==='reduce');
+  const n=useful.filter(marked).length;
+  return '<div class="td-tile">'+heading('habits','Привычки',useful.length?n+' из '+useful.length:'Все')+
+   (useful.length?'<div class="td-track"><i style="width:'+100*n/useful.length+'%"></i></div>'+useful.slice(0,4).map(h=>
+    '<button class="td-check" data-life="mark" data-id="'+E(h.id)+'" aria-pressed="'+!!marked(h)+'"><i>'+(marked(h)?'✓':'')+'</i>'+E(h.name)+'</button>').join(''):'')+
+   (reduce.length?'<div class="td-reduce"><small>Вредные привычки</small>'+reduce.slice(0,2).map(h=>
+    '<button class="td-head" data-hx="history-open" data-id="'+E(h.id)+'"><span>'+E(h.name)+'</span><small>'+(typeof hxStreakLabel==='function'?'Без срыва · '+hxStreakLabel(h):'История')+dayIcon('right')+'</small></button>').join('')+'</div>':'')+
+   (!active.length?'<button class="td-empty" data-hx="new-open">Добавить первую привычку</button>':
+    !useful.length&&!reduce.length?'<button class="td-empty" data-a="habits">На сегодня привычек нет</button>':
+    useful.length>4||reduce.length>2?'<button class="td-empty" data-a="habits">Все привычки · '+active.length+'</button>':'')+'</div>';
+ }
+ function finance(){
+  const stats=Finance.report(Finance.get(),date.slice(0,7));
+  return '<div class="td-tile">'+heading('finance','Финансы',today.toLocaleDateString('ru-RU',{month:'long'}))+
+    '<button class="td-balance" data-a="finance"><span>Получено<b>'+Finance.money(stats.in)+'</b></span><span>Потрачено<b>'+Finance.money(stats.out)+'</b></span></button></div>';
+ }
  return dashboard.home({
-  welcome:()=>'<div class="p-card home-hero-card"><div class="eyebrow">ТВОЙ ПУТЬ · '+today.getFullYear()+'</div><h3 style="font-size:20px;margin:7px 0 5px">Всё важное — в одном месте</h3><div class="p-muted">Фиксируй цели, отмечай результаты и возвращайся к ним, когда захочешь увидеть свой прогресс.</div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><button class="p-action p-primary" data-a="open-activity">Моя деятельность</button><button class="p-action" data-a="archive">Архив и итоги</button></div></div>',
-  progress:()=>'<div class="p-section"><h3>Текущий прогресс</h3></div><div class="p-stat-grid"><div class="p-stat"><small>Цели в работе</small><b>'+inWork.length+'</b></div><div class="p-stat"><small>Выполнено целей</small><b>'+done+'</b></div><div class="p-stat"><small>Дневник за месяц</small><b>'+monthJournalEntries+'</b></div><div class="p-stat"><small>Среднемесячный доход</small><b>'+fmt(homeAverageMonthlyIncome)+' ₽</b><small>За '+homeYear+' год · '+fmt(homeYearIncome)+' ₽ / 12</small></div><div class="p-stat"><small>Тренировки</small><b>'+workouts.length+'</b></div></div>',
-  focus:()=>'<div class="p-section"><h3>На чём сейчас фокус</h3><button class="p-action p-primary" data-a="open-activity">Все цели →</button></div>'+(focus.length?focus.map(g=>'<div class="p-list-item"><div class="p-row"><b style="flex:1">'+E(g.title)+'</b><span class="p-chip">'+E(goalStatusLabel(g))+'</span></div>'+(g.lifeSphereId&&lifeSphereById(g.lifeSphereId)?'<div class="p-muted">'+E(lifeSphereById(g.lifeSphereId).name)+'</div>':'<div class="p-muted">Общая цель</div>')+'</div>').join(''):'<div class="p-card p-empty">Пока нет активных общих целей. Цели, связанные со сферами жизни, смотри внутри соответствующих сфер.</div>'),
-  recent:()=>'<div class="p-section"><h3>Последние события и достижения</h3><button class="p-action p-primary" data-a="open-events">Все записи →</button></div>'+(recent.length?recent.map(e=>timelineEntryHTML(e,true)).join(''):'<div class="p-muted">Здесь будут появляться события, завершённые цели и тренировки из разных разделов приложения.</div>')
+  quick:()=>'<div class="td-actions" role="group" aria-label="Быстрые действия">'+actions.map(([key,title,action])=>'<button data-today="'+key+'" data-a="'+action+'">'+dayIcon(key)+title+'</button>').join('')+'</div>',
+  agenda,habits,finance,
+  more:()=>'<div class="td-actions">'+[['workouts','Спорт'],['journal','Дневник'],['skills','Навыки'],['archive','Архив']].map(([key,title])=>'<button data-a="'+key+'">'+title+'</button>').join('')+'</div>',
+  progress:()=>{
+   const monthJournalEntries=S.activity.journalEntries.filter(entry=>String(entry.date||'').slice(0,7)===date.slice(0,7)).length;
+   const homeYear=today.getFullYear(),homeYearIncome=[...Array(12)].reduce((sum,_,i)=>sum+mInc(K(homeYear,i)).t,0),homeAverageMonthlyIncome=homeYearIncome/12;
+   return '<div class="p-section"><h3>Текущий прогресс</h3></div><div class="p-stat-grid"><div class="p-stat"><small>Цели в работе</small><b>'+inWork.length+'</b></div><div class="p-stat"><small>Выполнено целей</small><b>'+done+'</b></div><div class="p-stat"><small>Дневник за месяц</small><b>'+monthJournalEntries+'</b></div><div class="p-stat"><small>Среднемесячный доход</small><b>'+fmt(homeAverageMonthlyIncome)+' ₽</b><small>За '+homeYear+' год · '+fmt(homeYearIncome)+' ₽ / 12</small></div><div class="p-stat"><small>Тренировки</small><b>'+S.workouts.length+'</b></div></div>';
+  },
+  focus:()=>'<div class="td-tile"><button class="td-head" data-life="todayGoals"><b>Цели в работе</b><small>'+inWork.length+' '+dayIcon('right')+'</small></button>'+
+   (inWork.length?inWork.slice(0,3).map(g=>{
+    const stages=g.stages||[],sphere=lifeSphereById(g.lifeSphereId);
+    const details=[sphere?.name,stages.length?'Этапы · '+stages.filter(t=>t.done).length+' из '+stages.length:goalStatusLabel(g)].filter(Boolean);
+    return '<button class="td-goal" data-life="todayGoals" data-id="'+E(g.id)+'"><span>'+E(g.title)+'<small>'+E(details.join(' · '))+'</small></span>'+dayIcon('right')+'</button>';
+   }).join(''):'<button class="td-empty" data-a="add-general-goal">Добавить цель</button>')+'</div>',
+  recent:()=>{
+   const recent=personalTimeline().slice(0,3);
+   return '<div class="p-section"><h3>Последние события и достижения</h3><button class="p-action p-primary" data-a="open-events">Все записи →</button></div>'+(recent.length?recent.map(e=>timelineEntryHTML(e,true)).join(''):'<div class="p-muted">Здесь будут появляться события, завершённые цели и тренировки из разных разделов приложения.</div>');
+  }
  });
 }
 function eventOriginLabel(event){
@@ -5964,7 +6092,7 @@ const Finance=(()=>{
   for(let el=target;el;el=el.parentElement)if(el.tagName==='DETAILS')el.open=true
   requestAnimationFrame(()=>target.scrollIntoView({block:'center'}))
  }
- return {view,valid,pay,left,report,progress,get,locate,findName,money,open(){tab='home';month=today().slice(0,7);S.v='finance';render()}}
+ return {view,valid,pay,left,report,progress,get,locate,findName,money,quick(kind){month=today().slice(0,7);form(kind)},open(){tab='home';month=today().slice(0,7);S.v='finance';render()}}
 })()
 
 function render0(){
@@ -6283,12 +6411,14 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('[data-a]');
  if(!b){if(!e.target.closest('#sheet,#pv')&&S.sel)closeS();return}
  const a=b.dataset.a;
+ if(a==='today-out'||a==='today-in'){Finance.quick(a.slice(6));return}
+ if(a==='today-planner'){S.calendarMode='day';S.calendarFocus=b.dataset.date||calISO(new Date());S.v='planner';render();return}
  if(a==='cal-open-planner'){closeS();$('#dr').classList.remove('on');S.v='planner';rememberCalendarMode('planner');S.calendarFocus=S.calendarFocus||calISO(new Date(S.y,S.m,S.sel||1,12));S.calendarMode=S.calendarMode||'month';rememberCalendarView();render();return}
  if(a==='cal-open-finance'){closeS();S.v='m';rememberCalendarMode('m');render();return}
  if(a==='cal-mode'){S.calendarMode=b.dataset.mode||'month';rememberCalendarView();render();return}
  if(a==='cal-nav'){const step=Number(b.dataset.step)||0,mode=S.calendarMode||'month';S.calendarFocus=mode==='week'||mode==='day'?calShift(S.calendarFocus||calISO(new Date()),step*(mode==='week'?7:1)):calMonthShift(S.calendarFocus||calISO(new Date()),step);rememberCalendarView();render();return}
  if(a==='cal-pick-date'){S.calendarFocus=b.dataset.date||calISO(new Date());if(S.calendarMode==='week'){rememberCalendarView();calOpenEventForm(null,S.calendarFocus);return}S.calendarMode='day';rememberCalendarView();render();return}
- if(a==='cal-new-event'){calOpenEventForm(null,b.dataset.date||S.calendarFocus);return}
+ if(a==='cal-new-event'){calOpenEventForm(null,S.v==='home'?calISO(new Date()):b.dataset.date||S.calendarFocus);return}
  if(a==='cal-edit-event'){calOpenEventForm(b.dataset.id,b.dataset.date);return}
  if(a==='cal-save-event'){calSaveEvent(b.dataset.id||'',b.dataset.date||'');return}
  if(a==='cal-open-categories'){calOpenCategoryManager();return}
@@ -6323,7 +6453,7 @@ document.addEventListener('click',e=>{
  if(a==='pastebackup'){resetBackupChoice();return previewBackup($('#backup-input').value,'Текст копии')}
  if(a==='applybackup')return confirmBackup();
  const M=MO(S.y,S.m),i=+b.dataset.i;
- if(a==='tab'){closeS();const target=b.dataset.v;let calendarWasSwitched=false;if(target==='m'){if(S.v==='m'){S.v='planner';rememberCalendarMode('planner');calendarWasSwitched=true}else if(S.v==='planner'){S.v='m';rememberCalendarMode('m');calendarWasSwitched=true}else{S.v=lastCalendarMode;rememberCalendarMode(S.v)}}else S.v=target;S.lifeSphereId=null;render();if(calendarWasSwitched){const indicator=document.querySelector('#bottom-nav .nav-calendar-icon');if(indicator){indicator.classList.remove('is-switching');void indicator.offsetWidth;indicator.classList.add('is-switching');setTimeout(()=>indicator.classList.remove('is-switching'),520)}}}
+ if(a==='tab'){closeS();const target=b.dataset.v;if(target==='home'){Life.resetHome();window.scrollTo(0,0)}let calendarWasSwitched=false;if(target==='m'){if(S.v==='m'){S.v='planner';rememberCalendarMode('planner');calendarWasSwitched=true}else if(S.v==='planner'){S.v='m';rememberCalendarMode('m');calendarWasSwitched=true}else{S.v=lastCalendarMode;rememberCalendarMode(S.v)}}else S.v=target;S.lifeSphereId=null;render();if(calendarWasSwitched){const indicator=document.querySelector('#bottom-nav .nav-calendar-icon');if(indicator){indicator.classList.remove('is-switching');void indicator.offsetWidth;indicator.classList.add('is-switching');setTimeout(()=>indicator.classList.remove('is-switching'),520)}}}
  else if(a==='open-activity'){closeS();$('#dr').classList.remove('on');S.v='activity';S.lifeSphereId=null;render()}
  else if(a==='open-calendar'){closeS();$('#dr').classList.remove('on');S.v='m';rememberCalendarMode('m');S.lifeSphereId=null;render()}
  else if(a==='open-events'){closeS();$('#dr').classList.remove('on');document.activeElement?.blur?.();appViewHistory.push(S.v||'home');S.v='events';S.lifeSphereId=null;render()}
