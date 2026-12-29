@@ -2,7 +2,7 @@
 <html lang="ru"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-<title>Personal OS v190.80</title>
+<title>Personal OS v190.81</title>
 <meta name="application-name" content="Personal OS">
 <meta name="apple-mobile-web-app-title" content="Personal OS">
 <meta name="description" content="Personal OS — персональная система управления жизнью: сферы жизни, цели, планирование, тренировки и личная история.">
@@ -1465,7 +1465,7 @@ html,body{overflow-x:hidden!important;overflow-x:clip!important;}
 .archive-record-title{margin-top:1px!important}
 .archive-record-status.is-complete{color:#8be3a5!important;background:rgba(46,170,86,.13)!important;border-color:rgba(93,211,129,.42)!important}
 </style>
-<meta name="personal-os-version" content="190.80">
+<meta name="personal-os-version" content="190.81">
 
 <style id="v137-sphere-directions-modal">
 #pv{padding:12px!important;}
@@ -2070,15 +2070,22 @@ dialog.fndir[open]{display:flex;flex-direction:column;max-height:min(80dvh,670px
 .recent-row.done i{color:#eab35d;background:#eab35d1c}
 .feed80{margin:12px 0}
 #app .feed80 input{box-sizing:border-box;width:100%;height:44px;font-size:16px;padding:0 12px;border-radius:13px;border:1px solid var(--line);background:var(--surface);color:var(--fg)}
-.feed80 nav{display:grid;grid-template-columns:1fr 1.6fr 1.2fr;gap:5px;margin:9px 0}
+.feed80 nav{display:grid;grid-template-columns:1fr 1.3fr;gap:5px;margin:9px 0}
 #app .feed80 nav button{border:1px solid var(--line);color:var(--mut);border-radius:12px;font-size:13px}
 #app .feed80 [aria-pressed=true]{color:var(--accent-ink,var(--bg));background:var(--accent);font-weight:600}
 #app .feed80.more80 button{width:100%;background:var(--surface)}
 #feed-list80 .home-timeline-card{overflow-wrap:anywhere}
 </style>
-</head><body>
+<style>
+#app .path-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:6px}
+#app .path-actions button,.path-actions span{font-size:12px;color:var(--mut);min-width:0;padding:0 5px}
+#app .path-actions button{background:transparent;box-shadow:none;border:0;min-height:40px}
+#app .path-actions [aria-pressed=true],.path-actions span{color:var(--accent)}
+#app #path-sphere{width:100%;margin-top:8px;min-height:44px}
+#app .feed80 nav button{white-space:normal}
+</style></head><body>
 <div id="app" aria-label="Personal OS"></div><div id="global-history-toast" role="status" aria-live="polite"><span class="ght-message"></span><button type="button" data-global-history-toast-undo hidden>Отменить</button></div><nav id="bottom-nav"><button data-a="tab" data-v="home"><b>⌂</b>Главная</button><button data-a="tab" data-v="m" title="Переключить календарь доходов и событий" aria-label="Календарь: нажмите, чтобы переключить календарь доходов и событий"><b class="nav-calendar-icon">▦</b>Календарь</button><button data-a="menu"><b>☰</b>Меню</button></nav><div id="sheet"></div>
-<div id="dr"><div><div style="display:flex;justify-content:space-between;align-items:center;margin:0 4px 18px"><b style="font-size:20px">Меню</b><button aria-label="Закрыть меню" data-a="close-menu">✕</button></div><button type="button" class="p-action menu-search" data-dash="search" aria-haspopup="dialog"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10" cy="10" r="6.6"/><path d="m15 15 6 6"/></svg>Поиск по приложению</button><section class="menu-group"><div class="menu-group-title">МОЯ ЖИЗНЬ</div><p data-a="activity">Сферы жизни и цели</p><p data-a="habits">Привычки</p><p data-a="skills">Навыки</p><p data-a="journal">Дневник</p><p data-a="workouts">Тренировки</p><p data-a="finance">Финансы</p><p data-a="archive">Архив и итоги</p></section><section class="menu-group menu-group-system"><div class="menu-group-title">ПРИЛОЖЕНИЕ</div><p data-a="appearance">Оформление</p><p data-a="data">Данные и резервная копия</p></section><p class="m" style="margin-top:18px;border-top:1px solid var(--line)">Статистика календаря находится внутри календаря.</p></div></div><div id="pv"></div>
+<div id="dr"><div><div style="display:flex;justify-content:space-between;align-items:center;margin:0 4px 18px"><b style="font-size:20px">Меню</b><button aria-label="Закрыть меню" data-a="close-menu">✕</button></div><button type="button" class="p-action menu-search" data-dash="search" aria-haspopup="dialog"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10" cy="10" r="6.6"/><path d="m15 15 6 6"/></svg>Поиск по приложению</button><section class="menu-group"><div class="menu-group-title">МОЯ ЖИЗНЬ</div><p data-a="activity">Сферы жизни и цели</p><p data-a="habits">Привычки</p><p data-a="skills">Навыки</p><p data-a="journal">Дневник</p><p data-a="workouts">Тренировки</p><p data-a="finance">Финансы</p><p data-a="archive">Мой путь</p></section><section class="menu-group menu-group-system"><div class="menu-group-title">ПРИЛОЖЕНИЕ</div><p data-a="appearance">Оформление</p><p data-a="data">Данные и резервная копия</p></section><p class="m" style="margin-top:18px;border-top:1px solid var(--line)">Статистика календаря находится внутри календаря.</p></div></div><div id="pv"></div>
 <script>
 const FC=['#2ec4b6','#f72585','#c8b6ff'];
 const RU=['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
@@ -2708,7 +2715,7 @@ function render(){
  document.querySelectorAll('.general-goal-group').forEach(el=>{el.open=openedGoalGroups.includes(el.dataset.group)});
  document.querySelectorAll('.direction-goal-stages').forEach(el=>{el.open=openedStageGroups.includes(el.dataset.stageGroup)||String(S.openGoalStagesId||'')===String(el.dataset.stageGroup||'')});
  S.openGoalStagesId=null;
- document.querySelectorAll('.archive-month-group').forEach(el=>{el.open=openedArchiveMonthGroups.includes(el.dataset.archiveMonth)});
+ document.querySelectorAll('.archive-month-group').forEach(el=>{if(openedArchiveMonthGroups.includes(el.dataset.archiveMonth))el.open=true});
  after();
  globalHistoryUpdate();
  requestAnimationFrame(()=>fitTextareas(document));
@@ -3003,39 +3010,42 @@ function personalTimeline(){
 function isMilestone80(item){
  return ['goal','stage','legacy-milestone'].includes(item.type)||(item.type==='journal'&&item.entryType==='achievement');
 }
-function feedItems(){
- const created=new Map(S.activity.journalEntries.map(e=>[e.id,timelineTimestamp(e.createdAt)]));
- return personalTimeline().map(item=>{
-  const day=calISO(new Date(item.timestamp)),time=created.get(item.journalEntryId);
-  return {...item,day,order:time&&calISO(new Date(time))===day?time:item.timestamp};
+let importantOnly=false,pathQuery='';
+function importantMoment(x){
+ return isMilestone80(x)||['formed','overcome','step','level'].includes(x.type)||x.reachedGoal||x.personalBest;
+}
+function pathRows(rows){
+ const stars=new Set(S.activity.pathStars||[]);
+ const times=new Map(S.activity.journalEntries.map(e=>[e.id,timelineTimestamp(e.createdAt)]));
+ return rows.map(x=>{
+  const day=archiveISO(new Date(x.timestamp)),time=times.get(x.source?.journalEntryId);
+  return {...x,day,starred:stars.has(x.key),order:time&&archiveISO(new Date(time))===day?time:x.timestamp};
  }).sort((a,b)=>b.order-a.order);
+}
+function openPath(){
+ archiveTab='history';archiveRange='all';archiveFilter='all';archiveSphereId=null;
+ importantOnly=false;pathQuery='';S.v='archive';render();window.scrollTo(0,0);
 }
 function recentFeed(){
  const today=calISO(new Date()),yesterday=calShift(today,-1);
- const items=feedItems().filter(x=>x.day<=today).slice(0,3);
+ const items=pathRows(archiveTimeline()).filter(x=>x.day<=today).slice(0,3);
  return '<div class="recent80"><header><h3>Последние события и достижения</h3><button data-a="open-events">Все записи ›</button></header>'+
  (items.length?items.map(item=>timelineEntryHTML(item,true,item.day===today?'Сегодня':item.day===yesterday?'Вчера':personalDateLabel(item.timestamp))).join(''):
  '<div class="p-muted">Здесь появятся записи дневника, выполненные этапы и тренировки.</div><button data-a="journal-new">＋ Запись в дневнике</button>')+'</div>';
 }
-function timelineEntryHTML(item,compact=false,when=""){
- const date=personalDateLabel(item.timestamp),context=item.contextText?'<div class="home-timeline-context">'+E(item.contextText)+'</div>':'';
- const isGoal=item.type==='goal',isCompleted=isMilestone80(item);
- const kindClass='home-timeline-kind'+(isCompleted?' completion-label':'');
- const dates=isGoal?'<div class="home-timeline-dates">Начата: '+(personalDateLabel(item.startTimestamp)||'дата не сохранена')+' · Завершена: '+date+'</div>':'';
- const detail=item.detail?'<div class="home-timeline-detail">'+E(item.detail)+'</div>':'';
- const openAttrs='<button type="button" data-a="open-timeline-record" data-type="'+E(item.type)+'" data-id="'+E(item.eventId||item.journalEntryId||item.goalId||item.noteId||item.workoutId||item.calendarDate||'')+'" data-life-sphere-id="'+E(item.lifeSphereId||'')+'" data-goal-id="'+E(item.goalId||item.parentGoalId||'')+'" data-date="'+E(item.calendarDate||'')+'" ';
- if(compact){
-  const symbol=isCompleted?'★':({journal:'✎',workout:'↗',calendar:'▦',event:'◇'})[item.type]||'•';
-  const attrs=item.type==='legacy-milestone'?'<button data-a="open-events" ':openAttrs;
-  return attrs+'class="recent-row '+(isCompleted?'done':'')+'"><i aria-hidden="true">'+symbol+'</i><span><small>'+E(when)+' · '+E(item.typeLabel)+'</small><b>'+E(item.title)+'</b></span>'+dayIcon('right')+'</button>';
- }
- const openButton=openAttrs+'class="p-action home-timeline-open-inline" title="Перейти к исходной записи">↗ Открыть</button>';
- return '<div class="p-card home-timeline-card"><div class="p-row" style="justify-content:space-between;align-items:center"><div class="p-muted">'+date+'</div><span class="p-chip'+(isCompleted?' completion-label':'')+'">'+E(item.typeLabel)+'</span></div><div class="home-timeline-line" style="margin-top:8px"><h3 class="home-timeline-title" style="margin:0">'+E(item.title)+'</h3><div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">'+openButton+'<button class="p-action p-danger home-timeline-delete-inline" data-a="delete-timeline-record" data-key="'+E(item.key)+'" data-title="'+E(item.title)+'" aria-label="Удалить запись" title="Удалить запись"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6m4-6v6M5 7l1 14h12l1-14M9 7V4h6v3"/></svg><span>Удалить</span></button></div></div>'+context+dates+detail+'</div>';
+function sourceAttrs(item){
+ if(!item||item.type==='legacy-milestone')return 'data-a="open-events"';
+ return 'data-a="open-timeline-record" data-type="'+E(item.type)+'" data-id="'+E(item.eventId||item.journalEntryId||item.goalId||item.noteId||item.workoutId||item.calendarDate||'')+'" data-life-sphere-id="'+E(item.lifeSphereId||'')+'" data-goal-id="'+E(item.goalId||item.parentGoalId||'')+'" data-date="'+E(item.calendarDate||'')+'"';
+}
+function timelineEntryHTML(item,compact,when){
+ const done=importantMoment(item)||item.starred;
+ const symbol=done?'★':({journal:'✎',workouts:'↗',calendar:'▦',events:'◇',habits:'✓',finance:'₽'})[item.category]||'•';
+ return '<button '+sourceAttrs(item.source)+' class="recent-row '+(done?'done':'')+'"><i aria-hidden="true">'+symbol+'</i><span><small>'+E(when)+' · '+E(item.label)+'</small><b>'+E(item.title)+'</b></span>'+dayIcon('right')+'</button>';
 }
 // Presentation preferences belong to the current local profile, outside the user's records.
 const dashboard=(()=>{
  const sections={quick:'Быстрые действия',agenda:'Планы на день',habits:'Привычки',finance:'Финансы',focus:'Цели в фокусе',more:'Другие разделы',progress:'Текущий прогресс',recent:'Последние события'};
- const defaults=()=>({order:Object.keys(sections),hidden:[],mask:false});
+ const defaults=()=>({order:Object.keys(sections),hidden:['recent'],mask:false});
  let prefs=defaults();
  function init(){
   try{
@@ -3098,7 +3108,7 @@ const dashboard=(()=>{
    });
   }
   paint();
-  dlg.querySelector('footer button').onclick=()=>{order=defaults().order;hidden.clear();paint()};
+  dlg.querySelector('footer button').onclick=()=>{order=defaults().order;hidden=new Set(defaults().hidden);paint()};
   dlg.querySelector('footer button:last-child').onclick=()=>{if(commit({...prefs,order,hidden:[...hidden]}))dlg.close()};
  }
  const normalize=s=>String(s??'').toLocaleLowerCase('ru-RU').replace(/ё/g,'е').replace(/\s+/g,' ').trim();
@@ -3640,7 +3650,7 @@ function todayView(){
  return dashboard.home({
   quick:()=>'<div class="td-actions" role="group" aria-label="Быстрые действия">'+actions.map(([key,title,action])=>'<button data-today="'+key+'" data-a="'+action+'">'+dayIcon(key)+title+'</button>').join('')+'</div>',
   agenda,habits,finance,
-  more:()=>'<div class="td-actions">'+[['workouts','Спорт'],['journal','Дневник'],['skills','Навыки'],['archive','Архив']].map(([key,title])=>'<button data-a="'+key+'">'+title+'</button>').join('')+'</div>',
+  more:()=>'<div class="td-actions">'+[['workouts','Спорт'],['journal','Дневник'],['skills','Навыки'],['archive','Мой путь']].map(([key,title])=>'<button data-a="'+key+'">'+title+'</button>').join('')+'</div>',
   progress:()=>{
    const monthJournalEntries=S.activity.journalEntries.filter(entry=>String(entry.date||'').slice(0,7)===date.slice(0,7)).length;
    const homeYear=today.getFullYear(),homeYearIncome=[...Array(12)].reduce((sum,_,i)=>sum+mInc(K(homeYear,i)).t,0),homeAverageMonthlyIncome=homeYearIncome/12;
@@ -3658,35 +3668,20 @@ function todayView(){
 function eventOriginLabel(event){
  const sphere=event?.lifeSphereId?lifeSphereById(event.lifeSphereId):null;return sphere?'Сфера: '+sphere.name:'Общая запись · без сферы жизни';
 }
-let feedFilter='all',feedQuery='',feedLimit=30;
-function feedList80(){
- const q=feedQuery.trim().toLowerCase().replace(/ё/g,'е');
- const items=feedItems().filter(x=>(feedFilter==='all'||(feedFilter==='wins'?isMilestone80(x):x.type==='journal'))&&
-  (!q||[x.title,x.detail,x.contextText,x.typeLabel,personalDateLabel(x.timestamp)].join(' ').toLowerCase().replace(/ё/g,'е').includes(q)));
- return '<div class="p-muted" role="status">'+(items.length?'Записей · '+items.length:'Записей не найдено')+'</div>'+
- items.slice(0,feedLimit).map(x=>timelineEntryHTML(x)).join('')+
- (items.length>feedLimit?'<div class="feed80 more80"><button data-feed="more">Показать ещё</button></div>':'');
+function pathTools(){
+ return '<div class="feed80"><nav aria-label="Значимость"><button data-a="path-mode" data-mode="all" aria-pressed="'+!importantOnly+'">Все события</button><button data-a="path-mode" data-mode="important" aria-pressed="'+importantOnly+'">Важные моменты</button></nav>'+
+ '<input type="search" id="path-search" aria-label="Поиск по истории" placeholder="Название, текст или дата" value="'+E(pathQuery)+'">'+
+ '<select id="path-sphere" class="archive-filter-select" aria-label="Сфера жизни"><option value="">Все сферы</option>'+
+ S.activity.lifeSpheres.map(s=>'<option value="'+E(s.id)+'" '+(String(s.id)===archiveSphereId?'selected':'')+'>'+E(s.name)+'</option>').join('')+'</select></div>';
 }
-function eventsView(){
- ensurePersonal();
- return personalHeader('Все записи','События и достижения')+
- '<div class="events-view-toolbar"><button type="button" class="p-action p-primary" data-a="go-back">‹ Назад</button><button type="button" class="p-action events-journal-shortcut" data-a="journal-new">＋ Запись</button><button type="button" class="p-action" data-a="open-activity">Сферы жизни</button></div>'+
- '<div class="feed80"><input type="search" id="feed-search80" aria-label="Поиск по записям" placeholder="Название, текст или дата" value="'+E(feedQuery)+'"><nav>'+
- [['all','Все'],['wins','Достижения'],['journal','Дневник']].map(([k,t])=>'<button data-feed="'+k+'" aria-pressed="'+(feedFilter===k)+'">'+t+'</button>').join('')+
- '</nav></div><div id="feed-list80">'+feedList80()+'</div>';
-}
-document.addEventListener('input',e=>{
- if(e.target.id!=='feed-search80')return;
- feedQuery=e.target.value;feedLimit=30;$('#feed-list80').innerHTML=feedList80();
+document.addEventListener('change',e=>{
+ if(e.target.id==='path-sphere'){archiveSphereId=e.target.value||null;render()}
 });
-document.addEventListener('click',e=>{
- const b=e.target.closest('[data-feed]');if(!b)return;
- if(b.dataset.feed==='more')feedLimit+=30;
- else{
-  feedFilter=b.dataset.feed;feedLimit=30;
-  document.querySelectorAll('.feed80 nav button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
- }
- $('#feed-list80').innerHTML=feedList80();
+document.addEventListener('input',e=>{
+ if(e.target.id!=='path-search')return;
+ pathQuery=e.target.value;
+ const temp=document.createElement('template');temp.innerHTML=archiveView();
+ $('#path-results').replaceWith(temp.content.querySelector('#path-results'));
 });
 function journalEntryTypeLabel(type){return ({note:'Заметка',event:'Событие',idea:'Идея',achievement:'Достижение'}[type]||'Заметка')}
 function localPinButtonHTML(type,item){
@@ -3842,7 +3837,7 @@ function requestDeleteJournalEntry(id){
 function requestDeleteTimelineRecord(key,title){
  if(!key)return;
  const pv=$('#pv');
- pv.innerHTML='<div class="p-modal"><h3>Удалить запись из хронологии?</h3><div class="p-muted" style="line-height:1.5">Запись «'+E(title||'Без названия')+'» исчезнет из раздела «Все записи» и с главной страницы. Исходная цель, сфера жизни, тренировка или запись календаря останется в своём разделе — это удаляет только её отображение в общей хронологии.</div><div class="p-actions"><button class="p-action" data-a="close-personal-form">Отмена</button><button class="p-action p-danger" data-a="confirm-delete-timeline-record" data-key="'+E(key)+'">Удалить запись</button></div></div>';
+ pv.innerHTML='<div class="p-modal"><h3>Удалить запись из хронологии?</h3><div class="p-muted" style="line-height:1.5">Запись «'+E(title||'Без названия')+'» исчезнет из хронологии и с главной страницы. Это может изменить итоги периода. Исходная цель, сфера жизни, тренировка или запись календаря останется в своём разделе — это удаляет только её отображение в общей хронологии.</div><div class="p-actions"><button class="p-action" data-a="close-personal-form">Отмена</button><button class="p-action p-danger" data-a="confirm-delete-timeline-record" data-key="'+E(key)+'">Удалить запись</button></div></div>';
  pv.classList.add('on');
 }
 function confirmDeleteTimelineRecord(key){
@@ -4113,7 +4108,7 @@ function archiveTimeline(){
  ensurePersonal();
  const categoryByType={event:'events',journal:'journal','sphere-note':'journal',goal:'goals',stage:'goals','legacy-milestone':'events',calendar:'calendar',workout:'workouts'};
  const rows=personalTimeline().map(item=>({
-  key:item.key,relatedKeys:item.relatedKeys||[],timestamp:item.timestamp,
+  source:item,key:item.key,relatedKeys:item.relatedKeys||[],timestamp:item.timestamp,
   startTimestamp:item.startTimestamp||0,category:categoryByType[item.type]||'events',
   label:item.typeLabel||'Запись',title:item.title||'Запись',detail:item.detail||'',
   sphereIds:item.lifeSphereId!=null?[String(item.lifeSphereId)]:[],sourceText:item.contextText||'',goalId:item.goalId||null,stageId:item.stageId,type:item.type,entryType:item.entryType
@@ -4136,7 +4131,7 @@ function archiveTimeline(){
   const timestamp=personalLocalDateTimestamp(date);
   if(!timestamp||!Number.isFinite(new Date(timestamp).getTime()))return;
   const sourceText=type==='snapshot'?'':sphereIds.map(id=>lifeSphereById(id)?.name).filter(Boolean).join(' · ');
-  rows.push({timestamp,category,type,label,title,detail,sourceText,sphereIds,...extra});
+  rows.push({key:JSON.stringify([type,date,sphereIds,extra.goalId||title]),timestamp,category,type,label,title,detail,sourceText,sphereIds,...extra});
  }
  const created=new Map();
  for(const g of [...(a.goalHistory||[]),...a.goals]){
@@ -4148,8 +4143,16 @@ function archiveTimeline(){
  }
  for(const h of a.habits||[]){
   const ids=links(h),reduce=h.type==='reduce';
+  if(reduce&&Array.isArray(h.recovery?.achievements)){
+   for(const a of h.recovery.achievements){
+    if(!a?.at||!['record','milestone'].includes(a.type))continue;
+    const record=a.type==='record';
+    add('habits',a.type,record?'Личный рекорд':'Рубеж привычки',a.at,h.name,
+      'Без срыва · '+(record?Math.floor(a.durationMs/3600000)+' ч '+Math.floor(a.durationMs/60000%60)+' мин':ruCount(a.days,'день','дня','дней')),ids,{key:'achievement:'+a.id,personalBest:true});
+   }
+  }
   for(const r of h.records||[]){
-   add('habits',reduce?'slip':'mark',reduce?'Срыв':'Полезная привычка',r.date||r.createdAt,h.name,reduce?r.reason:'',ids);
+   add('habits',reduce?'slip':'mark',reduce?'Срыв':'Полезная привычка',r.date||r.createdAt,h.name,reduce?r.reason:'',ids,{key:'habit:'+h.id+':'+(r.id||r.date)});
   }
   if(reduce){
    const dates=new Set((h.overcomeHistory||[]).map(v=>v.date));
@@ -4163,7 +4166,7 @@ function archiveTimeline(){
  }
  for(const k of a.skills||[]){
   const ids=links(k);
-  for(const r of k.results||[])add('skills','result','Результат практики',r.date||r.createdAt,r.title,[k.name,r.detail].filter(Boolean).join(' · '),ids);
+  for(const r of k.results||[])add('skills','result','Результат практики',r.date||r.createdAt,r.title,[k.name,r.detail].filter(Boolean).join(' · '),ids,{key:'result:'+k.id+':'+(r.id||r.createdAt||r.date)});
   for(const r of k.levelHistory||[])if(!r.isInitial&&(r.fromLevel||!/начальный уровень при создании/i.test(r.note||'')))add('skills','level','Изменение уровня',r.date||r.createdAt,k.name,
    [[r.fromLevel,r.toLevel||r.level].filter(Boolean).join(' → '),r.note].filter(Boolean).join(' · '),ids);
  }
@@ -4178,10 +4181,13 @@ function archiveTimeline(){
   }
  }
  const ledger=Finance.get(),labels={in:'Поступление',out:'Расход',move:'Перевод',owe:'Возврат долга',lent:'Мне вернули долг'};
- for(const r of ledger.rows){
+ const savings=new Map(ledger.plans.filter(p=>p.type==='goal').map(p=>[p.id,{target:p.sum,total:0}]));
+ for(const r of ledger.rows.slice().sort((x,y)=>x.date.localeCompare(y.date))){
   if(r.void||r.a===-1)continue;
+  const goal=savings.get(r.plan),reachedGoal=!!goal&&goal.total<goal.target&&goal.total+r.sum>=goal.target;
+  if(goal)goal.total+=r.sum;
   const route=[ledger.accounts[r.a]?.name,r.kind==='move'?ledger.accounts[r.to]?.name:''].filter(Boolean).join(' → ');
-  add('finance',r.kind,labels[r.kind],r.date,r.cat||labels[r.kind],[Finance.money(r.sum),route,r.note].filter(Boolean).join(' · '),[],{sum:r.sum});
+  add('finance',r.kind,reachedGoal?'Цель накоплений достигнута':labels[r.kind],r.date,r.cat||labels[r.kind],[Finance.money(r.sum),route,r.note].filter(Boolean).join(' · '),[],{sum:r.sum,key:'finance:'+r.id,reachedGoal});
  }
  return rows.sort((a,b)=>b.timestamp-a.timestamp);
 }
@@ -4303,7 +4309,10 @@ function archiveView(){
  if(!Object.hasOwn(archiveCategories,archiveFilter))archiveFilter='all';
  const selectedSphere=archiveSphereId==null?null:lifeSphereById(archiveSphereId);
  if(!selectedSphere)archiveSphereId=null;
- const periodItems=archiveTab==='history'?allPeriodItems.filter(x=>(archiveFilter==='all'||x.category===archiveFilter)&&(!selectedSphere||x.sphereIds?.includes(String(selectedSphere.id)))):[];
+ const q=pathQuery.trim().toLowerCase().replace(/ё/g,'е');
+ const periodItems=archiveTab==='history'?pathRows(allPeriodItems).filter(x=>
+  (archiveFilter==='all'||x.category===archiveFilter)&&(!selectedSphere||x.sphereIds?.includes(String(selectedSphere.id)))&&
+  (!importantOnly||importantMoment(x)||x.starred)&&(!q||[x.title,x.label,x.detail,x.sourceText,personalDateLabel(x.timestamp)].join(' ').toLowerCase().replace(/ё/g,'е').includes(q))):[];
  const groups={};periodItems.forEach(item=>{const d=new Date(item.timestamp),key=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');(groups[key]||(groups[key]=[])).push(item)});
  const monthNames=['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
  const rangeButtons=[['1m','1 мес.'],['3m','3 мес.'],['6m','6 мес.'],['12m','12 мес.'],['year','По годам'],['all','Всё время'],['custom','Даты']];
@@ -4314,24 +4323,27 @@ function archiveView(){
   const label=String(item.label||''),completed=['goal','stage','calendar-event','mark','result','step'].includes(item.type)||item.entryType==='achievement';
   const date=personalDateLabel(item.timestamp);
   const goalDates=label==='Цель достигнута'&&item.startTimestamp?'<div class="archive-record-dates">Начата: '+(personalDateLabel(item.startTimestamp)||'дата не сохранена')+' · Завершена: '+date+'</div>':'';
-  return '<div class="archive-record"><div class="archive-record-head"><span class="archive-record-date">'+date+'</span><span class="p-chip archive-record-status'+(completed?' is-complete':'')+'">'+E(label)+'</span></div><div class="archive-record-title"><b>'+E(item.title)+'</b></div>'+(item.sourceText?'<div class="home-timeline-context">'+E(item.sourceText)+'</div>':'')+goalDates+(item.detail?'<div class="archive-record-detail">'+E(item.detail)+'</div>':'')+'</div>';
+  const actions='<div class="path-actions">'+(importantMoment(item)?'<span>★ Важный момент</span>':'<button data-a="path-star" data-key="'+E(item.key)+'" aria-pressed="'+item.starred+'">'+(item.starred?'★ В важном':'☆ В важное')+'</button>')+
+   (item.source&&item.type!=='legacy-milestone'?'<button '+sourceAttrs(item.source)+'>Открыть</button>':'')+
+   (item.source?'<button data-a="delete-timeline-record" data-key="'+E(item.key)+'" data-title="'+E(item.title)+'">Скрыть</button>':'')+'</div>';
+  return '<div class="archive-record"><div class="archive-record-head"><span class="archive-record-date">'+date+'</span><span class="p-chip archive-record-status'+(completed?' is-complete':'')+'">'+E(label)+'</span></div><div class="archive-record-title"><b>'+E(item.title)+'</b></div>'+(item.sourceText?'<div class="home-timeline-context">'+E(item.sourceText)+'</div>':'')+goalDates+(item.detail?'<div class="archive-record-detail">'+E(item.detail)+'</div>':'')+actions+'</div>';
  };
  const monthKeys=Object.keys(groups).sort((a,b)=>b.localeCompare(a));
  const singleMonthView=archiveRange==='1m';
  const timeline=monthKeys.map(key=>{
   const [yr,mo]=key.split('-').map(Number),title=monthNames[mo-1]+' '+yr,records=groups[key].map(renderArchiveRecord).join('');
   if(singleMonthView)return '<section class="archive-single-month-group"><div class="archive-single-month-heading"><span>'+title+'</span><small>'+ruCount(groups[key].length,'запись','записи','записей')+'</small></div><div class="archive-single-month-content">'+records+'</div></section>';
-  return '<details class="archive-month-group" data-archive-month="'+key+'"><summary><span class="archive-month-title">'+title+'</span><span class="archive-month-count">'+ruCount(groups[key].length,'запись','записи','записей')+'</span><span class="archive-month-chevron">⌄</span></summary><div class="archive-month-content">'+records+'</div></details>';
+  return '<details class="archive-month-group" '+(key===monthKeys[0]||q?'open':'')+' data-archive-month="'+key+'"><summary><span class="archive-month-title">'+title+'</span><span class="archive-month-count">'+ruCount(groups[key].length,'запись','записи','записей')+'</span><span class="archive-month-chevron">⌄</span></summary><div class="archive-month-content">'+records+'</div></details>';
  }).join('');
  const tabs=[['summary','Итоги'],['spheres','Сферы'],['history','Хронология']];
- const history=(selectedSphere?'<button class="p-action rv-filter" data-a="archive-entries" aria-label="Снять фильтр по сфере">'+E(selectedSphere.name)+' ×</button>':'')+'<div class="archive-filters"><label class="archive-filter-label" for="archive-filter">Тип записей · '+periodItems.length+'</label><select class="archive-filter-select" id="archive-filter">'+
-  Object.entries(archiveCategories).map(([key,title])=>'<option value="'+key+'" '+(archiveFilter===key?'selected':'')+'>'+title+'</option>').join('')+'</select></div>'+
-  (timeline||'<div class="p-card p-empty">За этот период нет записей по выбранному фильтру.</div>');
+ const history=pathTools()+'<div class="archive-filters"><label class="archive-filter-label" for="archive-filter">Раздел</label><select class="archive-filter-select" id="archive-filter">'+
+  Object.entries(archiveCategories).map(([key,title])=>'<option value="'+key+'" '+(archiveFilter===key?'selected':'')+'>'+title+'</option>').join('')+'</select></div><div id="path-results"><div class="p-muted">Записей · '+periodItems.length+'</div>'+
+  (timeline||'<div class="p-card p-empty">По выбранным условиям записей нет.</div>')+'</div>';
  const body=archiveTab==='history'?history:archiveTab==='spheres'?archiveLifeSphereSummaryHTML(bounds,allPeriodItems):archiveSummary(bounds,rows,allPeriodItems);
- return personalHeader('Архив и итоги','Что изменилось за выбранный период')+
+ return personalHeader('Мой путь','Итоги и история моей жизни')+
   '<div class="rv"><div class="rv-period"><div class="archive-range-grid">'+rangeButtons.map(([key,title])=>'<button class="p-action'+(archiveRange===key?' active':'')+'" data-a="archive-range" data-range="'+key+'" aria-pressed="'+(archiveRange===key)+'">'+title+'</button>').join('')+'</div>'+
   yearControls+dateControls+'<small>'+personalDateLabel(bounds.start)+' — '+personalDateLabel(bounds.end)+'</small></div>'+
-  '<div class="rv-tabs" role="group" aria-label="Раздел архива">'+tabs.map(([key,title])=>'<button data-a="archive-tab" data-tab="'+key+'" aria-pressed="'+(archiveTab===key)+'">'+title+'</button>').join('')+'</div>'+body+'</div>';
+  '<div class="rv-tabs" role="group" aria-label="Мой путь">'+tabs.map(([key,title])=>'<button data-a="archive-tab" data-tab="'+key+'" aria-pressed="'+(archiveTab===key)+'">'+title+'</button>').join('')+'</div>'+body+'</div>';
 }
 
 function requestDelete(type,id,stageId){
@@ -6156,7 +6168,7 @@ const Finance=(()=>{
 })()
 
 function render0(){
- const y=S.y,m=S.m,t=$('#app');t.classList.toggle('year-view-active',S.v==='y');if(S.v==='finance'){t.innerHTML=Finance.view();return}if(S.v==='appearance'){t.innerHTML=appearanceView();return}if(S.v==='home'){t.innerHTML=homeView();return}if(S.v==='activity'){t.innerHTML=activityView();return}if(S.v==='habits'){t.innerHTML=habitsView();return}if(S.v==='skills'){t.innerHTML=skillsView();return}if(S.v==='events'){t.innerHTML=eventsView();return}if(S.v==='journal'){t.innerHTML=journalView();return}if(S.v==='workouts'){t.innerHTML=workoutsView();return}if(S.v==='history'){S.v='archive';t.innerHTML=archiveView();return}if(S.v==='archive'){t.innerHTML=archiveView();return}if(S.v==='s'){t.innerHTML=stats();return}if(S.v==='d'){t.innerHTML=dataView();refreshVersions();refreshVersions(true);syncStatus();screenGate.status();return}if(S.v==='planner'){t.innerHTML=calPlannerView();return}
+ const y=S.y,m=S.m,t=$('#app');t.classList.toggle('year-view-active',S.v==='y');if(S.v==='finance'){t.innerHTML=Finance.view();return}if(S.v==='appearance'){t.innerHTML=appearanceView();return}if(S.v==='home'){t.innerHTML=homeView();return}if(S.v==='activity'){t.innerHTML=activityView();return}if(S.v==='habits'){t.innerHTML=habitsView();return}if(S.v==='skills'){t.innerHTML=skillsView();return}if(S.v==='events'){openPath();return}if(S.v==='journal'){t.innerHTML=journalView();return}if(S.v==='workouts'){t.innerHTML=workoutsView();return}if(S.v==='history'){S.v='archive';t.innerHTML=archiveView();return}if(S.v==='archive'){t.innerHTML=archiveView();return}if(S.v==='s'){t.innerHTML=stats();return}if(S.v==='d'){t.innerHTML=dataView();refreshVersions();refreshVersions(true);syncStatus();screenGate.status();return}if(S.v==='planner'){t.innerHTML=calPlannerView();return}
  if(S.v==='y'){
   let h='<div class="nav"><div class="l"><button class="calendar-step-btn" data-a="prev">‹</button><button class="pill" data-a="month">Месяц</button></div><div class="mt" style="color:var(--fg)">'+y+'</div><div class="r"><div class="calendar-history-actions">'+calendarHistoryButton('undo','Отменить последнее действие',H.length<2)+calendarHistoryButton('redo','Вернуть',RH.length===0)+'</div><button class="calendar-step-btn" data-a="next">›</button></div></div><div class="ym">';
   for(let i=0;i<12;i++){
@@ -6516,7 +6528,15 @@ document.addEventListener('click',e=>{
  if(a==='tab'){closeS();const target=b.dataset.v;if(target==='home'){Life.resetHome();window.scrollTo(0,0)}let calendarWasSwitched=false;if(target==='m'){if(S.v==='m'){S.v='planner';rememberCalendarMode('planner');calendarWasSwitched=true}else if(S.v==='planner'){S.v='m';rememberCalendarMode('m');calendarWasSwitched=true}else{S.v=lastCalendarMode;rememberCalendarMode(S.v)}}else S.v=target;S.lifeSphereId=null;render();if(calendarWasSwitched){const indicator=document.querySelector('#bottom-nav .nav-calendar-icon');if(indicator){indicator.classList.remove('is-switching');void indicator.offsetWidth;indicator.classList.add('is-switching');setTimeout(()=>indicator.classList.remove('is-switching'),520)}}}
  else if(a==='open-activity'){closeS();$('#dr').classList.remove('on');S.v='activity';S.lifeSphereId=null;render()}
  else if(a==='open-calendar'){closeS();$('#dr').classList.remove('on');S.v='m';rememberCalendarMode('m');S.lifeSphereId=null;render()}
- else if(a==='open-events'){feedFilter='all';feedQuery='';feedLimit=30;closeS();$('#dr').classList.remove('on');document.activeElement?.blur?.();appViewHistory.push(S.v||'home');S.v='events';S.lifeSphereId=null;render()}
+ else if(a==='open-events'){openPath()}
+ else if(a==='path-mode'){importantOnly=b.dataset.mode==='important';render()}
+ else if(a==='path-star'){
+  const stars=new Set(S.activity.pathStars||[]),key=b.dataset.key;
+  if(stars.has(key))stars.delete(key);else stars.add(key);
+  S.activity.pathStars=[...stars];save();
+  const expanded=Array.from(document.querySelectorAll('[data-archive-month][open]'),el=>el.dataset.archiveMonth);
+  render();document.querySelectorAll('[data-archive-month]').forEach(el=>el.open=expanded.includes(el.dataset.archiveMonth));
+ }
  else if(a==='go-back'){closeS();const previous=appViewHistory.pop()||'home';S.v=previous==='events'?'home':previous;S.lifeSphereId=null;render()}
  else if(a==='open-timeline-record'){
   const type=b.dataset.type||'',id=b.dataset.id||'',sphereId=b.dataset.lifeSphereId||'',goalId=b.dataset.goalId||'',dateKey=b.dataset.date||'';
@@ -6664,10 +6684,10 @@ document.addEventListener('click',e=>{
  else if(a==='activity'){closeS();$('#dr').classList.remove('on');S.v='activity';S.lifeSphereId=null;render()}
  else if(a==='workouts'){closeS();$('#dr').classList.remove('on');S.v='workouts';render()}
  else if(a==='finance'){closeS();$('#dr').classList.remove('on');Finance.open()}
- else if(a==='archive'){archiveSphereId=null;archiveFilter='all';archiveTab='summary';closeS();$('#dr').classList.remove('on');S.v='archive';render()}
+ else if(a==='archive'){importantOnly=false;pathQuery='';archiveSphereId=null;archiveFilter='all';archiveTab='summary';closeS();$('#dr').classList.remove('on');S.v='archive';render()}
  else if(a==='archive-tab'){archiveTab=b.dataset.tab;archiveSphereId=null;render()}
  else if(a==='archive-entries'){
-  archiveSphereId=b.dataset.id||null;archiveFilter='all';archiveTab='history';render();
+  importantOnly=false;pathQuery='';archiveSphereId=b.dataset.id||null;archiveFilter='all';archiveTab='history';render();
   document.querySelector('.rv-tabs')?.scrollIntoView({block:'start'});
  }
  else if(a==='archive-range'){archiveRange=b.dataset.range||'all';if(archiveRange==='year')archiveSelectedYear=new Date().getFullYear();if(archiveRange==='custom'){const bd=archivePeriodBounds();archiveFrom=archiveFrom||bd.start;archiveTo=archiveTo||bd.end}render()}
