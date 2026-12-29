@@ -2,7 +2,7 @@
 <html lang="ru"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-<title>Personal OS v190.81</title>
+<title>Personal OS v190.82</title>
 <meta name="application-name" content="Personal OS">
 <meta name="apple-mobile-web-app-title" content="Personal OS">
 <meta name="description" content="Personal OS — персональная система управления жизнью: сферы жизни, цели, планирование, тренировки и личная история.">
@@ -214,7 +214,6 @@ input.err,.ti.err,.rt.err,.sc.err,.av.err{border-color:#e35d55!important;box-sha
 .ws-weight-help{display:block;margin-top:4px;font-size:10px;line-height:1.35;color:var(--mut)}
 .ws-previous-session-note{margin-top:12px;padding:10px 11px;border:1px solid rgba(110,145,175,.3);border-radius:10px;background:rgba(110,145,175,.1);font-size:12px;line-height:1.45;color:var(--fg);overflow-wrap:anywhere;white-space:pre-wrap}
 .ws-previous-session-note .ws-reference-label{color:#8baec8}
-.ws-summary-wide{grid-column:1/-1}
 .ws-input-grid input.ws-invalid{border-color:#e35d55!important;box-shadow:0 0 0 1px rgba(227,93,85,.22)}
 .ws-validation-error{display:none;margin:10px 2px 0;padding:9px 10px;border:1px solid rgba(227,93,85,.35);border-radius:9px;background:rgba(227,93,85,.08);color:#ffaaa3;font-size:12px;line-height:1.4}
 .ws-autofill-note{margin-top:7px;font-size:11px;line-height:1.4;color:var(--mut)}
@@ -1465,7 +1464,7 @@ html,body{overflow-x:hidden!important;overflow-x:clip!important;}
 .archive-record-title{margin-top:1px!important}
 .archive-record-status.is-complete{color:#8be3a5!important;background:rgba(46,170,86,.13)!important;border-color:rgba(93,211,129,.42)!important}
 </style>
-<meta name="personal-os-version" content="190.81">
+<meta name="personal-os-version" content="190.82">
 
 <style id="v137-sphere-directions-modal">
 #pv{padding:12px!important;}
@@ -2083,9 +2082,209 @@ dialog.fndir[open]{display:flex;flex-direction:column;max-height:min(80dvh,670px
 #app .path-actions [aria-pressed=true],.path-actions span{color:var(--accent)}
 #app #path-sphere{width:100%;margin-top:8px;min-height:44px}
 #app .feed80 nav button{white-space:normal}
+</style>
+<style id="os-controls">
+/* One control layer takes precedence over the older per-theme !important rules.
+   Only action buttons and explicit segment groups opt in. */
+@layer controls {
+  :root { --os-alert:#ff827c; --os-radius:12px; --os-control-height:38px }
+  :root[data-skin=light] { --os-alert:#b32a2a }
+  :where(button.p-action,button.p-primary,button.li-primary,button.di-write,button.pill,
+    button.wb,button.pb,button.fin,button.add,button.flex-sphere-remove,
+    .p-actions>button,.stats-header>button,.path-actions>button,#dash-dialog footer button,
+    #life-editor footer button,.wallet footer button) {
+    border:1px solid var(--line)!important;border-radius:var(--os-radius)!important;
+    background:var(--surface)!important;color:var(--fg-soft,var(--fg))!important;
+    box-shadow:none!important;font-weight:600!important;line-height:1.3!important;
+    min-height:var(--os-control-height)!important;height:auto!important;box-sizing:border-box!important
+  }
+  :where(.p-actions,.p-modal-actions,.wallet footer,.fnbar,.habit-toolbar-actions) {align-items:stretch}
+  :is(button.p-primary,button.li-primary,button.di-write,button.add,
+    button.pb.on,button.fin.on,.p-action.is-pinned,.p-action.is-complete,.p-action.p-restore) {
+    background:var(--accent)!important;color:var(--accent-ink,var(--bg))!important;
+    border-color:transparent!important;font-weight:700!important
+  }
+  :is(button.p-danger,button.flex-sphere-remove,button[data-fnact^="deldebt-"]) {
+    color:var(--os-alert)!important;border-color:color-mix(in srgb,var(--os-alert) 40%,var(--line))!important
+  }
+  .p-action.fnaccount {text-align:left!important}
+  #sheet .sheet-topbar:has(.sheet-day) {height:43px!important;background:var(--card)!important}
+  #sheet .sheet-day {display:block;line-height:36px;font-size:15px}
+  #sheet .sheet-close {top:0!important;right:0!important}
+  #sheet .dots {box-sizing:border-box;padding-inline:41px!important;margin-bottom:10px!important}
+  button:focus-visible,.hx-card-menu>summary:focus-visible {outline:2px solid var(--accent)!important;outline-offset:2px!important}
+  input[type=checkbox],input[type=radio] {accent-color:var(--accent)!important}
+
+  @media(forced-colors:none) {
+    input[type=checkbox]:not(.hx-weekdays input) {
+      appearance:none!important;-webkit-appearance:none!important;display:inline-grid!important;
+      place-items:center!important;vertical-align:middle;box-sizing:border-box!important;flex:none!important;
+      width:22px!important;height:22px!important;min-width:22px!important;min-height:22px!important;
+      padding:0!important;margin:0!important;border-radius:50%!important;
+      border:1.6px solid var(--accent)!important;background:transparent!important;cursor:pointer
+    }
+    input[type=checkbox]:not(.hx-weekdays input):checked {
+      background:var(--accent)!important;color:var(--accent-ink,var(--bg))!important
+    }
+    input[type=checkbox]:not(.hx-weekdays input):checked:after {
+      content:"";width:20px;height:20px;background:currentColor;
+      --tick:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4.5 12.5 9.5 17.5 19.5 6.5' fill='none' stroke='black' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      -webkit-mask:var(--tick) center/contain no-repeat;mask:var(--tick) center/contain no-repeat
+    }
+    input[type=checkbox]:disabled {opacity:.55}
+  }
+  .os-attach {display:grid;position:relative;cursor:pointer}
+  /* Keep the native file chooser focusable without covering adjacent actions in WebKit. */
+  .os-attach input.os-file {
+    position:absolute!important;clip-path:inset(50%);pointer-events:none;overflow:hidden;
+    width:1px!important;height:1px!important;min-width:0!important;min-height:0!important;
+    padding:0!important;margin:0!important;border:0!important
+  }
+  .os-attach input:focus-visible+.ph {outline:2px solid var(--accent);outline-offset:2px}
+
+  /* Three or more options use the individual buttons from Finance.
+     Only a two-way switch shares one background, as on Today. */
+  .os-tabs {
+    --columns:repeat(2,minmax(0,1fr));--tab-size:14px;
+    --tab-bg:var(--surface);--tab-fg:var(--fg-soft,var(--fg));
+    --tab-edge:1px solid var(--line-strong,var(--line));--tab-radius:10px;
+    --active-edge:1px solid var(--accent-light,var(--accent));
+    --active-shadow:0 3px 12px rgba(var(--accent-rgb),.12);
+    display:grid!important;grid-template-columns:var(--columns)!important;gap:6px!important;
+    width:100%!important;min-width:0!important;flex:none!important;box-sizing:border-box!important;
+    align-items:stretch!important;padding:0!important;background:transparent!important;
+    border:0!important;border-radius:0!important;box-shadow:none!important;overflow:visible!important
+  }
+  .os-tabs:has(>button:nth-child(2):last-child) {
+    --tab-bg:transparent;--tab-fg:var(--mut);--tab-edge:0;--tab-radius:var(--os-radius);
+    --active-edge:0;--active-shadow:none;--tab-weight:600;
+    gap:4px!important;padding:4px!important;background:var(--surface)!important;
+    border:1px solid var(--line)!important;border-radius:16px!important
+  }
+  .os-tabs>button {
+    min-width:0!important;width:100%!important;min-height:var(--os-control-height)!important;height:auto!important;
+    padding:3px 2px!important;margin:0!important;border:var(--tab-edge)!important;border-radius:var(--tab-radius)!important;
+    background:var(--tab-bg)!important;color:var(--tab-fg)!important;box-shadow:none!important;
+    font-size:var(--tab-size)!important;font-weight:var(--tab-weight,500)!important;line-height:1.35!important;
+    white-space:normal!important;overflow-wrap:normal!important;text-align:center!important
+  }
+  .os-tabs>button:is(.active,[aria-pressed=true]) {
+    background:var(--accent)!important;color:var(--accent-ink,var(--bg))!important;font-weight:700!important;
+    border:var(--active-edge)!important;box-shadow:var(--active-shadow)!important
+  }
+  .os-tabs>button:focus-visible {outline-offset:-3px!important}
+  .os-tabs>button[aria-pressed=true]:focus-visible {outline-color:var(--accent-ink,var(--bg))!important}
+  .os-tabs.fin-areas {--columns:1.1fr .9fr 1.32fr 1.21fr;--tab-size:12px}
+  .os-tabs.workout-tabs {--columns:repeat(3,minmax(0,1fr));--tab-size:clamp(12px,3.8vw,14px)}
+  .os-tabs.rv-tabs {--columns:1fr 1fr 1.48fr;--tab-size:clamp(12px,3.6vw,14px)}
+  .feed80 .os-tabs {--columns:1fr 1.32fr;--tab-size:clamp(12px,3.6vw,14px)}
+  .os-tabs:is(.cal-mode-tabs,.fin-period) {--columns:repeat(4,minmax(0,1fr));--tab-size:clamp(12px,3.6vw,14px)}
+  .os-tabs.fin-tabs {--columns:1fr 1.3fr 1.4fr .75fr;--tab-size:clamp(12px,3.55vw,14px)}
+  .os-tabs.fin-filters {--columns:.65fr 1fr 1.1fr 1.3fr .87fr;--tab-size:clamp(12px,3vw,14px)}
+  .os-tabs.ws-period-picker {--columns:1fr 1fr 1fr .9fr 1.5fr;--tab-size:clamp(12px,3.1vw,14px)}
+  .os-tabs.archive-range-grid {--columns:repeat(12,minmax(0,1fr));--tab-size:clamp(12px,3.3vw,14px)}
+  .os-tabs.habit-filters {--columns:.5fr 1.3fr 1.5fr;--tab-size:12px}
+  @media(max-width:395px) {
+    .os-tabs.fin-filters {--columns:repeat(6,minmax(0,1fr))}
+    .os-tabs.fin-filters>button {grid-column:span 2}
+    .os-tabs.fin-filters>button:nth-child(n+4) {grid-column:span 3}
+  }
+  @media(max-width:365px) {
+    .os-tabs.fin-areas {--columns:1fr 1fr}
+    .os-tabs.ws-period-picker {--columns:repeat(6,minmax(0,1fr))}
+    .os-tabs.ws-period-picker>button {grid-column:span 2}
+    .os-tabs.ws-period-picker>button:nth-child(n+4) {grid-column:span 3}
+  }
+
+  @media(max-width:480px) {
+    .cal-event-actions:has(>button:nth-child(4)) {
+      display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important
+    }
+  }
+
+  /* Keep the same circle and stroke, with a smaller diameter in dense rows. */
+  .os-mark {width:1.14em!important;height:1.14em!important;vertical-align:-.2em;pointer-events:none;flex:none}
+  :is(.os-round,.dash-icon,.hx-card-menu>summary,button.object-pin-toggle) {
+    --size:40px;
+    display:inline-grid!important;place-items:center!important;flex:0 0 var(--size)!important;
+    box-sizing:border-box!important;appearance:none!important;padding:0!important;line-height:1!important;
+    height:var(--size)!important;width:var(--size)!important;min-height:var(--size)!important;min-width:var(--size)!important;
+    max-height:var(--size)!important;max-width:var(--size)!important;border-radius:50%!important;
+    border:1px solid var(--line)!important;background:var(--surface)!important;color:var(--accent)!important;
+    box-shadow:none!important
+  }
+  :is(.os-round,.dash-icon,button.object-pin-toggle)>svg {
+    width:calc(var(--size) * .54)!important;height:calc(var(--size) * .54)!important;
+    display:block!important;pointer-events:none;position:static!important;margin:0!important;transform:none!important
+  }
+  .os-round:is(.os-step,.calendar-history-btn,.sheet-close,.stage-check,.stage-delete,.ph,.ok,.no),
+  .os-round[data-a=delete-income-entry] {--size:34px}
+  button.object-pin-toggle,.os-round[data-ops] {--size:38px}
+  .wallet .fnmonth #finq~button {min-height:42px!important}
+  .wallet .fnmonth .os-round[data-fnact=clear] {--size:42px}
+  .os-round.ws-check {--size:36px}
+  .os-round:is(.gb,.rb,.sb,.habit-remove-record,.hx-day-delete),.hx-card-menu>summary {--size:30px}
+  .abt .os-round {--size:28px}
+  .os-round:is(.stage-check,.ws-check):not([aria-pressed=true]) {color:var(--mut)!important;border-color:var(--line-strong,var(--line))!important}
+  .os-round:is(.os-confirm,.has-photo,[aria-pressed=true],[aria-expanded=true]),button.object-pin-toggle.is-pinned {
+    background:var(--accent)!important;color:var(--accent-ink,var(--bg))!important;border-color:transparent!important
+  }
+  .os-round:is(.os-remove,.os-destructive) {
+    color:var(--os-alert)!important;background:var(--surface)!important;
+    border-color:color-mix(in srgb,var(--os-alert) 40%,var(--line))!important
+  }
+  .os-round:disabled {opacity:.36!important;color:var(--mut)!important}
+  :is(.td-check i,.li-box .os-mark) {
+    border:1.6px solid var(--accent)!important;background:transparent!important;box-sizing:border-box!important;
+    width:24px!important;height:24px!important;border-radius:50%!important;color:transparent!important
+  }
+  .td-check i .os-mark {width:21px!important;height:21px!important}
+  :is(.td-check,.li-box)[aria-pressed=true] :is(i,.os-mark) {
+    background:var(--accent)!important;color:var(--accent-ink,var(--bg))!important
+  }
+  .td-check[aria-pressed=true] i .os-mark {background:transparent!important}
+}
+/* Dashboard spacing is owned by the stack, regardless of section order. */
+#app .td-sections {display:grid;grid-template-columns:minmax(0,1fr);gap:15px}
+#app .td-sections>[data-home-block] {display:flow-root;min-width:0}
+#app .td-sections>[data-home-block]>:first-child {margin-top:0!important}
+#app .td-sections>[data-home-block]>:last-child {margin-bottom:0!important}
+#app [data-home-block=progress] .p-stat-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+#app [data-home-block=progress] .p-stat:last-child:nth-child(odd) {grid-column:1/-1}
+#app [data-home-block=progress] .p-stat {min-width:0;overflow-wrap:anywhere}
+#dash-dialog .dash-help {margin:0 0 14px;color:var(--mut);font-size:13px;line-height:1.45}
+#dash-options h4 {margin:19px 0 8px;color:var(--mut);font-size:13px}
+#dash-options .dash-shown {display:flex;flex-direction:column;gap:6px}
+#dash-options .dash-option {padding:5px 7px 5px 3px;gap:5px;background:var(--card);border:1px solid var(--line);border-radius:15px}
+#dash-options .dash-option label {min-width:0;line-height:1.25;font-weight:600;cursor:pointer;user-select:none;min-height:40px}
+#dash-options .dash-option label span {min-width:0;overflow-wrap:anywhere}
+#dash-options>.dash-option {padding-left:12px;margin-bottom:6px}
+#dash-options .dash-grip {
+ display:grid;place-items:center;width:34px;align-self:stretch;color:var(--mut);
+ touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none
+}
+#dash-options .dash-grip .os-mark {font-size:20px}
+#dash-options .os-round {--size:36px}
+#dash-options .dash-dragging {
+ z-index:1;position:relative;background:var(--surface);border-color:var(--accent);
+ box-shadow:0 5px 15px #0003;cursor:grabbing
+}
+#dash-options .dash-dragging .dash-grip {color:var(--accent);cursor:grabbing}
+.dash-sr {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(prefers-reduced-motion:no-preference) {
+ #dash-options .dash-moved {animation:home-move .7s ease-out}
+ @keyframes home-move {from {border-color:var(--accent)}}
+}
+@media(max-width:360px) {
+ #dash-dialog {padding:12px}
+ #dash-options .dash-option label {font-size:13px;gap:6px}
+ #dash-options .dash-option {gap:3px}
+ #dash-options .dash-grip {width:27px}
+ #dash-options .os-round {--size:32px}
+}
 </style></head><body>
 <div id="app" aria-label="Personal OS"></div><div id="global-history-toast" role="status" aria-live="polite"><span class="ght-message"></span><button type="button" data-global-history-toast-undo hidden>Отменить</button></div><nav id="bottom-nav"><button data-a="tab" data-v="home"><b>⌂</b>Главная</button><button data-a="tab" data-v="m" title="Переключить календарь доходов и событий" aria-label="Календарь: нажмите, чтобы переключить календарь доходов и событий"><b class="nav-calendar-icon">▦</b>Календарь</button><button data-a="menu"><b>☰</b>Меню</button></nav><div id="sheet"></div>
-<div id="dr"><div><div style="display:flex;justify-content:space-between;align-items:center;margin:0 4px 18px"><b style="font-size:20px">Меню</b><button aria-label="Закрыть меню" data-a="close-menu">✕</button></div><button type="button" class="p-action menu-search" data-dash="search" aria-haspopup="dialog"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10" cy="10" r="6.6"/><path d="m15 15 6 6"/></svg>Поиск по приложению</button><section class="menu-group"><div class="menu-group-title">МОЯ ЖИЗНЬ</div><p data-a="activity">Сферы жизни и цели</p><p data-a="habits">Привычки</p><p data-a="skills">Навыки</p><p data-a="journal">Дневник</p><p data-a="workouts">Тренировки</p><p data-a="finance">Финансы</p><p data-a="archive">Мой путь</p></section><section class="menu-group menu-group-system"><div class="menu-group-title">ПРИЛОЖЕНИЕ</div><p data-a="appearance">Оформление</p><p data-a="data">Данные и резервная копия</p></section><p class="m" style="margin-top:18px;border-top:1px solid var(--line)">Статистика календаря находится внутри календаря.</p></div></div><div id="pv"></div>
+<div id="dr"><div><div style="display:flex;justify-content:space-between;align-items:center;margin:0 4px 18px"><b style="font-size:20px">Меню</b><button aria-label="Закрыть меню" class="os-round" data-a="close-menu"><svg class="os-mark" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><button type="button" class="p-action menu-search" data-dash="search" aria-haspopup="dialog"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10" cy="10" r="6.6"/><path d="m15 15 6 6"/></svg>Поиск по приложению</button><section class="menu-group"><div class="menu-group-title">МОЯ ЖИЗНЬ</div><p data-a="activity">Сферы жизни и цели</p><p data-a="habits">Привычки</p><p data-a="skills">Навыки</p><p data-a="journal">Дневник</p><p data-a="workouts">Тренировки</p><p data-a="finance">Финансы</p><p data-a="archive">Мой путь</p></section><section class="menu-group menu-group-system"><div class="menu-group-title">ПРИЛОЖЕНИЕ</div><p data-a="appearance">Оформление</p><p data-a="data">Данные и резервная копия</p></section><p class="m" style="margin-top:18px;border-top:1px solid var(--line)">Статистика календаря находится внутри календаря.</p></div></div><div id="pv"></div>
 <script>
 const FC=['#2ec4b6','#f72585','#c8b6ff'];
 const RU=['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
@@ -2187,9 +2386,7 @@ function applyPlannerHistorySnapshot(snapshot){let q;try{q=JSON.parse(snapshot)}
 function undoPlannerAction(){if(PH.length<2)return;const current=PH.pop();PRH.push(current);if(PRH.length>100)PRH.shift();if(!applyPlannerHistorySnapshot(PH[PH.length-1])){PRH.pop();PH.push(current);}}
 function redoPlannerAction(){if(!PRH.length)return;const next=PRH.pop();PH.push(next);if(PH.length>100)PH.shift();if(!applyPlannerHistorySnapshot(next)){PH.pop();PRH.push(next);}}
 function calendarHistoryButton(action,label,disabled){
- const undo=action==='undo';
- const path=undo?'<path d="M4 10h10a6 6 0 1 1-5.65 8"/><path d="M8 6 4 10l4 4"/>':'<path d="M20 10H10a6 6 0 1 0 5.65 8"/><path d="m16 6 4 4-4 4"/>';
- return '<button class="calendar-history-btn" type="button" data-a="'+action+'" aria-label="'+label+'" title="'+label+'" '+(disabled?'disabled':'')+'><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+path+'</g></svg></button>';
+ return '<button class="os-round calendar-history-btn" type="button" data-a="'+action+'" aria-label="'+label+'" title="'+label+'" '+(disabled?'disabled':'')+'>'+osIcon(action)+'</button>';
 }
 const persist=()=>{const j=JSON.stringify({v:2,ts:Date.now(),mo:S.mo,d:S.d,free:S.free,activity:S.activity,incomeSpheres:S.incomeSpheres,incomeEntries:S.incomeEntries,workouts:S.workouts,workoutPlan:S.workoutPlan,calendarMode:S.calendarMode||'month',calendarFocus:S.calendarFocus||''});try{storeSnapshot(j)}catch(e){syncFailed=true;syncNotice('Не удалось сохранить на устройстве. Создайте резервную копию до закрытия.');return}cloudSave(j)};
 const save=()=>{if(S.v==='m'){const m0=S.mo[K(S.y,S.m)];if(m0)m0.auto=false}if(['m','y','s'].includes(S.v)){const j=calendarHistorySnapshot();if(j!==H[H.length-1]){H.push(j);if(H.length>100)H.shift();RH=[]}}else if(S.v==='planner'){const j=plannerHistorySnapshot();if(j!==PH[PH.length-1]){PH.push(j);if(PH.length>100)PH.shift();PRH=[]}}persist()};
@@ -2232,8 +2429,24 @@ const win=(x,o)=>{const[s,e]=sch(o);return[x.f??s,x.t??e]};
 const pay=(x,o)=>{const[s,e]=sch(o),[a,b]=win(x,o);if(o.u==='p')return Math.round(o.r*(x.q||0));if(o.u==='%')return Math.round((x.q||0)*o.r/100);if(o.u==='c'||e<=s)return 0;const w=Math.max(0,b-a);if(o.u==='h')return Math.ceil(o.r*w/60);if(w===e-s)return o.r;return Math.round(o.r*w/(e-s)/50)*50};
 const dp=(x,o)=>(o.u==='c'?(x.m||0):pay(x,o))+(x.bp||0)-(x.bm||0);
 const money=n=>{if(dashboard.masked())return '•••';n=Math.round(n);return n>=1000&&n%100==0?+(n/1000).toFixed(1)+'к':String(n)};
-const bts=(o,i)=>{const t=S.st[o.id];return t?'<button class="gb" data-a="'+(t==='del'?'delok':'save')+'" data-i="'+i+'">✓</button><button class="rb" data-a="cancel" data-i="'+i+'">✕</button>':'<button class="sb" data-a="exp" data-i="'+i+'">'+(S.open[o.id]?'▴':'▾')+'</button><button class="sb" data-a="delq" data-i="'+i+'"'+(o.done?' disabled':'')+'>🗑</button>'};
-const advBts=(o,i)=>S.adv[o.id]==='edit'?'<button class="gb" data-a="advok" data-i="'+i+'">✓</button><button class="rb" data-a="advno" data-i="'+i+'">✕</button>':'';
+// Shared strokes keep action icons independent of the platform font.
+const osPaths={
+ grip:'M9 5h.01M15 5h.01M9 12h.01M15 12h.01M9 19h.01M15 19h.01',
+ check:'M4.5 12.5 9.5 17.5 19.5 6.5', close:'M6 6l12 12M18 6 6 18',
+ prev:'M15 5l-7 7 7 7', next:'M9 5l7 7-7 7', up:'M5 15l7-7 7 7', down:'M5 9l7 7 7-7',
+ trash:'M3.5 6h17M9 6V3h6v3M5.5 6l1 14h11l1-14M10 10v6M14 10v6',
+ clip:'M20 11 11 20a5.65 5.65 0 0 1-8-8l9-9a4 4 0 0 1 5.66 5.66L9 17.32a2.25 2.25 0 0 1-3.18-3.18l8.1-8.1',
+ eye:'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12ZM15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0',
+ pin:'M14 3l7 7-3 1-4 4-1 5-9-9 5-1 4-4zM8.5 15.5 3 21',
+ undo:'M4 10h10a6 6 0 1 1-5.65 8M8 6 4 10l4 4',
+ redo:'M20 10H10a6 6 0 1 0 5.65 8M16 6l4 4-4 4'
+};
+function osIcon(key){
+ const weight=key==='grip'?3.4:key==='check'||key==='close'?2.25:1.9;
+ return '<svg class="os-mark" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="'+weight+'" stroke-linecap="round" stroke-linejoin="round"><path d="'+osPaths[key]+'"/></svg>';
+}
+const bts=(o,i)=>{const t=S.st[o.id];return t?'<button aria-label="Подтвердить" class="os-round os-confirm gb'+(t==='del'?' os-destructive':'')+'" data-a="'+(t==='del'?'delok':'save')+'" data-i="'+i+'">'+osIcon('check')+'</button><button aria-label="Отмена" class="os-round rb" data-a="cancel" data-i="'+i+'">'+osIcon('close')+'</button>':'<button class="os-round sb" aria-label="График работы" aria-expanded="'+!!S.open[o.id]+'" data-a="exp" data-i="'+i+'">'+osIcon(S.open[o.id]?'up':'down')+'</button><button class="os-round sb os-remove" aria-label="Удалить работу" data-a="delq" data-i="'+i+'"'+(o.done?' disabled':'')+'>'+osIcon('trash')+'</button>'};
+const advBts=(o,i)=>S.adv[o.id]==='edit'?'<button aria-label="Подтвердить" class="os-round os-confirm gb" data-a="advok" data-i="'+i+'">'+osIcon('check')+'</button><button aria-label="Отмена" class="os-round rb" data-a="advno" data-i="'+i+'">'+osIcon('close')+'</button>':'';
 const mkeys=()=>{const f=k=>{const[y,m]=k.split('-').map(Number);return y*12+m};return Object.keys(S.mo).sort((a,b)=>f(a)-f(b))};
 // Legacy files can contain different labels for one job. Resolve those for display
 // without mutating history. A carried-forward row is weaker than an explicit save.
@@ -2267,7 +2480,7 @@ function stats(){
  const sources=new Map(),names=jobNameIndex();
  const y=S.y,ms=[...Array(12)].map((_,i)=>({i,...mInc(K(y,i),sources)})),ys=ms.reduce((a,x)=>a+x.t,0),Y=ys||1,act=ms.filter(x=>x.t!==0),avg=ys/12,mx=Math.max(1,...ms.map(x=>Math.abs(x.t))),wd=ms.reduce((a,x)=>a+x.w,0),sj=ms.reduce((a,x)=>a+x.sj,0),flex=ms.reduce((a,x)=>a+x.flex,0),fdays=ms.reduce((a,x)=>a+x.fdays,0),workIncome=ys-sj-flex,bn=ms.reduce((a,x)=>a+x.bn,0),py=mInc(K(y-1,11)).t;
  const bs=act.length?act.reduce((a,x)=>x.t>a.t?x:a):null,ws=act.length>1?act.reduce((a,x)=>x.t<a.t?x:a):null,card=(l,v,s,w)=>'<div class="sk'+(w?' w':'')+'"><small>'+l+'</small><b>'+v+'</b>'+(s?'<small>'+s+'</small>':'')+'</div>';
- let h='<div class="top stats-header"><button data-a="month">‹ Календарь</button><b>Статистика</b></div><div class="nav"><div class="l"><button class="calendar-step-btn" data-a="prev">‹</button></div><div class="mt stats-year">'+y+'</div><div class="r"><button class="calendar-step-btn" data-a="next">›</button></div></div>';
+ let h='<div class="top stats-header"><button data-a="month">‹ Календарь</button><b>Статистика</b></div><div class="nav"><div class="l"><button aria-label="Назад" class="os-round os-step calendar-step-btn" data-a="prev">'+osIcon('prev')+'</button></div><div class="mt stats-year">'+y+'</div><div class="r"><button aria-label="Вперёд" class="os-round os-step calendar-step-btn" data-a="next">'+osIcon('next')+'</button></div></div>';
  h+='<div class="sg">'+card('Доход за '+y+' год',fmt(ys)+' ₽','',1)+card('Среднемесячный доход',fmt(avg)+' ₽','доход за год / 12 календарных месяцев')+card('Доп. доход · прежний учёт',fmt(sj)+' ₽',ys?Math.round(sj/ys*100)+'% от дохода':'')+card('Доход по сферам',fmt(flex)+' ₽','без фиксированного графика и ставки')+card('Дни с доходом по сферам',String(fdays),fdays?fmt(flex/fdays)+' ₽ в среднем за день':'')+card('Доплаты и штрафы',(bn>0?'+':'')+fmt(bn)+' ₽','за год')+card('Средний рабочий день',wd?fmt(workIncome/wd)+' ₽':'—',wd+' смен')+card('Средний доход за день с поступлением',fdays?fmt(flex/fdays)+' ₽':'—',fdays+' дней с доходом')+card('Лучший месяц',bs?RU[bs.i]:'—',bs?fmt(bs.t)+' ₽':'')+(ws?card('Слабый месяц',RU[ws.i],fmt(ws.t)+' ₽'):'')+'</div>';
  const pm=ms.map((_,i)=>mInc(K(y-1,i)).t),values=[...ms.map(x=>x.t),...pm];
  const low=Math.min(0,...values),high=Math.max(0,...values),span=high-low||1;
@@ -3039,12 +3252,12 @@ function sourceAttrs(item){
 }
 function timelineEntryHTML(item,compact,when){
  const done=importantMoment(item)||item.starred;
- const symbol=done?'★':({journal:'✎',workouts:'↗',calendar:'▦',events:'◇',habits:'✓',finance:'₽'})[item.category]||'•';
+ const symbol=done?'★':({journal:'✎',workouts:'↗',calendar:'▦',events:'◇',habits:osIcon('check'),finance:'₽'})[item.category]||'•';
  return '<button '+sourceAttrs(item.source)+' class="recent-row '+(done?'done':'')+'"><i aria-hidden="true">'+symbol+'</i><span><small>'+E(when)+' · '+E(item.label)+'</small><b>'+E(item.title)+'</b></span>'+dayIcon('right')+'</button>';
 }
 // Presentation preferences belong to the current local profile, outside the user's records.
 const dashboard=(()=>{
- const sections={quick:'Быстрые действия',agenda:'Планы на день',habits:'Привычки',finance:'Финансы',focus:'Цели в фокусе',more:'Другие разделы',progress:'Текущий прогресс',recent:'Последние события'};
+ const sections={quick:'Быстрые действия',steps:'Ближайшие шаги',agenda:'Планы на день',habits:'Привычки',finance:'Финансы',focus:'Цели в работе',more:'Другие разделы',progress:'Текущий прогресс',recent:'Последние события'};
  const defaults=()=>({order:Object.keys(sections),hidden:['recent'],mask:false});
  let prefs=defaults();
  function init(){
@@ -3056,7 +3269,13 @@ const dashboard=(()=>{
    const order=Array.isArray(p.order)?p.order:[];
    const before=order.includes('welcome')?['quick','agenda','habits','finance']:[];
    prefs.order=[...new Set([...before,...order,...keys])].filter(k=>keys.includes(k));
+   if(!order.includes('steps')){
+    prefs.order=prefs.order.filter(k=>k!=='steps');
+    const first=prefs.order.find(k=>!p.hidden?.includes(k));
+    prefs.order.splice(first==='quick'?prefs.order.indexOf(first)+1:0,0,'steps');
+   }
    prefs.hidden=keys.filter(k=>p.hidden?.includes(k));
+   if(keys.every(k=>k==='steps'||prefs.hidden.includes(k)))prefs.hidden=prefs.hidden.filter(k=>k!=='quick');
    prefs.mask=p.mask===true;
   }catch{}
  }
@@ -3079,36 +3298,119 @@ const dashboard=(()=>{
   const stamp=calDateLabel(calISO(new Date()),{weekday:'long',day:'numeric',month:'long'});
   const header='<div class="li-top td-top"><div><h2>Сегодня</h2><small>'+stamp.charAt(0).toUpperCase()+stamp.slice(1)+'</small></div><button class="dash-icon" data-dash="search" aria-label="Поиск по приложению">'+icon('search')+'</button>'+eye()+'<button class="dash-icon" aria-label="Настроить главную" data-dash="tune">'+icon('tune')+'</button></div>';
   const list=prefs.order.filter(k=>!prefs.hidden.includes(k));
-  const rows=list.map(k=>'<section data-home-block="'+k+'">'+blocks[k]()+'</section>');
-  rows.splice(list[0]==='quick'?1:0,0,Life.today());
-  return header+Life.tabs()+rows.join('');
+  const rows=list.map(k=>{
+   const content=blocks[k]();
+   return content?'<section data-home-block="'+k+'">'+content+'</section>':'';
+  });
+  return header+Life.tabs()+'<div class="td-sections">'+rows.join('')+'</div>';
  }
  const dlg=document.createElement('dialog');
  dlg.id='dash-dialog';document.body.append(dlg);
  dlg.onclose=()=>dlg.replaceChildren();
  function show(title,html){
-  dlg.innerHTML='<header><b>'+title+'</b><button aria-label="Закрыть" class="dash-icon">×</button></header>'+html;
+  dlg.innerHTML='<header><b>'+title+'</b><button aria-label="Закрыть" class="os-round dash-icon">'+osIcon('close')+'</button></header>'+html;
   dlg.querySelector('header button').onclick=()=>dlg.close();
   dlg.showModal();
  }
  function customize(){
   let order=prefs.order.slice(),hidden=new Set(prefs.hidden);
-  show('Настроить главную','<div class="dash-body"><p class="p-muted">Выбери блоки и расставь их по порядку.</p><div id="dash-options"></div></div><footer><button>Сбросить</button><button class="p-primary">Сохранить</button></footer>');
-  const list=dlg.querySelector('#dash-options');
+  const hasSteps=!!Life.today();
+  const available=k=>k!=='steps'||hasSteps;
+  const visible=()=>order.filter(k=>available(k)&&!hidden.has(k));
+  show('Настроить главную','<div class="dash-body"><p class="dash-help">Перетаскивай разделы за точки слева или нажимай стрелки. Сними галочку, чтобы скрыть раздел.</p><div id="dash-options"></div><div class="dash-sr" role="status"></div></div><footer><button>Сбросить</button><button class="p-primary">Сохранить</button></footer>');
+  const list=dlg.querySelector('#dash-options'),body=list.parentElement,live=body.querySelector('[role=status]');
   function paint(){
-   list.innerHTML=order.map((k,i)=>'<div class="dash-option"><label><input type="checkbox" '+(hidden.has(k)?'':'checked')+'>'+sections[k]+'</label><button aria-label="Выше · '+sections[k]+'" '+(!i?'disabled':'')+'>↑</button><button aria-label="Ниже · '+sections[k]+'" '+(i===order.length-1?'disabled':'')+'>↓</button></div>').join('');
-   Array.from(list.children).forEach((row,i)=>{
-    const input=row.querySelector('input');
-    input.disabled=!hidden.has(order[i])&&hidden.size===order.length-1;
-    input.onchange=()=>{if(input.checked)hidden.delete(order[i]);else hidden.add(order[i]);paint()};
-    row.querySelectorAll('button').forEach((b,j)=>b.onclick=()=>{
-     const dest=i+(j?1:-1);
-     [order[i],order[dest]]=[order[dest],order[i]];paint();
-    });
-   });
+   const shown=visible(),off=order.filter(k=>available(k)&&hidden.has(k));
+   const fixed=shown.filter(k=>k!=='steps').length===1;
+   function row(k,i){
+    const on=!hidden.has(k),locked=on&&fixed&&k!=='steps';
+    const arrow=(dir,title,disabled)=>'<button type="button" class="os-round" data-shift="'+dir+'" aria-label="'+title+' · '+sections[k]+'" '+(disabled?'disabled':'')+'>'+osIcon(dir)+'</button>';
+    return '<div class="dash-option" data-section="'+k+'">'+
+     (on?'<span class="dash-grip" aria-hidden="true">'+osIcon('grip')+'</span>':'')+
+     '<label><input type="checkbox" '+(on?'checked ':'')+(locked?'disabled':'')+'><span>'+sections[k]+'</span></label>'+
+     (on?arrow('up','Выше',!i)+arrow('down','Ниже',i===shown.length-1):'')+'</div>';
+   }
+   list.innerHTML='<div class="dash-shown">'+shown.map(row).join('')+'</div>'+
+    (off.length?'<h4>Скрытые разделы</h4>'+off.map(row).join(''):'');
   }
+  // Reorder only displayed slots. A hidden or temporarily empty block retains its position.
+  function move(keys,k,dir){
+   let i=0;
+   order=order.map(key=>available(key)&&!hidden.has(key)?keys[i++]:key);
+   paint();
+   const row=list.querySelector('[data-section="'+k+'"]');
+   if(dir){
+    const btn=row.querySelector('[data-shift="'+dir+'"]:enabled')||row.querySelector('button:enabled');
+    btn?.focus({preventScroll:true});
+   }
+   row.scrollIntoView({block:'nearest'});
+   row.classList.add('dash-moved');
+   live.textContent=sections[k]+' · '+(keys.indexOf(k)+1)+' из '+keys.length;
+  }
+  list.onchange=e=>{
+   const input=e.target,k=input.closest('[data-section]').dataset.section;
+   if(input.checked)hidden.delete(k);else hidden.add(k);
+   paint();
+   const next=list.querySelector('[data-section="'+k+'"] input');
+   next.focus({preventScroll:true});
+   if(input.checked)next.closest('.dash-option').scrollIntoView({block:'nearest'});
+   live.textContent=sections[k]+(input.checked?' на главной':' скрыто');
+  };
+  list.onclick=e=>{
+   const b=e.target.closest('[data-shift]');if(!b||b.disabled)return;
+   const k=b.closest('[data-section]').dataset.section,keys=visible(),i=keys.indexOf(k),dir=b.dataset.shift;
+   keys.splice(i,1);keys.splice(i+(dir==='up'?-1:1),0,k);move(keys,k,dir);
+  };
+  let drag=null;
+  function follow(){
+   if(!drag||!dlg.open)return;
+   const {row,y,offset}=drag,group=row.parentElement,viewport=body.getBoundingClientRect();
+   const edge=Math.min(46,viewport.height/4);
+   const speed=Math.max(-10,Math.min(10,(Math.max(0,y-viewport.bottom+edge)-Math.max(0,viewport.top+edge-y))/3));
+   if(speed)body.scrollTop+=speed;
+   const bounds=group.getBoundingClientRect();
+   const top=Math.max(bounds.top,Math.min(bounds.bottom-row.offsetHeight,y-offset));
+   const center=top+row.offsetHeight/2;
+   row.style.transform='';
+   for(const other of Array.from(group.children)){
+    if(other===row)continue;
+    const rect=other.getBoundingClientRect();
+    if(center<rect.top+rect.height/2){
+     if(row.nextElementSibling!==other)group.insertBefore(row,other);
+     break;
+    }
+    if(!other.nextElementSibling)group.append(row);
+   }
+   row.style.transform='translateY('+(top-row.getBoundingClientRect().top)+'px)';
+   drag.frame=requestAnimationFrame(follow);
+  }
+  list.onpointerdown=e=>{
+   const grip=e.target.closest('.dash-grip');
+   if(!grip||drag||!e.isPrimary||e.button!==0)return;
+   e.preventDefault();
+   const row=grip.parentElement;
+   drag={row,id:e.pointerId,y:e.clientY,offset:e.clientY-row.getBoundingClientRect().top};
+   list.setPointerCapture(e.pointerId);row.classList.add('dash-dragging');
+  };
+  list.onpointermove=e=>{
+   if(drag?.id!==e.pointerId)return;
+   drag.y=e.clientY;
+   if(!drag.frame)follow();
+  };
+  function finish(e){
+   if(!drag||drag.id!==e.pointerId)return;
+   const {row,id}=drag;
+   if(e.type==='pointerup'&&drag.frame){
+    cancelAnimationFrame(drag.frame);drag.y=e.clientY;follow();
+   }
+   cancelAnimationFrame(drag.frame);drag=null;
+   if(list.hasPointerCapture(id))list.releasePointerCapture(id);
+   if(e.type==='pointerup')move(Array.from(row.parentElement.children,r=>r.dataset.section),row.dataset.section);
+   else paint();
+  }
+  list.onpointerup=list.onpointercancel=list.onlostpointercapture=finish;
   paint();
-  dlg.querySelector('footer button').onclick=()=>{order=defaults().order;hidden=new Set(defaults().hidden);paint()};
+  dlg.querySelector('footer button').onclick=()=>{order=defaults().order;hidden=new Set(defaults().hidden);paint();body.scrollTop=0};
   dlg.querySelector('footer button:last-child').onclick=()=>{if(commit({...prefs,order,hidden:[...hidden]}))dlg.close()};
  }
  const normalize=s=>String(s??'').toLocaleLowerCase('ru-RU').replace(/ё/g,'е').replace(/\s+/g,' ').trim();
@@ -3197,7 +3499,6 @@ const Life=(()=>{
   right:'<path d="m9 6 6 6-6 6"/>',
   back:'<path d="m15 6-6 6 6 6"/>',
   add:'<path d="M5 12h14M12 5v14"/>',
-  check:'<path d="m5 12 4 4 10-10"/>',
   edit:'<path d="M13 6 18 11M4 20l5-1 12-12a2 2 0 0 0 0-3l-1-1a2 2 0 0 0-3 0L5 15z"/>',
   life_default_1:'<path d="M21 11c2-7-5-10-9-5C8 1 1 4 3 11c1 4 7 9 9 10 2-1 5-4 7-6M3 12h5l2-4 3 8 2-4h6"/>',
   life_default_2:'<path d="M2 12h4l4-9 4 18 4-9h4"/>',
@@ -3233,12 +3534,12 @@ const Life=(()=>{
    (s.outlook==null||validEntry(s.outlook))&&(s.outlookHistory==null||Array.isArray(s.outlookHistory)&&s.outlookHistory.every(validEntry)));
  }
  function tabs(){
-  return '<div class="li-tabs" role="group" aria-label="Главная"><button data-life="today" aria-pressed="'+!overview+'">Сегодня</button><button data-life="overview" aria-pressed="'+overview+'">Моя жизнь</button></div>';
+  return '<div class="li-tabs os-tabs" role="group" aria-label="Главная"><button data-life="today" aria-pressed="'+!overview+'">Сегодня</button><button data-life="overview" aria-pressed="'+overview+'">Моя жизнь</button></div>';
  }
  function step(s){
   const o=state(s);
   if(!o.step)return '<button class="li-primary"'+attr('next',s)+'>'+icon('add')+'Выбрать шаг</button>';
-  return '<div class="li-step"><button class="li-box"'+attr('toggle',s)+' aria-label="'+(o.done?'Отменить выполнение':'Выполнить шаг')+'" aria-pressed="'+!!o.done+'">'+icon('check')+'</button>'+
+  return '<div class="li-step"><button class="li-box"'+attr('toggle',s)+' aria-label="'+(o.done?'Отменить выполнение':'Выполнить шаг')+'" aria-pressed="'+!!o.done+'">'+osIcon('check')+'</button>'+
    '<button class="li-copy"'+attr(o.done?'next':'editStep',s)+'><small>'+(o.done?'Выполнено · '+date(o.done):'Ближайший шаг')+'</small><strong>'+E(o.step)+'</strong></button>'+
    (o.done?'<button class="li-link"'+attr('next',s)+'>Следующий шаг '+icon('right')+'</button>':'')+'</div>';
  }
@@ -3246,7 +3547,7 @@ const Life=(()=>{
   const o=state(s);
   if(!o.step)return '<button class="li-link"'+attr(s.outlook?'next':'edit',s)+'>'+icon('add')+(s.outlook?'Выбрать шаг':'Заполнить')+'</button>';
   const label=(o.done?'Отменить выполнение':'Выполнить шаг')+' · '+E(s.name);
-  return '<div class="li-compact"><button class="li-box"'+attr('toggle',s)+' aria-label="'+label+'" aria-pressed="'+!!o.done+'">'+icon('check')+'</button>'+
+  return '<div class="li-compact"><button class="li-box"'+attr('toggle',s)+' aria-label="'+label+'" aria-pressed="'+!!o.done+'">'+osIcon('check')+'</button>'+
    '<button class="li-copy"'+attr(o.done?'next':day?'detail':'editStep',s)+'>'+(day?'<small>'+E(s.name)+'</small>':'')+'<strong>'+E(o.step)+'</strong>'+
    (o.done?'<small>Выполнено · Следующий шаг ›</small>':'')+'</button></div>';
  }
@@ -3271,11 +3572,11 @@ const Life=(()=>{
   if(!g)return state(s).step?compactStep(s,day):'';
   const stages=g.stages||[],idx=stages.indexOf(stage),last=undoStages.get(g);
   const canUndo=last&&last.done&&stages.includes(last);
-  const line=stage?'<div class="li-compact path-next"><button class="li-box"'+attr('stage',s)+' data-goal="'+E(g.id)+'" data-stage="'+E(stage.id)+'" aria-label="Выполнить этап · '+E(stage.title)+'">'+icon('check')+'</button>'+
+  const line=stage?'<div class="li-compact path-next"><button class="li-box"'+attr('stage',s)+' data-goal="'+E(g.id)+'" data-stage="'+E(stage.id)+'" aria-label="Выполнить этап · '+E(stage.title)+'">'+osIcon('check')+'</button>'+
    '<button class="li-copy"'+attr('showGoal',s)+'><small>'+(day?E(s.name)+' · '+E(g.title)+' · ':'')+'Этап '+(idx+1)+' из '+stages.length+'</small><strong>'+E(stage.title)+'</strong></button></div>':
    stages.length?'<button class="li-link path-finished"'+attr('showGoal',s)+'>'+(day?E(s.name)+' · ':'')+'Все этапы пройдены '+icon('right')+'</button>':
    '<button class="li-link" data-a="add-stage" data-id="'+E(g.id)+'">'+icon('add')+'Добавить первый этап</button>';
-  return line+(canUndo?'<div class="path-undo"><span>✓ '+E(last.title)+'</span><button class="li-link"'+attr('undoStage',s)+' data-goal="'+E(g.id)+'" data-stage="'+E(last.id)+'">Отменить</button></div>':'');
+  return line+(canUndo?'<div class="path-undo"><span>'+osIcon('check')+' '+E(last.title)+'</span><button class="li-link"'+attr('undoStage',s)+' data-goal="'+E(g.id)+'" data-stage="'+E(last.id)+'">Отменить</button></div>':'');
  }
  function pathway(s){
   const p=plan(s),g=p.goal,hs=p.habits,stages=g?.stages||[];
@@ -3307,7 +3608,7 @@ const Life=(()=>{
  function pickGoal(s){
   const p=plan(s);
   dlg.innerHTML='<header><small>'+E(s.name)+'</small><h3 id="li-title" tabindex="-1" autofocus>Из какой цели взять шаг?</h3></header><div class="li-fields">'+
-   p.goals.map(g=>'<button class="path-option"'+attr('setGoal',s)+' data-goal="'+E(g.id)+'" aria-pressed="'+(g===p.goal)+'"><span>'+E(g.title)+'<small>'+E(firstStage(g)?.title||((g.stages||[]).length?'Все этапы пройдены':'Пока без этапов'))+'</small></span>'+(g===p.goal?icon('check'):'')+'</button>').join('')+
+   p.goals.map(g=>'<button class="path-option"'+attr('setGoal',s)+' data-goal="'+E(g.id)+'" aria-pressed="'+(g===p.goal)+'"><span>'+E(g.title)+'<small>'+E(firstStage(g)?.title||((g.stages||[]).length?'Все этапы пройдены':'Пока без этапов'))+'</small></span>'+(g===p.goal?osIcon('check'):'')+'</button>').join('')+
    '</div><footer><button data-life="cancel">Закрыть</button><button class="li-primary"'+attr('showGoal',s)+'>К цели</button></footer>';
   dlg.showModal();
  }
@@ -3320,7 +3621,7 @@ const Life=(()=>{
  }
  function habitLine(h){
   const build=h.type==='build',marked=build&&(h.records||[]).some(r=>r.date===goalLocalTodayISO());
-  return '<div class="path-habit">'+(build?'<button class="li-box" data-life="mark" data-id="'+E(h.id)+'" aria-pressed="'+marked+'" aria-label="Отметка за сегодня · '+E(h.name)+'">'+icon('check')+'</button>':'')+
+  return '<div class="path-habit">'+(build?'<button class="li-box" data-life="mark" data-id="'+E(h.id)+'" aria-pressed="'+marked+'" aria-label="Отметка за сегодня · '+E(h.name)+'">'+osIcon('check')+'</button>':'')+
    '<button class="li-related" '+(build?'data-life="habit"':'data-hx="history-open"')+' data-id="'+E(h.id)+'"><span>'+E(h.name)+'<small>'+(build?(marked?'Сегодня выполнено':'Отметить за сегодня'):typeof hxStreakLabel==='function'?'Без срыва · '+hxStreakLabel(h):'Вредная привычка')+'</small></span>'+icon('right')+'</button></div>';
  }
  function related(s){
@@ -3408,7 +3709,7 @@ const Life=(()=>{
   const ordered=[...spheres].sort((a,b)=>Number(!!b.priority)-Number(!!a.priority));
   const stats='<div class="area-stats"><div class="p-stat"><small>В работе</small><b>'+active+'</b></div><div class="p-stat"><small>Достигнуто</small><b>'+(goals.length-active)+'</b></div>'+
    '<button class="p-stat li-priority-stat" data-life="choose" '+(!spheres.length?'disabled':'')+'><small>Приоритеты</small><b>'+ordered.filter(s=>s.priority).length+'</b>'+icon('edit')+'</button></div>';
-  const tabs='<div class="li-tabs"><button data-life="areas" aria-pressed="'+!goalsTab+'">Сферы · '+spheres.length+'</button><button data-life="allGoals" aria-pressed="'+goalsTab+'">Все цели · '+goals.length+'</button></div>';
+  const tabs='<div class="li-tabs os-tabs"><button data-life="areas" aria-pressed="'+!goalsTab+'">Сферы · '+spheres.length+'</button><button data-life="allGoals" aria-pressed="'+goalsTab+'">Все цели · '+goals.length+'</button></div>';
   const cards=ordered.map(s=>{
    const linked=sphereGoals(s),n=linked.filter(g=>g.status!=='done').length,hs=allHabits(s).length;
    return '<article class="area-card"><button class="area-open" data-a="open-life-sphere" data-id="'+E(s.id)+'"><span class="area-icon">'+icon(s.id)+'</span><span class="area-info"><b>'+E(s.name)+(s.priority?' <i aria-label="В приоритете">★</i>':'')+'</b>'+
@@ -3635,7 +3936,7 @@ function todayView(){
   const n=useful.filter(marked).length;
   return '<div class="td-tile">'+heading('habits','Привычки',useful.length?n+' из '+useful.length:'Все')+
    (useful.length?'<div class="td-track"><i style="width:'+100*n/useful.length+'%"></i></div>'+useful.slice(0,4).map(h=>
-    '<button class="td-check" data-life="mark" data-id="'+E(h.id)+'" aria-pressed="'+!!marked(h)+'"><i>'+(marked(h)?'✓':'')+'</i>'+E(h.name)+'</button>').join(''):'')+
+    '<button class="td-check" data-life="mark" data-id="'+E(h.id)+'" aria-pressed="'+!!marked(h)+'"><i>'+(marked(h)?osIcon('check'):'')+'</i>'+E(h.name)+'</button>').join(''):'')+
    (reduce.length?'<div class="td-reduce"><small>Вредные привычки</small>'+reduce.slice(0,2).map(h=>
     '<button class="td-head" data-hx="history-open" data-id="'+E(h.id)+'"><span>'+E(h.name)+'</span><small>'+(typeof hxStreakLabel==='function'?'Без срыва · '+hxStreakLabel(h):'История')+dayIcon('right')+'</small></button>').join('')+'</div>':'')+
    (!active.length?'<button class="td-empty" data-hx="new-open">Добавить первую привычку</button>':
@@ -3649,7 +3950,7 @@ function todayView(){
  }
  return dashboard.home({
   quick:()=>'<div class="td-actions" role="group" aria-label="Быстрые действия">'+actions.map(([key,title,action])=>'<button data-today="'+key+'" data-a="'+action+'">'+dayIcon(key)+title+'</button>').join('')+'</div>',
-  agenda,habits,finance,
+  steps:Life.today,agenda,habits,finance,
   more:()=>'<div class="td-actions">'+[['workouts','Спорт'],['journal','Дневник'],['skills','Навыки'],['archive','Мой путь']].map(([key,title])=>'<button data-a="'+key+'">'+title+'</button>').join('')+'</div>',
   progress:()=>{
    const monthJournalEntries=S.activity.journalEntries.filter(entry=>String(entry.date||'').slice(0,7)===date.slice(0,7)).length;
@@ -3669,7 +3970,7 @@ function eventOriginLabel(event){
  const sphere=event?.lifeSphereId?lifeSphereById(event.lifeSphereId):null;return sphere?'Сфера: '+sphere.name:'Общая запись · без сферы жизни';
 }
 function pathTools(){
- return '<div class="feed80"><nav aria-label="Значимость"><button data-a="path-mode" data-mode="all" aria-pressed="'+!importantOnly+'">Все события</button><button data-a="path-mode" data-mode="important" aria-pressed="'+importantOnly+'">Важные моменты</button></nav>'+
+ return '<div class="feed80"><nav class="os-tabs" aria-label="Значимость"><button data-a="path-mode" data-mode="all" aria-pressed="'+!importantOnly+'">Все события</button><button data-a="path-mode" data-mode="important" aria-pressed="'+importantOnly+'">Важные моменты</button></nav>'+
  '<input type="search" id="path-search" aria-label="Поиск по истории" placeholder="Название, текст или дата" value="'+E(pathQuery)+'">'+
  '<select id="path-sphere" class="archive-filter-select" aria-label="Сфера жизни"><option value="">Все сферы</option>'+
  S.activity.lifeSpheres.map(s=>'<option value="'+E(s.id)+'" '+(String(s.id)===archiveSphereId?'selected':'')+'>'+E(s.name)+'</option>').join('')+'</select></div>';
@@ -3686,7 +3987,7 @@ document.addEventListener('input',e=>{
 function journalEntryTypeLabel(type){return ({note:'Заметка',event:'Событие',idea:'Идея',achievement:'Достижение'}[type]||'Заметка')}
 function localPinButtonHTML(type,item){
  const pinned=!!item?.pinned,label=pinned?'Открепить':'Закрепить';
- return '<button type="button" class="p-action object-pin-toggle'+(pinned?' is-pinned':'')+'" data-a="toggle-local-pin" data-type="'+E(type)+'" data-id="'+E(item?.id||'')+'" aria-label="'+label+'" title="'+label+'">📌</button>';
+ return '<button type="button" class="p-action object-pin-toggle'+(pinned?' is-pinned':'')+'" data-a="toggle-local-pin" data-type="'+E(type)+'" data-id="'+E(item?.id||'')+'" aria-label="'+label+'" title="'+label+'">'+osIcon('pin')+'</button>';
 }
 function toggleLocalPin(type,id){
  const collections={goal:S.activity.goals,journalEntry:S.activity.journalEntries,sphereNote:S.activity.sphereNotes};
@@ -3737,7 +4038,7 @@ const Diary=(()=>{
  }
  function week(d){
   const start=calShift(d,-(calParse(d).getDay()+6)%7),dates=new Set(S.activity.journalEntries.map(dayFor));
-  return '<div class="di-weekbar"><button data-diary="prev" aria-label="Предыдущая неделя">‹</button><button data-diary="date">'+calDateLabel(d,{day:'numeric',month:'long',year:'numeric'})+'</button><button data-diary="next" aria-label="Следующая неделя">›</button><input type="date" aria-label="Перейти к дате" id="di-pick" data-manual-date-ui="native" value="'+E(d)+'"></div>'+
+  return '<div class="di-weekbar"><button class="os-round os-step" data-diary="prev" aria-label="Предыдущая неделя">'+osIcon('prev')+'</button><button data-diary="date">'+calDateLabel(d,{day:'numeric',month:'long',year:'numeric'})+'</button><button class="os-round os-step" data-diary="next" aria-label="Следующая неделя">'+osIcon('next')+'</button><input type="date" aria-label="Перейти к дате" id="di-pick" data-manual-date-ui="native" value="'+E(d)+'"></div>'+
    '<div class="di-week">'+['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].map((name,i)=>{
     const iso=calShift(start,i);
     return '<button data-diary="day" data-date="'+iso+'" aria-label="'+calDateLabel(iso)+'" aria-pressed="'+(iso===d)+'"><small>'+name+'</small><b>'+Number(iso.slice(-2))+'</b><i class="'+(dates.has(iso)?'di-dot':'')+'"></i></button>';
@@ -3747,7 +4048,7 @@ const Diary=(()=>{
   ensurePersonal();
   const d=current();
   return '<div class="diary"><div class="li-top"><h2>Дневник</h2><button data-diary="today">Сегодня</button></div>'+
-   '<div class="li-tabs"><button data-diary="day" aria-pressed="'+!all+'">День</button><button data-diary="all" aria-pressed="'+all+'">Все записи</button></div>'+
+   '<div class="li-tabs os-tabs"><button data-diary="day" aria-pressed="'+!all+'">День</button><button data-diary="all" aria-pressed="'+all+'">Все записи</button></div>'+
    (all?'<input id="di-search" type="search" aria-label="Поиск по дневнику" placeholder="Найти в дневнике" value="'+E(query)+'">':
    week(d)+'<section class="di-invite">'+art+'<small>Моё настроение</small><h3>Как прошёл день?</h3>'+choices(0,false)+'<button class="di-write" data-a="journal-new">＋ Новая запись</button></section>')+
    '<section id="di-list">'+entries()+'</section></div>';
@@ -3939,8 +4240,8 @@ function goalCard(g){
   +'<button type="button" class="stage-grip" data-stage-grip="1" data-goal-id="'+g.id+'" data-stage-id="'+st.id+'" aria-label="Перетащить этап" title="Зажми и перетащи">⠿</button>'
   +'<span class="stage-number">'+(index+1)+'.</span>'
   +'<span class="stage-title" style="'+(st.done?'text-decoration:line-through;opacity:.55':'')+'">'+E(st.title)+'</span>'
-  +'<button type="button" class="p-action stage-check'+(st.done?' is-done':'')+'" data-a="toggle-stage" data-id="'+g.id+'" data-stage-id="'+st.id+'" aria-label="'+(st.done?'Отметить невыполненным':'Отметить выполненным')+'" aria-pressed="'+(st.done?'true':'false')+'" title="'+(st.done?'Снять отметку выполнения':'Отметить этап выполненным')+'"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 8.5 6.5 13 13.5 3"/></svg></button>'
-  +'<button class="p-action stage-delete" data-a="delete-stage" data-id="'+g.id+'" data-stage-id="'+st.id+'" aria-label="Удалить этап"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4 12 12 M12 4 4 12"/></svg></button></div>').join('');
+  +'<button type="button" class="p-action os-round stage-check'+(st.done?' is-done':'')+'" data-a="toggle-stage" data-id="'+g.id+'" data-stage-id="'+st.id+'" aria-label="'+(st.done?'Отметить невыполненным':'Отметить выполненным')+'" aria-pressed="'+(st.done?'true':'false')+'" title="'+(st.done?'Снять отметку выполнения':'Отметить этап выполненным')+'">'+osIcon('check')+'</button>'
+  +'<button class="p-action os-round os-remove stage-delete" data-a="delete-stage" data-id="'+g.id+'" data-stage-id="'+st.id+'" aria-label="Удалить этап">'+osIcon('close')+'</button></div>').join('');
  const periodBounds=(g.periodType&&g.periodDate)?goalPeriodBounds(g.periodType,g.periodDate):null;
  const periodStart=periodBounds?goalCalendarDate(periodBounds.start):null,periodEnd=periodBounds?goalCalendarDate(periodBounds.end):null;
  const dateText=d=>d?d.toLocaleDateString('ru-RU',{day:'2-digit',month:'2-digit',year:'numeric'}):'';
@@ -3952,7 +4253,7 @@ function goalCard(g){
  +(g.description?'<div class="p-muted" style="margin-top:8px">'+E(g.description)+'</div>':'')
  +(goalHabits.length?'<div class="goal-linked-habits" style="margin-top:6px"><div class="p-muted" style="font-size:11px;font-weight:600">Связанные привычки</div>'+linkedHabitsHTML(goalHabits)+'</div>':'')
  +(!done&&stages.length?'<details class="direction-goal-stages" data-stage-group="'+g.id+'"><summary><b class="direction-goal-stages-title">Этапы</b><span class="direction-goal-stages-meta stage-progress-count" data-stage-count="'+g.id+'">'+sd+' из '+stages.length+'</span><span class="direction-goal-stages-chevron">⌄</span></summary><div class="direction-goal-stages-content"><div class="p-progress" data-stage-progress="'+g.id+'"><i style="width:'+(sd/stages.length*100)+'%"></i></div>'+stageRows+'</div></details>':'')
- +'<div class="goal-card-actions" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">'+localPinButtonHTML('goal',g)+(done?'<button class="p-action p-restore" style="padding:6px 12px;min-height:30px;font-size:12px" data-a="restore-goal" data-id="'+g.id+'">Вернуть в работу</button>':'<button class="p-action p-primary" style="padding:6px 12px;min-height:30px;font-size:12px" data-a="complete-goal" data-id="'+g.id+'">Завершить цель</button>')+(done?'':'<button class="p-action" data-a="add-stage" data-id="'+g.id+'">+ Этап</button>')+'<button type="button" class="p-action" aria-label="Действия с целью" aria-expanded="false" data-ops><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><circle cx="4" cy="10" r="1.65"/><circle cx="10" cy="10" r="1.65"/><circle cx="16" cy="10" r="1.65"/></svg></button></div><div class="goal-extra" hidden>' +(done?'':'<button class="p-action" data-a="edit-goal" data-id="'+g.id+'">Изменить</button>')+'<button class="p-action p-danger" data-a="delete-goal" data-id="'+g.id+'">Удалить</button></div></div>';
+ +'<div class="goal-card-actions" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">'+localPinButtonHTML('goal',g)+(done?'<button class="p-action p-restore" style="padding:6px 12px;min-height:30px;font-size:12px" data-a="restore-goal" data-id="'+g.id+'">Вернуть в работу</button>':'<button class="p-action p-primary" style="padding:6px 12px;min-height:30px;font-size:12px" data-a="complete-goal" data-id="'+g.id+'">Завершить цель</button>')+(done?'':'<button class="p-action" data-a="add-stage" data-id="'+g.id+'">+ Этап</button>')+'<button type="button" class="p-action os-round" aria-label="Действия с целью" aria-expanded="false" data-ops><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><circle cx="4" cy="10" r="1.65"/><circle cx="10" cy="10" r="1.65"/><circle cx="16" cy="10" r="1.65"/></svg></button></div><div class="goal-extra" hidden>' +(done?'':'<button class="p-action" data-a="edit-goal" data-id="'+g.id+'">Изменить</button>')+'<button class="p-action p-danger" data-a="delete-goal" data-id="'+g.id+'">Удалить</button></div></div>';
 }
 function changeGoalStage(g,st,undo=false){
  // Undo from the priority card cancels that check, while reopening later retains history.
@@ -4276,9 +4577,6 @@ function archiveSummary(bounds,rows,items){
   ['Привычек преодолено',c.overcome],['Изменений уровня навыков',c.level],['Дней с дневником',c.days],['Заметок по сферам',c['sphere-note']],
   ['Событий в календаре выполнено',c['calendar-event']],['Событий и достижений',(c.event||0)+(c['legacy-milestone']||0)],['Дней с заметкой или фото',c.calendar]];
  const remaining=more.filter(x=>x[1]);
- const sessions=(S.workouts||[]).filter(w=>{const key=workoutDateKey(personalLocalDateTimestamp(w.date||w.createdAt));return key>=bounds.start&&key<=bounds.end});
- const workout=workoutPeriodSummary(sessions,archiveParseDate(bounds.start).getTime(),archiveParseDate(bounds.end).getTime()+86400000);
- if(workout.volumeKnown)remaining.push(['Объём тренировок',workout.volume]);
  let html='<div class="rv-metrics">'+metrics.map(([k,n])=>'<div><b>'+(n||0)+'</b><small>'+k+'</small></div>').join('')+'</div>';
  if(!items.length&&!current.days.length&&!current.flexible)html+=hint('За этот период данных пока нет. Можно выбрать другие даты.');
  if(remaining.length)html+=card('За этот период',archiveLines(remaining));
@@ -4317,7 +4615,7 @@ function archiveView(){
  const monthNames=['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
  const rangeButtons=[['1m','1 мес.'],['3m','3 мес.'],['6m','6 мес.'],['12m','12 мес.'],['year','По годам'],['all','Всё время'],['custom','Даты']];
  const lastYear=archiveRange==='year'?archiveAvailableDates(rows).reduce((max,d)=>Math.max(max,d.getFullYear()),new Date().getFullYear()):0;
- const yearControls=archiveRange==='year'?'<div class="archive-year-panel"><div class="archive-year-kicker">Просмотр по 1 календарному году</div><div class="archive-year-picker"><button class="p-action" data-a="archive-year-prev" aria-label="Предыдущий год">‹</button><b>'+archiveSelectedYear+'</b><button class="p-action" data-a="archive-year-next" aria-label="Следующий год" '+(archiveSelectedYear>=lastYear?'disabled':'')+'>›</button></div></div>':'';
+ const yearControls=archiveRange==='year'?'<div class="archive-year-panel"><div class="archive-year-kicker">Просмотр по 1 календарному году</div><div class="archive-year-picker"><button class="os-round os-step p-action" data-a="archive-year-prev" aria-label="Предыдущий год">'+osIcon('prev')+'</button><b>'+archiveSelectedYear+'</b><button class="os-round os-step p-action" data-a="archive-year-next" aria-label="Следующий год" '+(archiveSelectedYear>=lastYear?'disabled':'')+'>'+osIcon('next')+'</button></div></div>':'';
  const dateControls=archiveRange==='custom'?'<div class="archive-custom-dates"><div><label for="archive-from">С</label><input id="archive-from" type="date" value="'+E(archiveFrom||bounds.start)+'"></div><div><label for="archive-to">По</label><input id="archive-to" type="date" value="'+E(archiveTo||bounds.end)+'"></div></div>':'';
  const renderArchiveRecord=item=>{
   const label=String(item.label||''),completed=['goal','stage','calendar-event','mark','result','step'].includes(item.type)||item.entryType==='achievement';
@@ -4341,9 +4639,9 @@ function archiveView(){
   (timeline||'<div class="p-card p-empty">По выбранным условиям записей нет.</div>')+'</div>';
  const body=archiveTab==='history'?history:archiveTab==='spheres'?archiveLifeSphereSummaryHTML(bounds,allPeriodItems):archiveSummary(bounds,rows,allPeriodItems);
  return personalHeader('Мой путь','Итоги и история моей жизни')+
-  '<div class="rv"><div class="rv-period"><div class="archive-range-grid">'+rangeButtons.map(([key,title])=>'<button class="p-action'+(archiveRange===key?' active':'')+'" data-a="archive-range" data-range="'+key+'" aria-pressed="'+(archiveRange===key)+'">'+title+'</button>').join('')+'</div>'+
+  '<div class="rv"><div class="rv-period"><div class="archive-range-grid os-tabs">'+rangeButtons.map(([key,title])=>'<button class="p-action'+(archiveRange===key?' active':'')+'" data-a="archive-range" data-range="'+key+'" aria-pressed="'+(archiveRange===key)+'">'+title+'</button>').join('')+'</div>'+
   yearControls+dateControls+'<small>'+personalDateLabel(bounds.start)+' — '+personalDateLabel(bounds.end)+'</small></div>'+
-  '<div class="rv-tabs" role="group" aria-label="Мой путь">'+tabs.map(([key,title])=>'<button data-a="archive-tab" data-tab="'+key+'" aria-pressed="'+(archiveTab===key)+'">'+title+'</button>').join('')+'</div>'+body+'</div>';
+  '<div class="rv-tabs os-tabs" role="group" aria-label="Мой путь">'+tabs.map(([key,title])=>'<button data-a="archive-tab" data-tab="'+key+'" aria-pressed="'+(archiveTab===key)+'">'+title+'</button>').join('')+'</div>'+body+'</div>';
 }
 
 function requestDelete(type,id,stageId){
@@ -4469,7 +4767,7 @@ function workoutExerciseRowHTML(ex={}){
  '<input class="we-sets" type="text" inputmode="text" maxlength="20" placeholder="Подходы" value="'+E(ex.sets??'')+'">'+
  '<input class="we-reps" type="text" inputmode="text" maxlength="30" placeholder="Повторы" value="'+E(ex.reps??'')+'">'+
  '<input class="we-weight" type="text" inputmode="text" maxlength="40" placeholder="Вес / нагрузка" value="'+E(ex.weight??'')+'">'+
- '<button type="button" class="p-action p-danger" data-a="remove-workout-exercise" aria-label="Убрать упражнение">×</button></div>';
+ '<button type="button" class="os-round os-remove p-action p-danger" data-a="remove-workout-exercise" aria-label="Убрать упражнение">'+osIcon('close')+'</button></div>';
 }
 function workoutExerciseMatch(workout,ex){
  if(!workout||!Array.isArray(workout.exercises))return null;
@@ -4558,28 +4856,7 @@ function workoutMetricChange(previous,current,key){
 function workoutStatsMetricHTML(label,value,change){
  return '<div class="ws-timeline-metric"><small>'+label+'</small><b>'+E(label==='Вес / нагрузка'?workoutWeightDisplay(value):(value||'—'))+'</b><span class="ws-timeline-change '+change.kind+'">'+E(change.text)+'</span></div>';
 }
-function workoutCountNumber(value){
- const text=String(value??'').trim();
- return /^\d+$/.test(text)?Number(text):null;
-}
-function workoutTotalRepetitions(value,setCount=null){
- const text=String(value??'').trim();
- if(!text||/[–-]/.test(text)||!/^[\d\s/;,]+$/.test(text))return null;
- const values=(text.match(/\d+/g)||[]).map(Number);
- if(!values.length)return null;
- if(values.length===1&&Number.isFinite(setCount)&&setCount>1)return values[0]*setCount;
- return values.reduce((sum,n)=>sum+n,0);
-}
 function workoutPeriodSummary(list,periodStart,periodEnd=Date.now()){
- let volume=0,volumeKnown=0;
- list.forEach(workout=>(Array.isArray(workout.exercises)?workout.exercises:[]).forEach(ex=>{
-  if(ex.done===false)return;
-  const repCount=workoutTotalRepetitions(ex.reps,workoutCountNumber(ex.sets));
-  const weight=workoutCompareNumber(ex.weight,'weight');
-  if(repCount!==null&&weight&&weight.unit==='кг'){
-   volume+=repCount*weight.value;volumeKnown++;
-  }
- }));
  const now=Date.now();
  const start=periodStart!==null?periodStart:(list.length?Math.min(...list.map(w=>w.date||now)):now);
  // Use the entire selected interval. Clamping a calendar-month archive to today
@@ -4591,9 +4868,7 @@ function workoutPeriodSummary(list,periodStart,periodEnd=Date.now()){
  const fmt=n=>Number.isInteger(n)?String(n):n.toFixed(1).replace('.',',');
  return {
   sessions:list.length,
-  frequency:fmt(frequency)+' / мес.',
-  volume:volumeKnown?fmt(Math.round(volume*10)/10)+' кг×повт.':'—',
-  volumeKnown
+  frequency:fmt(frequency)+' / мес.'
  };
 }
 function workoutPeriodComparisonHTML(records){
@@ -4624,14 +4899,12 @@ function workoutStatsView(archiveBounds=null){
  const summaryStart=archiveBounds?(archiveBounds.start&&archiveRange==='all'?actualFirstWorkout:(archiveStart?archiveStart.getTime():actualFirstWorkout)):cutoff;
  const summaryEnd=archiveBounds&&archiveEnd?archiveEnd.getTime():Date.now();
  const summary=workoutPeriodSummary(inRange,summaryStart,summaryEnd);
- const labels=[['1m','1 месяц'],['3m','3 месяца'],['6m','6 месяцев'],['1y','1 год'],['all','Всё время']];
- const periods=archiveBounds?'<div class="ws-stat-intro">Период совпадает с выбранным периодом архива: '+E(archiveBounds.label)+' ('+E(personalDateLabel(archiveBounds.start))+' — '+E(personalDateLabel(archiveBounds.end))+').</div>':'<div class="ws-period-picker">'+labels.map(([key,label])=>'<button class="p-action '+(range===key?'active':'')+'" data-a="workout-stats-range" data-range="'+key+'">'+label+'</button>').join('')+'</div>';
+ const labels=[['1m','1 мес.'],['3m','3 мес.'],['6m','6 мес.'],['1y','1 год'],['all','Всё время']];
+ const periods=archiveBounds?'<div class="ws-stat-intro">Период совпадает с выбранным периодом архива: '+E(archiveBounds.label)+' ('+E(personalDateLabel(archiveBounds.start))+' — '+E(personalDateLabel(archiveBounds.end))+').</div>':'<div class="ws-period-picker os-tabs">'+labels.map(([key,label])=>'<button class="p-action '+(range===key?'active':'')+'" data-a="workout-stats-range" aria-pressed="'+(range===key)+'" data-range="'+key+'">'+label+'</button>').join('')+'</div>';
  let html='<div class="workout-summary">'+
   '<div class="p-stat"><small>Тренировок</small><b>'+summary.sessions+'</b></div>'+
   '<div class="p-stat"><small>В среднем в месяц</small><b>'+summary.frequency+'</b></div>'+
-  '<div class="p-stat ws-summary-wide"><small>Суммарный тренировочный объём</small><b>'+summary.volume+'</b></div>'+
- '</div>'+periods+
- '';
+ '</div>'+periods;
  if(!inRange.length)return html+'<div class="p-card p-empty ws-stat-empty">За выбранный период тренировок пока нет.</div>';
  const days=S.workoutPlan||[];
  if(!days.length)return html+'<div class="p-card p-empty ws-stat-empty">Сейчас нет дней в тренировочном плане, с которыми можно связать историю упражнений.</div>';
@@ -4659,7 +4932,7 @@ function workoutStatsView(archiveBounds=null){
    const summaryTrend=last&&first&&records.length>1?workoutTrend(first.exercise,last.exercise):{kind:'na',label:records.length?'Одна запись':'Нет записей'};
    return '<div class="ws-stat-exercise"><button type="button" class="ws-stat-exercise-toggle" data-a="toggle-workout-stat-exercise" data-key="'+E(key)+'" aria-expanded="'+String(expanded)+'"><span class="ws-stat-exercise-name"><b>'+E(ex.name||'Упражнение')+'</b><small>'+ruCount(records.length,'запись','записи','записей')+(last?' · последнее: '+E(workoutDateLabel(last.workout.date)):'')+'</small></span><span class="ws-trend '+summaryTrend.kind+'">'+E(summaryTrend.label)+'</span><span class="ws-stat-chevron">'+(expanded?'−':'+')+'</span></button>'+workoutPeriodComparisonHTML(records)+(expanded?'<div class="ws-timeline">'+timeline+'</div>':'')+'</div>';
   }).join('');
-  return '<div class="p-card ws-stat-day"><button type="button" class="ws-stat-day-toggle" data-a="toggle-workout-stat-day" data-day-id="'+E(String(day.id))+'" aria-expanded="'+String(dayExpanded)+'"><span class="ws-stat-day-title"><b>'+E(day.title||'Тренировочный день')+' · '+E(day.subtitle||'')+'</b><small>'+sessions.length+' тренировок за период</small></span><span class="p-chip">'+(day.exercises||[]).length+' упр.</span><span class="ws-stat-chevron">'+(dayExpanded?'−':'+')+'</span></button>'+(dayExpanded?(exercises||'<div class="p-muted" style="margin-top:10px">В этом дне нет упражнений.</div>'):'')+'</div>';
+  return '<div class="p-card ws-stat-day"><button type="button" class="ws-stat-day-toggle" data-a="toggle-workout-stat-day" data-day-id="'+E(String(day.id))+'" aria-expanded="'+String(dayExpanded)+'"><span class="ws-stat-day-title"><b>'+E(day.title||'Тренировочный день')+(day.subtitle?' · '+E(day.subtitle):'')+'</b><small>'+ruCount(sessions.length,'тренировка','тренировки','тренировок')+' за период</small></span><span class="p-chip">'+(day.exercises||[]).length+' упр.</span><span class="ws-stat-chevron">'+(dayExpanded?'−':'+')+'</span></button>'+(dayExpanded?(exercises||'<div class="p-muted" style="margin-top:10px">В этом дне нет упражнений.</div>'):'')+'</div>';
  }).join('');
  const unlinked=inRange.filter(w=>!w.planDayId).length;
  if(unlinked)html+='<div class="p-muted" style="margin:10px 3px">Отдельных тренировок без привязки к дню программы за период: '+unlinked+'. Они входят в общую историю, но не распределяются по упражнениям программы.</div>';
@@ -4680,17 +4953,17 @@ function workoutHistoryCalendarHTML(list){
   cells+=count?'<button class="wh-calendar-day has-workout '+(selected?'selected':'')+'" data-a="workout-history-calendar-day" data-date="'+key+'" title="'+ruCount(count,'тренировка','тренировки','тренировок')+'">'+day+'</button>':'<span class="wh-calendar-empty wh-calendar-day">'+day+'</span>';
  }
  const weekdays=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].map(x=>'<span class="wh-calendar-weekday">'+x+'</span>').join('');
- return '<div class="wh-calendar"><div class="wh-calendar-head"><b>Календарь тренировок</b><button class="p-action wh-calendar-toggle" data-a="workout-history-calendar-toggle">'+(workoutHistoryCalendarOpen?'Свернуть':'Развернуть')+'</button></div>'+(workoutHistoryCalendarOpen?'<div class="wh-calendar-month"><button data-a="workout-history-calendar-prev" aria-label="Предыдущий месяц">‹</button><b>'+RU[monthIndex]+' '+year+'</b><button data-a="workout-history-calendar-next" aria-label="Следующий месяц">›</button></div><div class="wh-calendar-grid">'+weekdays+cells+'</div><div class="wh-calendar-legend">Золотые даты — дни с сохранёнными тренировками. Нажми на дату, чтобы показать занятия за этот день.</div>':'')+'</div>';
+ return '<div class="wh-calendar"><div class="wh-calendar-head"><b>Календарь тренировок</b><button class="p-action wh-calendar-toggle" data-a="workout-history-calendar-toggle">'+(workoutHistoryCalendarOpen?'Свернуть':'Развернуть')+'</button></div>'+(workoutHistoryCalendarOpen?'<div class="wh-calendar-month"><button class="os-round os-step" data-a="workout-history-calendar-prev" aria-label="Предыдущий месяц">'+osIcon('prev')+'</button><b>'+RU[monthIndex]+' '+year+'</b><button class="os-round os-step" data-a="workout-history-calendar-next" aria-label="Следующий месяц">'+osIcon('next')+'</button></div><div class="wh-calendar-grid">'+weekdays+cells+'</div><div class="wh-calendar-legend">Золотые даты — дни с сохранёнными тренировками. Нажми на дату, чтобы показать занятия за этот день.</div>':'')+'</div>';
 }
 function workoutsView(){
  ensurePersonal();
  const tab=['plan','history','stats'].includes(S.workoutTab)?S.workoutTab:'plan';
- const tabs='<div class="workout-tabs"><button class="'+(tab==='plan'?'active':'')+'" data-a="workout-tab" data-tab="plan">Мой план</button><button class="'+(tab==='history'?'active':'')+'" data-a="workout-tab" data-tab="history">История</button><button class="'+(tab==='stats'?'active':'')+'" data-a="workout-tab" data-tab="stats">Статистика</button></div>';
+ const tabs='<div class="workout-tabs os-tabs"><button class="'+(tab==='plan'?'active':'')+'" aria-pressed="'+(tab==='plan')+'" data-a="workout-tab" data-tab="plan">Мой план</button><button class="'+(tab==='history'?'active':'')+'" aria-pressed="'+(tab==='history')+'" data-a="workout-tab" data-tab="history">История</button><button class="'+(tab==='stats'?'active':'')+'" aria-pressed="'+(tab==='stats')+'" data-a="workout-tab" data-tab="stats">Статистика</button></div>';
  if(tab==='plan'){
   const days=S.workoutPlan||[];
   const cards=days.map((day,idx)=>{
    const exercises=(day.exercises||[]).map((ex,i)=>'<div class="plan-ex-item"><b>'+(i+1)+'. '+E(ex.name||'Упражнение')+'</b><small>'+[ex.sets?E(ex.sets)+' подх.':'',ex.reps?E(ex.reps)+' повт.':'',ex.weight?E(ex.weight):''].filter(Boolean).join(' · ')+'</small></div>').join('');
-   return '<div class="p-card plan-day-card"><div class="p-row" style="align-items:flex-start"><div style="flex:1;min-width:0"><h3>'+E(day.title||('День '+(idx+1)))+'</h3><div class="p-muted">'+E(day.subtitle||'')+'</div></div><span class="p-chip">'+(day.exercises||[]).length+' упр.</span></div>'+(day.notes?'<div class="plan-note-callout"><span class="plan-note-callout-label">Заметка ко всему тренировочному дню</span><div class="plan-note-callout-text">'+E(day.notes)+'</div></div>':'')+'<div class="plan-ex-list">'+(exercises||'<div class="p-muted">Упражнения пока не добавлены.</div>')+'</div><div class="plan-day-actions"><button class="p-action p-primary" data-a="start-plan-workout" data-id="'+E(day.id)+'">Начать тренировку</button><button class="p-action" data-a="edit-plan-day" data-id="'+E(day.id)+'">Изменить</button><button class="p-action" data-a="move-plan-day-up" data-id="'+E(day.id)+'" title="Переместить выше">↑</button><button class="p-action" data-a="move-plan-day-down" data-id="'+E(day.id)+'" title="Переместить ниже">↓</button><button class="p-action p-danger" data-a="delete-plan-day" data-id="'+E(day.id)+'">Удалить</button></div></div>';
+   return '<div class="p-card plan-day-card"><div class="p-row" style="align-items:flex-start"><div style="flex:1;min-width:0"><h3>'+E(day.title||('День '+(idx+1)))+'</h3><div class="p-muted">'+E(day.subtitle||'')+'</div></div><span class="p-chip">'+(day.exercises||[]).length+' упр.</span></div>'+(day.notes?'<div class="plan-note-callout"><span class="plan-note-callout-label">Заметка ко всему тренировочному дню</span><div class="plan-note-callout-text">'+E(day.notes)+'</div></div>':'')+'<div class="plan-ex-list">'+(exercises||'<div class="p-muted">Упражнения пока не добавлены.</div>')+'</div><div class="plan-day-actions"><button class="p-action p-primary" data-a="start-plan-workout" data-id="'+E(day.id)+'">Начать тренировку</button><button class="p-action" data-a="edit-plan-day" data-id="'+E(day.id)+'">Изменить</button><button class="p-action os-round os-step" data-a="move-plan-day-up" data-id="'+E(day.id)+'" title="Переместить выше">'+osIcon('up')+'</button><button class="p-action os-round os-step" data-a="move-plan-day-down" data-id="'+E(day.id)+'" title="Переместить ниже">'+osIcon('down')+'</button><button class="p-action p-danger" data-a="delete-plan-day" data-id="'+E(day.id)+'">Удалить</button></div></div>';
   }).join('');
   return personalHeader('Тренировки','Твоя программа и настройка упражнений')+tabs+
    '<div class="p-section"><h3>Моя программа</h3><div class="plan-section-actions">'+sectionHistoryControls('workouts')+'<button class="p-action p-primary" data-a="add-plan-day">+ Добавить день</button></div></div>'+
@@ -4728,7 +5001,7 @@ function workoutsView(){
    const detail=exercises.length?'<div class="workout-exercises">'+exercises.map((x,i)=>{
     const plan=[x.targetSets?E(x.targetSets)+' подх.':'',x.targetReps?E(x.targetReps)+' повт.':'',x.targetWeight?E(x.targetWeight):''].filter(Boolean).join(' · ');
     const actual=[x.sets?E(x.sets)+' подх.':'',x.reps?E(x.reps)+' повт.':'',x.weight!==''&&x.weight!=null?E(workoutWeightDisplay(x.weight)):''].filter(Boolean).join(' · ');
-    return '<div class="workout-exercise"><b>'+(i+1)+'. '+E(x.name||'Упражнение')+'</b>'+(plan?'<small>План: '+plan+'</small>':'')+(actual?'<small>Факт: '+actual+'</small>':'<small>Фактические показатели не заполнены</small>')+(typeof x.done==='boolean'?'<small class="'+(x.done?'ws-history-done':'ws-history-undone')+'">'+(x.done?'✓ Выполнено':'Не отмечено')+'</small>':'')+'</div>';
+    return '<div class="workout-exercise"><b>'+(i+1)+'. '+E(x.name||'Упражнение')+'</b>'+(plan?'<small>План: '+plan+'</small>':'')+(actual?'<small>Факт: '+actual+'</small>':'<small>Фактические показатели не заполнены</small>')+(typeof x.done==='boolean'?'<small class="'+(x.done?'ws-history-done':'ws-history-undone')+'">'+(x.done?osIcon('check')+' Выполнено':'Не отмечено')+'</small>':'')+'</div>';
    }).join('')+'</div>':'<div class="p-muted" style="margin-top:8px">Упражнения не записаны.</div>';
    return '<div class="wh-history-session"><div class="wh-history-session-head"><button type="button" class="wh-history-session-toggle" data-a="toggle-workout-history-entry" data-id="'+E(w.id)+'" aria-expanded="'+String(isExpanded)+'"><span class="wh-history-session-copy"><b>'+E(w.title||'Тренировка')+'</b><small>'+workoutDateLabel(w.date)+'</small></span><span class="wh-history-session-count">'+completed+'/'+exercises.length+' выполнено</span><span class="wh-history-chevron">'+(isExpanded?'−':'+')+'</span></button><button type="button" class="p-action p-danger wh-delete-btn" data-a="delete-workout" data-id="'+E(w.id)+'" aria-label="Удалить эту тренировку">Удалить</button></div>'+(isExpanded?'<div class="wh-history-session-detail">'+detail+(w.note?'<div class="wh-history-note"><b>Заметка к этой тренировке</b><div>'+E(w.note)+'</div></div>':'')+'</div>':'')+'</div>';
   }).join('');
@@ -4747,7 +5020,7 @@ function workoutPlanWeightInputValue(value){
 }
 function planExerciseEditorHTML(ex={},idx=0){
  const originalWeight=String(ex.weight??'').trim(),inputWeight=workoutPlanWeightInputValue(originalWeight);
- return '<div class="plan-editor-exercise" data-plan-exercise data-plan-exercise-id="'+E(ex.id||'')+'" data-original-weight="'+E(originalWeight)+'" data-initial-weight="'+E(inputWeight)+'"><div class="plan-editor-exercise-top"><b>Упражнение <span class="plan-ex-index">'+(idx+1)+'</span></b><div class="plan-editor-exercise-controls"><button type="button" class="p-action" data-a="plan-ex-up" title="Выше">↑</button><button type="button" class="p-action" data-a="plan-ex-down" title="Ниже">↓</button><button type="button" class="p-action p-danger" data-a="remove-plan-exercise" title="Удалить">×</button></div></div><label>Название упражнения</label><input class="plan-ex-name" type="text" name="planExerciseName" maxlength="100" autocomplete="off" autocorrect="off" autocapitalize="sentences" spellcheck="false" placeholder="Например, жим гантелей лёжа" value="'+E(ex.name||'')+'"><div class="plan-editor-grid"><div><label>Подходы</label><input class="plan-ex-sets" maxlength="12" placeholder="3" value="'+E(ex.sets??'')+'"></div><div><label>Повторы</label><input class="plan-ex-reps" maxlength="24" placeholder="8-12" value="'+E(ex.reps??'')+'"></div><div><label>Стартовый вес</label><div class="plan-weight-wrap"><input class="plan-ex-weight" type="text" inputmode="decimal" maxlength="10" value="'+E(inputWeight)+'" placeholder="0"></div></div></div><label>Заметка к этому упражнению (необязательно)</label><textarea class="plan-ex-note" maxlength="300" placeholder="Особенности выполнения, оборудование и т. п.">'+E(ex.note||'')+'</textarea></div>';
+ return '<div class="plan-editor-exercise" data-plan-exercise data-plan-exercise-id="'+E(ex.id||'')+'" data-original-weight="'+E(originalWeight)+'" data-initial-weight="'+E(inputWeight)+'"><div class="plan-editor-exercise-top"><b>Упражнение <span class="plan-ex-index">'+(idx+1)+'</span></b><div class="plan-editor-exercise-controls"><button type="button" class="p-action os-round os-step" data-a="plan-ex-up" title="Выше">'+osIcon('up')+'</button><button type="button" class="p-action os-round os-step" data-a="plan-ex-down" title="Ниже">'+osIcon('down')+'</button><button aria-label="Удалить" type="button" class="os-round os-remove os-step p-action p-danger" data-a="remove-plan-exercise" title="Удалить">'+osIcon('close')+'</button></div></div><label>Название упражнения</label><input class="plan-ex-name" type="text" name="planExerciseName" maxlength="100" autocomplete="off" autocorrect="off" autocapitalize="sentences" spellcheck="false" placeholder="Например, жим гантелей лёжа" value="'+E(ex.name||'')+'"><div class="plan-editor-grid"><div><label>Подходы</label><input class="plan-ex-sets" maxlength="12" placeholder="3" value="'+E(ex.sets??'')+'"></div><div><label>Повторы</label><input class="plan-ex-reps" maxlength="24" placeholder="8-12" value="'+E(ex.reps??'')+'"></div><div><label>Стартовый вес</label><div class="plan-weight-wrap"><input class="plan-ex-weight" type="text" inputmode="decimal" maxlength="10" value="'+E(inputWeight)+'" placeholder="0"></div></div></div><label>Заметка к этому упражнению (необязательно)</label><textarea class="plan-ex-note" maxlength="300" placeholder="Особенности выполнения, оборудование и т. п.">'+E(ex.note||'')+'</textarea></div>';
 }
 function refreshPlanExerciseNumbers(){document.querySelectorAll('#plan-exercises [data-plan-exercise]').forEach((row,i)=>{const n=row.querySelector('.plan-ex-index');if(n)n.textContent=i+1})}
 function openPlanDayForm(id){
@@ -4814,7 +5087,7 @@ function workoutSessionExerciseHTML(ex,index,previousExercise,previousWorkout){
  const repsValue=workoutSessionFieldValue(previousExercise,ex,'reps');
  const weightValue=workoutSessionFieldValue(previousExercise,ex,'weight');
  return '<section class="ws-exercise" data-session-exercise-row data-index="'+index+'" data-done="false">'+
-  '<div class="ws-exercise-head"><span class="ws-index">'+(index+1)+'</span><div class="ws-exercise-info"><h4>'+E(ex.name||'Упражнение')+'</h4><div class="ws-reference"><div class="ws-reference-block plan"><div class="ws-reference-label">ПЛАН НА СЕГОДНЯ</div><div class="ws-reference-value">'+E(workoutTargetText(ex))+'</div></div>'+previousBlock+'</div>'+(ex.note?'<div class="plan-note-callout ws-exercise-note-callout"><span class="plan-note-callout-label">Заметка к этому упражнению</span><div class="plan-note-callout-text">'+E(ex.note)+'</div></div>':'')+'</div><button type="button" class="ws-check" data-a="toggle-session-exercise" aria-label="Отметить упражнение выполненным" aria-pressed="false">✓</button></div>'+
+  '<div class="ws-exercise-head"><span class="ws-index">'+(index+1)+'</span><div class="ws-exercise-info"><h4>'+E(ex.name||'Упражнение')+'</h4><div class="ws-reference"><div class="ws-reference-block plan"><div class="ws-reference-label">ПЛАН НА СЕГОДНЯ</div><div class="ws-reference-value">'+E(workoutTargetText(ex))+'</div></div>'+previousBlock+'</div>'+(ex.note?'<div class="plan-note-callout ws-exercise-note-callout"><span class="plan-note-callout-label">Заметка к этому упражнению</span><div class="plan-note-callout-text">'+E(ex.note)+'</div></div>':'')+'</div><button type="button" class="os-round ws-check" data-a="toggle-session-exercise" aria-label="Отметить упражнение выполненным" aria-pressed="false">'+osIcon('check')+'</button></div>'+
   '<div class="ws-input-grid">'+
    '<label>Выполнено подходов<input class="ws-actual-sets" type="text" inputmode="numeric" maxlength="12" placeholder="Например, 3" value="'+E(setsValue)+'"></label>'+
    '<label>Повторы<input class="ws-actual-reps" type="text" inputmode="text" maxlength="30" placeholder="Например, 8 / 8 / 7" value="'+E(repsValue)+'"></label>'+
@@ -4966,7 +5239,7 @@ if(!APP_THEME_LIST.some(x=>x.id===currentAppTheme))currentAppTheme='dark';
 function applyAppTheme(){document.documentElement.dataset.skin=currentAppTheme;}
 applyAppTheme();
 function appearanceView(){
- const renderCards=list=>list.map(t=>'<button class="skin-option '+(currentAppTheme===t.id?'active':'')+'" data-a="set-app-theme" data-theme-value="'+t.id+'"><span class="skin-swatch '+t.id+'"></span><span class="skin-copy"><b>'+t.name+'</b><small>'+t.desc+'</small></span><span class="skin-selected">'+(currentAppTheme===t.id?'✓ Выбрано':'Выбрать')+'</span></button>').join('');
+ const renderCards=list=>list.map(t=>'<button class="skin-option '+(currentAppTheme===t.id?'active':'')+'" data-a="set-app-theme" data-theme-value="'+t.id+'"><span class="skin-swatch '+t.id+'"></span><span class="skin-copy"><b>'+t.name+'</b><small>'+t.desc+'</small></span><span class="skin-selected">'+(currentAppTheme===t.id?osIcon('check')+' Выбрано':'Выбрать')+'</span></button>').join('');
  const simple=APP_THEME_LIST.filter(t=>t.group==='simple'),premium=APP_THEME_LIST.filter(t=>t.group==='premium');
  return '<div class="page-head"><div><div class="eyebrow">PERSONAL OS</div><h2>Оформление</h2><div class="p-muted">Выбери однотонную или премиальную цветовую тему. Изменение применяется сразу.</div></div></div><div class="p-card theme-group-card"><div class="p-section"><div><h3 style="margin:0 0 4px">Базовые темы</h3><div class="p-muted">Спокойные однотонные варианты.</div></div></div><div class="theme-options">'+renderCards(simple)+'</div></div><div class="p-card theme-group-card"><div class="p-section"><div><h3 style="margin:0 0 4px">Премиальные цвета</h3><div class="p-muted">Разные цветовые характеры — от ярких акцентов до глубоких тёплых оттенков.</div></div></div><div class="theme-options">'+renderCards(premium)+'</div></div><div class="p-muted" style="font-size:11px;margin:10px 2px">Выбранное оформление сохраняется на этом устройстве. Данные приложения и синхронизация не меняются.</div><button class="p-action" data-a="back-appearance" style="width:100%;margin-top:10px">← Вернуться назад</button>';
 }
@@ -5008,13 +5281,13 @@ function calStatusLabel(s){return s==='done'?'Выполнено':s==='cancelled
 function calEventCard(item){
  const ev=item.ev,cat=calCategory(ev.categoryId),status=item.status,repeat=ev.repeat&&ev.repeat!=='none'?' · Повторяется':'';
  const time=ev.allDay?'Весь день':((ev.start||'')+(ev.end?' – '+ev.end:''))||'Время не указано';
- const mark=status==='done'?'✓ ':status==='cancelled'?'× ':'';
+ const mark=status==='done'?osIcon('check')+' ':status==='cancelled'?osIcon('close')+' ':'';
  const previousCategory=String(ev.previousCategoryName||'').trim();
  const categoryLabel=E(cat.name)+(previousCategory?' <span class="cal-event-previous-category">· Ранее: '+E(previousCategory)+'</span>':'');
  const details=(ev.location?'<div class="cal-event-extra"><span class="cal-event-extra-label">Адрес</span><span class="cal-event-extra-value">'+E(ev.location)+'</span></div>':'')+(ev.note?'<details class="cal-event-note"><summary><span class="cal-event-extra-label">Описание</span><span class="cal-event-extra-value">'+E(ev.note)+'</span></summary></details>':'');
- const completionAction=status==='cancelled'?'':status==='done'?'<button class="p-action" data-a="cal-event-status" data-id="'+E(ev.id)+'" data-date="'+item.date+'" data-status="planned">Вернуть в планы</button>':'<button class="p-action p-primary" data-a="cal-event-status" data-id="'+E(ev.id)+'" data-date="'+item.date+'" data-status="done">✓ Выполнено</button>';
- const statusAction=status==='cancelled'?'<button class="p-action" data-a="cal-event-status" data-id="'+E(ev.id)+'" data-date="'+item.date+'" data-status="planned">↶ Вернуть в работу</button>':'<button class="p-action" data-a="cal-event-status" data-id="'+E(ev.id)+'" data-date="'+item.date+'" data-status="cancelled">× Отменить</button>';
- return '<article class="cal-event-card status-'+status+'" style="--event-color:'+E(cat.color)+'"><div class="cal-event-top"><div class="cal-event-heading"><div class="cal-event-title"><span class="cal-event-mark" aria-hidden="true">'+mark+'</span>'+E(ev.title)+'</div></div><span class="cal-status '+status+'">'+(status==='done'?'✓ ':status==='cancelled'?'× ':'')+calStatusLabel(status)+'</span></div><div class="cal-event-details"><span class="cal-event-meta">'+categoryLabel+'</span><span class="cal-event-time">'+E(time)+(repeat?' · '+repeat.slice(3):'')+'</span></div>'+details+'<div class="cal-event-actions">'+completionAction+'<button class="p-action" data-a="cal-edit-event" data-id="'+E(ev.id)+'" data-date="'+E(item.date)+'">Изменить</button>'+statusAction+'<button class="p-action p-danger" data-a="cal-delete-event" data-id="'+E(ev.id)+'" data-date="'+E(item.date)+'">Удалить</button></div></article>';
+ const completionAction=status==='cancelled'?'':status==='done'?'<button class="p-action" data-a="cal-event-status" data-id="'+E(ev.id)+'" data-date="'+item.date+'" data-status="planned">Вернуть в планы</button>':'<button class="p-action p-primary" data-a="cal-event-status" data-id="'+E(ev.id)+'" data-date="'+item.date+'" data-status="done">'+osIcon('check')+' Выполнено</button>';
+ const statusAction=status==='cancelled'?'<button class="p-action" data-a="cal-event-status" data-id="'+E(ev.id)+'" data-date="'+item.date+'" data-status="planned">'+osIcon('undo')+' Вернуть в работу</button>':'<button class="p-action" data-a="cal-event-status" data-id="'+E(ev.id)+'" data-date="'+item.date+'" data-status="cancelled">'+osIcon('close')+' Отменить</button>';
+ return '<article class="cal-event-card status-'+status+'" style="--event-color:'+E(cat.color)+'"><div class="cal-event-top"><div class="cal-event-heading"><div class="cal-event-title"><span class="cal-event-mark" aria-hidden="true">'+mark+'</span>'+E(ev.title)+'</div></div><span class="cal-status '+status+'">'+(status==='done'?osIcon('check')+' ':status==='cancelled'?osIcon('close')+' ':'')+calStatusLabel(status)+'</span></div><div class="cal-event-details"><span class="cal-event-meta">'+categoryLabel+'</span><span class="cal-event-time">'+E(time)+(repeat?' · '+repeat.slice(3):'')+'</span></div>'+details+'<div class="cal-event-actions">'+completionAction+'<button class="p-action" data-a="cal-edit-event" data-id="'+E(ev.id)+'" data-date="'+E(item.date)+'">Изменить</button>'+statusAction+'<button class="p-action p-danger" data-a="cal-delete-event" data-id="'+E(ev.id)+'" data-date="'+E(item.date)+'">Удалить</button></div></article>';
 }
 let calPendingMutation=null;
 function calIsRecurringEvent(ev){return !!(ev&&ev.repeat&&ev.repeat!=='none')}
@@ -5209,7 +5482,7 @@ function calPlannerView(){
    const d=i-offset+1;
    if(d<1||d>days){body+='<div class="cal-month-cell cal-month-cell-empty" aria-hidden="true"></div>';continue}
    const iso=calISO(new Date(y,m,d,12)),dayItems=calEventsForDate(iso).filter(x=>(!q||[x.ev.title,x.ev.note,x.ev.location,calCategory(x.ev.categoryId).name].join(' ').toLowerCase().includes(q))&&(catFilter==='all'||String(x.ev.categoryId)===catFilter)&&(statusFilter==='all'||x.status===statusFilter));
-   const chips=dayItems.slice(0,2).map(x=>'<span class="cal-event-chip status-'+x.status+'" style="--event-color:'+E(calCategory(x.ev.categoryId).color)+'">'+(x.status==='done'?'✓ ':x.status==='cancelled'?'× ':'')+(x.ev.allDay?'':E(x.ev.start||'')+' ') +E(x.ev.title)+'</span>').join('');
+   const chips=dayItems.slice(0,2).map(x=>'<span class="cal-event-chip status-'+x.status+'" style="--event-color:'+E(calCategory(x.ev.categoryId).color)+'">'+(x.status==='done'?osIcon('check')+' ':x.status==='cancelled'?osIcon('close')+' ':'')+(x.ev.allDay?'':E(x.ev.start||'')+' ') +E(x.ev.title)+'</span>').join('');
    body+='<div class="cal-month-cell '+(iso===calISO(new Date())?'today ':'')+(iso===focusISO?'selected':'')+'" data-a="cal-pick-date" data-date="'+iso+'"><span class="cal-day-number">'+d+'</span>'+chips+(dayItems.length>2?'<div class="cal-more">+'+(dayItems.length-2)+' ещё</div>':'')+'</div>';
   }
   body+='</div>';
@@ -5227,7 +5500,7 @@ function calPlannerView(){
  }
  const catOpts='<option value="all">Все категории</option>'+S.activity.calendarCategories.map(c=>'<option value="'+E(c.id)+'" '+(catFilter===c.id?'selected':'')+'>'+E(c.name)+'</option>').join('');
  const statusOpts='<option value="all">Любой статус</option><option value="planned" '+(statusFilter==='planned'?'selected':'')+'>Запланировано</option><option value="done" '+(statusFilter==='done'?'selected':'')+'>Выполнено</option><option value="cancelled" '+(statusFilter==='cancelled'?'selected':'')+'>Отменено</option>';
- return '<div class="cal-planner"><div class="top" style="justify-content:space-between;align-items:center;gap:8px"><span class="calendar-mode-label">Календарь событий</span><div class="calendar-history-actions cal-planner-toolbar" style="flex-wrap:nowrap;justify-content:flex-end"><button class="pill" data-a="cal-open-categories">Категории</button>'+calendarHistoryButton('undo','Отменить последнее действие',PH.length<2)+calendarHistoryButton('redo','Вернуть действие',PRH.length===0)+'</div></div><div class="cal-mode-tabs"><button data-a="cal-mode" data-mode="month" class="'+(mode==='month'?'active':'')+'">Месяц</button><button data-a="cal-mode" data-mode="week" class="'+(mode==='week'?'active':'')+'">Неделя</button><button data-a="cal-mode" data-mode="day" class="'+(mode==='day'?'active':'')+'">День</button><button data-a="cal-mode" data-mode="list" class="'+(mode==='list'?'active':'')+'">Список</button></div><div class="cal-nav"><button class="calendar-step-btn" data-a="cal-nav" data-step="-1">‹</button><div class="cal-nav-label">'+E(label)+'</div><button class="calendar-step-btn" data-a="cal-nav" data-step="1">›</button></div><div class="cal-filter-row"><input id="cal-search" type="search" placeholder="Поиск событий и мест" value="'+E(S.calendarSearch||'')+'"><select id="cal-category-filter">'+catOpts+'</select><select id="cal-status-filter">'+statusOpts+'</select></div>'+body+'<div class="cal-planner-addbar"><button class="p-action p-primary" data-a="cal-new-event" data-date="'+focusISO+'">+ Добавить событие</button></div><div class="cal-legend">'+S.activity.calendarCategories.map(c=>'<span><i style="background:'+E(c.color)+'"></i>'+E(c.name)+'</span>').join('')+'</div></div>';
+ return '<div class="cal-planner"><div class="top" style="justify-content:space-between;align-items:center;gap:8px"><span class="calendar-mode-label">Календарь событий</span><div class="calendar-history-actions cal-planner-toolbar" style="flex-wrap:nowrap;justify-content:flex-end"><button class="pill" data-a="cal-open-categories">Категории</button>'+calendarHistoryButton('undo','Отменить последнее действие',PH.length<2)+calendarHistoryButton('redo','Вернуть действие',PRH.length===0)+'</div></div><div class="cal-mode-tabs os-tabs"><button data-a="cal-mode" data-mode="month" class="'+(mode==='month'?'active':'')+'" aria-pressed="'+(mode==='month')+'">Месяц</button><button data-a="cal-mode" data-mode="week" class="'+(mode==='week'?'active':'')+'" aria-pressed="'+(mode==='week')+'">Неделя</button><button data-a="cal-mode" data-mode="day" class="'+(mode==='day'?'active':'')+'" aria-pressed="'+(mode==='day')+'">День</button><button data-a="cal-mode" data-mode="list" class="'+(mode==='list'?'active':'')+'" aria-pressed="'+(mode==='list')+'">Список</button></div><div class="cal-nav"><button aria-label="Назад" class="os-round os-step calendar-step-btn" data-a="cal-nav" data-step="-1">'+osIcon('prev')+'</button><div class="cal-nav-label">'+E(label)+'</div><button aria-label="Вперёд" class="os-round os-step calendar-step-btn" data-a="cal-nav" data-step="1">'+osIcon('next')+'</button></div><div class="cal-filter-row"><input id="cal-search" type="search" placeholder="Поиск событий и мест" value="'+E(S.calendarSearch||'')+'"><select id="cal-category-filter">'+catOpts+'</select><select id="cal-status-filter">'+statusOpts+'</select></div>'+body+'<div class="cal-planner-addbar"><button class="p-action p-primary" data-a="cal-new-event" data-date="'+focusISO+'">+ Добавить событие</button></div><div class="cal-legend">'+S.activity.calendarCategories.map(c=>'<span><i style="background:'+E(c.color)+'"></i>'+E(c.name)+'</span>').join('')+'</div></div>';
 }
 
 // Personal OS v190.0 — Habit tracking and skill development.
@@ -5264,9 +5537,9 @@ function habitCalendarHTML(){
  }
  const monthLabel=first.toLocaleDateString('ru-RU',{month:'long',year:'numeric'});
  const logs=habitRecordsOnDate(selected);
- const logHTML=logs.length?'<div class="habit-day-records">'+logs.map(x=>'<div class="habit-day-record"><span class="habit-day-record-mark '+(x.habit.type===HABIT_REDUCE?'reduce':'build')+'"></span><div><b>'+E(x.habit.name||'Привычка')+'</b><small>'+(x.habit.type===HABIT_REDUCE?'Случай нежелательного поведения':'Полезное действие')+(x.habit.archivedAt?' · В архиве':'')+'</small></div><button class="habit-remove-record" data-a="remove-habit-record" data-id="'+E(x.habit.id)+'" data-record-id="'+E(x.record.id)+'" aria-label="Удалить фиксацию" title="Удалить фиксацию">×</button></div>').join('')+'</div>':'<div class="habit-day-empty">На эту дату фиксаций нет. Это не означает, что действие не выполнялось или нежелательное поведение отсутствовало.</div>';
+ const logHTML=logs.length?'<div class="habit-day-records">'+logs.map(x=>'<div class="habit-day-record"><span class="habit-day-record-mark '+(x.habit.type===HABIT_REDUCE?'reduce':'build')+'"></span><div><b>'+E(x.habit.name||'Привычка')+'</b><small>'+(x.habit.type===HABIT_REDUCE?'Случай нежелательного поведения':'Полезное действие')+(x.habit.archivedAt?' · В архиве':'')+'</small></div><button class="os-round os-remove habit-remove-record" data-a="remove-habit-record" data-id="'+E(x.habit.id)+'" data-record-id="'+E(x.record.id)+'" aria-label="Удалить фиксацию" title="Удалить фиксацию">'+osIcon('close')+'</button></div>').join('')+'</div>':'<div class="habit-day-empty">На эту дату фиксаций нет. Это не означает, что действие не выполнялось или нежелательное поведение отсутствовало.</div>';
  const quickHTML=activeHabits.length?'<div class="habit-day-quick"><b>Зафиксировать на эту дату</b>'+activeHabits.map(h=>'<div class="habit-day-quick-row"><span>'+E(h.name||'Привычка')+'</span><button type="button" class="p-action p-primary" data-a="record-habit" data-id="'+E(h.id)+'" data-date="'+selected+'">'+(h.type===HABIT_REDUCE?'Зафиксировать случай':'Зафиксировать действие')+'</button></div>').join('')+'</div>':'<div class="habit-day-empty">Чтобы добавить фиксацию, сначала создай активную привычку.</div>';
- return '<section class="habit-calendar p-card"><div class="habit-calendar-head"><div><b>Календарь привычек</b><small>Отмечены только дни, в которые ты добавил фиксации</small></div><div class="habit-calendar-nav"><button type="button" class="p-action" data-a="habit-calendar-prev" aria-label="Предыдущий месяц">‹</button><button type="button" class="p-action" data-a="habit-calendar-next" aria-label="Следующий месяц" '+(monthKey>=currentMonth?'disabled':'')+'>›</button></div></div><div class="habit-calendar-month">'+E(monthLabel)+'</div><div class="habit-calendar-grid">'+grid+'</div><div class="habit-calendar-legend"><span><i class="habit-cal-dot build"></i> Полезное действие</span><span><i class="habit-cal-dot reduce"></i> Нежелательный случай</span></div><div class="habit-day-panel"><div class="habit-day-panel-head"><b>Выбранная дата</b><span>'+E(appDateLabel(selected))+'</span></div>'+logHTML+quickHTML+'</div></section>';
+ return '<section class="habit-calendar p-card"><div class="habit-calendar-head"><div><b>Календарь привычек</b><small>Отмечены только дни, в которые ты добавил фиксации</small></div><div class="habit-calendar-nav"><button type="button" class="os-round os-step p-action" data-a="habit-calendar-prev" aria-label="Предыдущий месяц">'+osIcon('prev')+'</button><button type="button" class="os-round os-step p-action" data-a="habit-calendar-next" aria-label="Следующий месяц" '+(monthKey>=currentMonth?'disabled':'')+'>'+osIcon('next')+'</button></div></div><div class="habit-calendar-month">'+E(monthLabel)+'</div><div class="habit-calendar-grid">'+grid+'</div><div class="habit-calendar-legend"><span><i class="habit-cal-dot build"></i> Полезное действие</span><span><i class="habit-cal-dot reduce"></i> Нежелательный случай</span></div><div class="habit-day-panel"><div class="habit-day-panel-head"><b>Выбранная дата</b><span>'+E(appDateLabel(selected))+'</span></div>'+logHTML+quickHTML+'</div></section>';
 }
 function habitsView(){
  ensurePersonal();const archived=S.habitShowArchived===true;
@@ -5274,7 +5547,7 @@ function habitsView(){
  const activeCount=(S.activity.habits||[]).filter(h=>!h.archivedAt).length,archivedCount=(S.activity.habits||[]).filter(h=>!!h.archivedAt).length;
  return personalHeader('Привычки','Наблюдай за поведением и фиксируй только реальные случаи')+
   '<div class="habit-intro p-card"><b>Без ежедневных отчётов</b><div class="p-muted">Фиксируй полезные действия или случаи нежелательного поведения только тогда, когда они действительно произошли. Пустые дни остаются без оценки — это не успех и не неудача.</div></div>'+
-  '<div class="habit-toolbar"><div class="habit-view-tabs"><button class="p-action '+(!archived?'active':'')+'" data-a="habit-show-active">Активные · '+activeCount+'</button><button class="p-action '+(archived?'active':'')+'" data-a="habit-show-archived">Архив · '+archivedCount+'</button></div><div class="habit-toolbar-actions">'+sectionHistoryControls('habits')+(!archived?'<button class="p-action p-primary" data-a="new-habit">+ Новая привычка</button>':'')+'</div></div>'+
+  '<div class="habit-toolbar"><div class="habit-view-tabs os-tabs"><button class="p-action '+(!archived?'active':'')+'" data-a="habit-show-active" aria-pressed="'+!archived+'">Активные · '+activeCount+'</button><button class="p-action '+(archived?'active':'')+'" data-a="habit-show-archived" aria-pressed="'+archived+'">Архив · '+archivedCount+'</button></div><div class="habit-toolbar-actions">'+sectionHistoryControls('habits')+(!archived?'<button class="p-action p-primary" data-a="new-habit">+ Новая привычка</button>':'')+'</div></div>'+
   habitCalendarHTML()+(archived?'<div class="habit-archive-explainer p-card"><b>Что хранится в архиве</b><div class="p-muted">В архиве привычки скрыты из активного списка, но все отметки остаются в общем календаре. Привычку можно восстановить или удалить окончательно вместе со всей историей фиксаций.</div></div>':'')+
   (items.length?items.map(habitCardHTML).join(''):'<div class="p-card p-empty">'+(archived?'В архиве пока нет привычек.':'Пока нет привычек. Добавь то, за чем хочешь наблюдать, — без обязательства отмечать каждый день.')+'</div>');
 }
@@ -5288,7 +5561,7 @@ function habitCardHTML(h){
   const elapsed=days===0?'Последняя фиксация — сегодня':days===1?'Последняя фиксация — вчера':'Последняя фиксация — '+days+' '+(days%10===1&&days%100!==11?'день':days%10>=2&&days%10<=4&&(days%100<12||days%100>14)?'дня':'дней')+' назад';
   lastHTML='<div class="habit-last-line"><span>'+(isReduce?'Последний случай':'Последнее действие')+'</span><b>'+E(appDateLabel(last.date))+'</b></div>'+(isReduce?'<div class="habit-elapsed">'+E(elapsed)+' · только по зафиксированным случаям</div>':'');
  }else lastHTML='<div class="habit-last-line"><span>Последняя фиксация</span><b>Пока нет записей</b></div>';
- const history=records.length?'<details class="habit-history"><summary>История фиксаций <span>'+records.length+'</span></summary><div class="habit-history-list">'+records.map(r=>'<div class="habit-history-row"><span>'+E(appDateLabel(r.date))+'</span><button class="habit-remove-record" data-a="remove-habit-record" data-id="'+E(h.id)+'" data-record-id="'+E(r.id)+'" aria-label="Удалить фиксацию" title="Удалить фиксацию">×</button></div>').join('')+'</div></details>':'<div class="habit-no-history">История появится после первой фиксации.</div>';
+ const history=records.length?'<details class="habit-history"><summary>История фиксаций <span>'+records.length+'</span></summary><div class="habit-history-list">'+records.map(r=>'<div class="habit-history-row"><span>'+E(appDateLabel(r.date))+'</span><button class="os-round os-remove habit-remove-record" data-a="remove-habit-record" data-id="'+E(h.id)+'" data-record-id="'+E(r.id)+'" aria-label="Удалить фиксацию" title="Удалить фиксацию">'+osIcon('close')+'</button></div>').join('')+'</div></details>':'<div class="habit-no-history">История появится после первой фиксации.</div>';
  const actionLabel=isReduce?'Зафиксировать случай':'Зафиксировать действие';
  return '<article id="habit-card-'+E(h.id)+'" class="p-card habit-card"><div class="habit-card-top"><div><span class="habit-type '+(isReduce?'reduce':'build')+'">'+(isReduce?'Избавление от вредной привычки':'Формирование полезной привычки')+'</span><h3>'+E(h.name||'Привычка')+'</h3></div></div>'+(h.description?'<div class="p-muted habit-description">'+E(h.description)+'</div>':'')+(function(){const linkedSpheres=(h.sphereIds||[]).map(lifeSphereById).filter(Boolean),linkedGoals=(h.goalIds||[]).map(id=>(S.activity.goals||[]).find(x=>String(x.id)===String(id))).filter(Boolean),labels=[...linkedSpheres.map(x=>'Сфера: '+x.name),...linkedGoals.map(x=>'Цель: '+x.title)];return labels.length?'<div class="habit-links">'+labels.map(x=>'<span>'+E(x)+'</span>').join('')+'</div>':''})()+'<div class="habit-metrics"><div class="habit-metric"><small>'+metricLabel+'</small><b>'+count30+'</b></div><div class="habit-metric"><small>Всего фиксаций</small><b>'+records.length+'</b></div></div>'+lastHTML+'<div class="habit-card-actions">'+(!h.archivedAt?'<button class="p-action p-primary" data-a="record-habit" data-id="'+E(h.id)+'">'+actionLabel+'</button><button class="p-action" data-a="edit-habit" data-id="'+E(h.id)+'">Изменить</button><button class="p-action" data-a="archive-habit" data-id="'+E(h.id)+'">В архив</button>':'<button class="p-action" data-a="restore-habit" data-id="'+E(h.id)+'">Вернуть из архива</button><button class="p-action p-danger" data-a="delete-archived-personal" data-type="habit" data-id="'+E(h.id)+'">Удалить окончательно</button>')+'</div>'+history+'</article>';
 }
@@ -5369,7 +5642,7 @@ function skillsView(){
  const activeCount=(S.activity.skills||[]).filter(sk=>!sk.archivedAt).length,resultsCount=(S.activity.skills||[]).filter(sk=>!sk.archivedAt).reduce((sum,sk)=>sum+(Array.isArray(sk.results)?sk.results.length:0),0);
  return personalHeader('Навыки','Развивай компетенции, фиксируй опыт и реальные результаты')+
   '<div class="skill-intro p-card"><b>Развитие через практику и опыт</b><div class="p-muted">Навык совершенствуется через реальные действия и опыт. Связывай его с целями, которые определяют желаемые результаты, и обновляй уровень только тогда, когда действительно видишь улучшение.</div></div>'+
-  '<div class="habit-toolbar"><div class="habit-view-tabs"><button class="p-action '+(!archived?'active':'')+'" data-a="skill-show-active">Активные · '+activeCount+'</button><button class="p-action '+(archived?'active':'')+'" data-a="skill-show-archived">Архив · '+(S.activity.skills||[]).filter(sk=>!!sk.archivedAt).length+'</button></div><div class="habit-toolbar-actions">'+sectionHistoryControls('skills')+(!archived?'<button class="p-action p-primary" data-a="new-skill">+ Новый навык</button>':'')+'</div></div>'+
+  '<div class="habit-toolbar"><div class="habit-view-tabs os-tabs"><button class="p-action '+(!archived?'active':'')+'" data-a="skill-show-active" aria-pressed="'+!archived+'">Активные · '+activeCount+'</button><button class="p-action '+(archived?'active':'')+'" data-a="skill-show-archived" aria-pressed="'+archived+'">Архив · '+(S.activity.skills||[]).filter(sk=>!!sk.archivedAt).length+'</button></div><div class="habit-toolbar-actions">'+sectionHistoryControls('skills')+(!archived?'<button class="p-action p-primary" data-a="new-skill">+ Новый навык</button>':'')+'</div></div>'+
   (archived?'<div class="habit-archive-explainer p-card"><b>Что хранится в архиве</b><div class="p-muted">Навык скрыт из активного списка, но его уровень, история изменений и практические результаты сохранены. Навык можно восстановить или удалить окончательно вместе со всей историей.</div></div>':'')+
   (!archived?'<div class="skill-summary"><div><b>'+activeCount+'</b><small>Активных навыков</small></div><div><b>'+resultsCount+'</b><small>Практических результатов</small></div></div>':'')+
   (skills.length?skills.map(skillCardHTML).join(''):'<div class="p-card p-empty">'+(archived?'В архиве пока нет навыков.':'Пока нет навыков. Добавь компетенции, развитие которых хочешь осмысленно отслеживать.')+'</div>');
@@ -5388,7 +5661,7 @@ function skillCardHTML(sk){
   }),
   ...results.map(x=>({kind:'result',id:x.id||'',date:x.date||'',createdAt:x.createdAt||0,title:x.title||'Практический результат',value:'Практический результат',detail:x.detail||''}))
  ].sort((a,b)=>String(a.date).localeCompare(String(b.date))||Number(a.createdAt)-Number(b.createdAt));
- const timelineHTML=timelineEntries.length?'<div class="skill-timeline">'+timelineEntries.map(item=>'<div class="skill-timeline-item '+item.kind+'"><div class="skill-timeline-content"><div class="skill-timeline-meta"><small>'+E(appDateLabel(item.date))+'</small><span>'+(item.kind==='level'?'УРОВЕНЬ':'ОПЫТ')+'</span></div><b>'+(item.kind==='level'?(item.isInitial?'Исходный уровень: '+E(item.toLevel):E(item.fromLevel)+' <span class="skill-level-arrow">→</span> '+E(item.toLevel)):E(item.title))+'</b>'+(item.kind==='result'?'<small class="skill-timeline-kind">Практический результат</small>':'')+(item.detail?'<p>'+E(item.detail)+'</p>':'')+(item.kind==='result'?'<button class="habit-remove-record skill-timeline-delete" data-a="remove-skill-result" data-id="'+E(sk.id)+'" data-record-id="'+E(item.id)+'" aria-label="Удалить запись о результате" title="Удалить запись о результате">×</button>':'')+'</div><i class="skill-timeline-dot '+item.kind+'"></i></div>').join('')+'</div>':'<div class="p-muted skill-no-history">История развития появится после фиксации уровня или практического результата.</div>';
+ const timelineHTML=timelineEntries.length?'<div class="skill-timeline">'+timelineEntries.map(item=>'<div class="skill-timeline-item '+item.kind+'"><div class="skill-timeline-content"><div class="skill-timeline-meta"><small>'+E(appDateLabel(item.date))+'</small><span>'+(item.kind==='level'?'УРОВЕНЬ':'ОПЫТ')+'</span></div><b>'+(item.kind==='level'?(item.isInitial?'Исходный уровень: '+E(item.toLevel):E(item.fromLevel)+' <span class="skill-level-arrow">→</span> '+E(item.toLevel)):E(item.title))+'</b>'+(item.kind==='result'?'<small class="skill-timeline-kind">Практический результат</small>':'')+(item.detail?'<p>'+E(item.detail)+'</p>':'')+(item.kind==='result'?'<button class="os-round os-remove habit-remove-record skill-timeline-delete" data-a="remove-skill-result" data-id="'+E(sk.id)+'" data-record-id="'+E(item.id)+'" aria-label="Удалить запись о результате" title="Удалить запись о результате">'+osIcon('close')+'</button>':'')+'</div><i class="skill-timeline-dot '+item.kind+'"></i></div>').join('')+'</div>':'<div class="p-muted skill-no-history">История развития появится после фиксации уровня или практического результата.</div>';
  return '<article class="p-card skill-card"><div class="skill-card-head"><div><span class="skill-eyebrow">НАВЫК</span><h3>'+E(sk.name||'Навык')+'</h3></div><span class="skill-level-chip">'+E(level||'Уровень не указан')+'</span></div>'+(sk.description?'<div class="p-muted skill-description">'+E(sk.description)+'</div>':'')+(links.length?'<div class="skill-links">'+links.map(x=>'<span>'+E(x)+'</span>').join('')+'</div>':'')+'<div class="skill-card-actions">'+(!sk.archivedAt?'<button class="p-action p-primary" data-a="update-skill-level" data-id="'+E(sk.id)+'">Обновить уровень</button><button class="p-action" data-a="new-skill-result" data-id="'+E(sk.id)+'">+ Практический результат</button><button class="p-action" data-a="edit-skill" data-id="'+E(sk.id)+'">Изменить</button><button class="p-action" data-a="archive-skill" data-id="'+E(sk.id)+'">В архив</button>':'<button class="p-action" data-a="restore-skill" data-id="'+E(sk.id)+'">Вернуть из архива</button><button class="p-action p-danger" data-a="delete-archived-personal" data-type="skill" data-id="'+E(sk.id)+'">Удалить окончательно</button>')+'</div>'+(timelineEntries.length?'<details class="skill-history"><summary>История развития <span>'+timelineEntries.length+'</span></summary>'+timelineHTML+'</details>':timelineHTML)+'</article>';
 }
 function openSkillForm(id){
@@ -5523,8 +5796,14 @@ const Finance=(()=>{
   }
   return {sum:p.sum,slot}
  }
- const btn=(id,label,on=false)=>'<button type="button" class="p-action'+(on?' p-primary':'')+'" data-fnact="'+id+'">'+E(label)+'</button>'
+ const btn=(id,label,on=false)=>{
+  if(id==='prev'||id==='next')return '<button type="button" class="os-round os-step" data-fnact="'+id+'" aria-label="'+label+'">'+osIcon(id)+'</button>'
+  if(id==='clear')return '<button type="button" class="os-round" data-fnact="clear" aria-label="Очистить поиск">'+osIcon('close')+'</button>'
+  const state=/^(tab|area|span|filter|metric)-/.test(id)?' aria-pressed="'+on+'"':''
+  return '<button type="button" class="p-action'+(on?' p-primary':'')+'" data-fnact="'+id+'"'+state+'>'+E(label)+'</button>'
+ }
  const bar=items=>'<div class="fnbar">'+items+'</div>'
+ const segments=(kind,items)=>'<div class="fnbar os-tabs '+kind+'">'+items+'</div>'
  const pair=(x,y)=>'<div class="fnpair"><span>'+E(x)+'</span><b>'+E(y)+'</b></div>'
  const card=(title,body)=>'<section class="p-card"><h3>'+E(title)+'</h3>'+body+'</section>'
  const hint=x=>'<div class="p-muted">'+E(x)+'</div>'
@@ -5559,7 +5838,7 @@ const Finance=(()=>{
   const box=document.createElement('dialog')
   box.className='wallet fnmodal fndir'
   box.setAttribute('aria-label',title)
-  box.innerHTML='<header><h3>'+title+'</h3><button type="button" aria-label="Закрыть" data-close>×</button></header>'+
+  box.innerHTML='<header><h3>'+title+'</h3><button class="os-round" type="button" aria-label="Закрыть" data-close>'+osIcon('close')+'</button></header>'+
    '<input type="search" aria-label="Поиск" placeholder="Поиск по названию">'+
    '<div class="fnbar"><button class="p-action" data-manage>Настроить</button>'+(add?'<button class="p-action" data-add>＋ Новый счёт</button>':'')+'</div>'+
    '<div role="status"></div><div class="fnresults"></div>'
@@ -5582,7 +5861,7 @@ const Finance=(()=>{
      const sort=manage&&pos>=0&&!q&&pinned.length>1
      return '<div class="fnoption" data-idx="'+i+'">'+(sort?'<span class="fngrip" aria-hidden="true">⠿</span>':'')+
       (manage?'<span class="fnname">'+label+'</span>':'<button class="fnname" data-cmd="pick" aria-pressed="'+(i===selected)+'">'+label+'</button>')+
-      (sort?action('up','↑','Выше',!pos)+action('down','↓','Ниже',pos===pinned.length-1):'')+
+      (sort?action('up',osIcon('up'),'Выше',!pos)+action('down',osIcon('down'),'Ниже',pos===pinned.length-1):'')+
       (manage&&!pick?action('edit','✎','Изменить'):'')+
       (manage?action('hide',c.hidden?'Вернуть':'Скрыть',c.hidden?'Вернуть':'Скрыть'):'')+
       (!c.hidden?action('pin',pos>=0?'★':'☆',pos>=0?'Открепить':'Закрепить'):'')+'</div>'
@@ -5702,7 +5981,7 @@ const Finance=(()=>{
   const box=document.createElement('dialog')
   box.className='wallet fnmodal fndir'
   box.setAttribute('aria-label',name)
-  box.innerHTML='<header><h3>'+E(name)+'</h3><button type="button" aria-label="Закрыть" data-close>×</button></header>'+
+  box.innerHTML='<header><h3>'+E(name)+'</h3><button class="os-round" type="button" aria-label="Закрыть" data-close>'+osIcon('close')+'</button></header>'+
    '<div class="fnresults fnreport">'+hint((metric==='in'?'Доходы':'Расходы')+' · '+period)+
    '<div class="fnsummary"><span>Всего<b>'+money(total)+'</b></span><span>Доля<b>'+Math.round(total/current[metric]*100)+'%</b></span></div>'+
    pair('Прошлый период',money(prior))+pair('Изменение',(total>prior?'+':'')+money(total-prior))+
@@ -5723,8 +6002,8 @@ const Finance=(()=>{
   const slices=parts.length>7?[...parts.slice(0,6),['Остальное',parts.slice(6).reduce((n,x)=>n+x[1],0)]]:parts
   let start=0
   const stops=slices.map(([,v],i)=>{const x=start;start+=100*v/sum;return colors[i]+' '+x+'% '+start+'%'}).join(',')
-  return card(label(month),bar([1,3,6,12].map(n=>btn('span-'+n,n+' мес.',n===span)).join(''))+pair('Поступления',money(s.in))+pair('Расходы',money(s.out))+pair('Разница',money(s.in-s.out)))+
-   card('По категориям',bar(btn('metric-out','Расходы',metric==='out')+btn('metric-in','Доходы',metric==='in'))+
+  return card(label(month),segments('fin-period',[1,3,6,12].map(n=>btn('span-'+n,n+' мес.',n===span)).join(''))+pair('Поступления',money(s.in))+pair('Расходы',money(s.out))+pair('Разница',money(s.in-s.out)))+
+   card('По категориям',segments('fin-metric',btn('metric-out','Расходы',metric==='out')+btn('metric-in','Доходы',metric==='in'))+
    (sum?'<div class="fnring" style="background:conic-gradient('+stops+')"></div>'+slices.map(([name,v],i)=>{
     const dot='<i style="color:'+colors[i]+'">●</i> '
     if(i!==6||parts.length<=7)return drill(i,name,v,dot)
@@ -5778,7 +6057,7 @@ const Finance=(()=>{
   return header+active.map(renderPlan).join('')+(done.length?'<details class="fnlog fncomplete"><summary><span>Завершённые · '+done.length+'</span><i>⌄</i></summary>'+done.map(renderPlan).join('')+'</details>':'')
  }
  function extras(f){
-  const nav=bar(Object.entries(areas).map(([k,v])=>btn('area-'+k,v,k===area)).join(''))
+  const nav=segments('fin-areas',Object.entries(areas).map(([k,v])=>btn('area-'+k,v,k===area)).join(''))
   if(area==='goal'||area==='debt')return nav+portfolio(f)
   if(area==='cat')return nav+['out','in'].map(k=>card(k==='in'?'Источники дохода':'Категории расходов',hint('Закреплено '+catalog(f,k).pinned.length+' из 6 · Всего '+catalog(f,k).all.length)+bar(btn('list-'+k,'Настроить')+btn('newcat-'+k,'+ Категория')))).join('')
   return nav+card(areas.repeat,hint('В баланс попадают только подтверждённые операции.')+btn('newplan','+ Добавить',true))+
@@ -5794,13 +6073,13 @@ const Finance=(()=>{
  function view(){
   const f=get(),s=report(f,month),cap=f.limits[month]||0
   const bank=catalog(f,'accounts')
-  let h='<div class="wallet"><div class="dash-heading">'+personalHeader('Финансы','')+dashboard.eye()+'</div>'+bar([['home','Обзор'],['history','Операции'],['stats','Аналитика'],['extra','Ещё']].map(([k,v])=>btn('tab-'+k,v,k===tab)).join(''))
-  if(tab!=='extra')h+='<div class="fnmonth">'+btn('prev','‹')+'<label class="fnperiod">'+RU[Number(month.slice(5))-1]+' '+month.slice(0,4)+'<input type="month" id="finmonth" aria-label="Месяц" value="'+month+'"></label>'+btn('next','›')+'</div>'
+  let h='<div class="wallet"><div class="dash-heading">'+personalHeader('Финансы','')+dashboard.eye()+'</div>'+segments('fin-tabs',[['home','Обзор'],['history','Операции'],['stats','Аналитика'],['extra','Ещё']].map(([k,v])=>btn('tab-'+k,v,k===tab)).join(''))
+  if(tab!=='extra')h+='<div class="fnmonth">'+btn('prev','Назад')+'<label class="fnperiod">'+RU[Number(month.slice(5))-1]+' '+month.slice(0,4)+'<input type="month" id="finmonth" aria-label="Месяц" value="'+month+'"></label>'+btn('next','Вперёд')+'</div>'
   if(tab==='home')h+=card('Сейчас на счетах','<strong>'+money(s.balance)+'</strong><div class="fnsummary"><span>Получено за месяц<b class="fnplus">'+money(s.in)+'</b></span><span>Потрачено<b>'+money(s.out)+'</b></span></div>'+bar(btn('in','+ Доход',true)+btn('move','⇄ Перевод')+btn('out','− Расход',true)))+
    card('Счета',bank.quick.map(({c,i})=>pair(c.name,money(s.balances[i]))).join('')+(bank.show.length<f.accounts.length?hint('Скрытые счета входят в баланс'):'')+bar(btn('list-accounts','Все ('+f.accounts.length+')')+btn('account','+ Счёт')))+
    card('Бюджет месяца',(cap?pair('Потрачено',money(s.out)+' / '+money(cap))+'<progress max="'+cap+'" value="'+s.out+'"></progress>'+pair(cap<s.out?'Превышение':'Осталось',money(Math.abs(cap-s.out))):'')+bar(btn('limit',cap?'Изменить лимит':'Установить лимит')+btn('pickbudget','Лимит категории'))+budgets(f,s))+
    card('Последние операции',entries(f,false))
-  if(tab==='history')h+=card('Операции','<div class="fnmonth"><input type="search" id="finq" aria-label="Искать" placeholder="Сумма, счёт, заметка" value="'+E(search)+'">'+btn('find','Найти')+(search?btn('clear','×'):'')+'</div>'+bar([['','Все'],['in','Доходы'],['out','Расходы'],['move','Переводы'],['debt','Долги']].map(([k,v])=>btn('filter-'+k,v,k===filter)).join(''))+entries(f,true))
+  if(tab==='history')h+=card('Операции','<div class="fnmonth"><input type="search" id="finq" aria-label="Искать" placeholder="Сумма, счёт, заметка" value="'+E(search)+'">'+btn('find','Найти')+(search?btn('clear'):'')+'</div>'+segments('fin-filters',[['','Все'],['in','Доходы'],['out','Расходы'],['move','Переводы'],['debt','Долги']].map(([k,v])=>btn('filter-'+k,v,k===filter)).join(''))+entries(f,true))
   if(tab==='stats')h+=analytics(f)
   if(tab==='extra')h+=extras(f)
   return h+'</div>'
@@ -6170,7 +6449,7 @@ const Finance=(()=>{
 function render0(){
  const y=S.y,m=S.m,t=$('#app');t.classList.toggle('year-view-active',S.v==='y');if(S.v==='finance'){t.innerHTML=Finance.view();return}if(S.v==='appearance'){t.innerHTML=appearanceView();return}if(S.v==='home'){t.innerHTML=homeView();return}if(S.v==='activity'){t.innerHTML=activityView();return}if(S.v==='habits'){t.innerHTML=habitsView();return}if(S.v==='skills'){t.innerHTML=skillsView();return}if(S.v==='events'){openPath();return}if(S.v==='journal'){t.innerHTML=journalView();return}if(S.v==='workouts'){t.innerHTML=workoutsView();return}if(S.v==='history'){S.v='archive';t.innerHTML=archiveView();return}if(S.v==='archive'){t.innerHTML=archiveView();return}if(S.v==='s'){t.innerHTML=stats();return}if(S.v==='d'){t.innerHTML=dataView();refreshVersions();refreshVersions(true);syncStatus();screenGate.status();return}if(S.v==='planner'){t.innerHTML=calPlannerView();return}
  if(S.v==='y'){
-  let h='<div class="nav"><div class="l"><button class="calendar-step-btn" data-a="prev">‹</button><button class="pill" data-a="month">Месяц</button></div><div class="mt" style="color:var(--fg)">'+y+'</div><div class="r"><div class="calendar-history-actions">'+calendarHistoryButton('undo','Отменить последнее действие',H.length<2)+calendarHistoryButton('redo','Вернуть',RH.length===0)+'</div><button class="calendar-step-btn" data-a="next">›</button></div></div><div class="ym">';
+  let h='<div class="nav"><div class="l"><button aria-label="Назад" class="os-round os-step calendar-step-btn" data-a="prev">'+osIcon('prev')+'</button><button class="pill" data-a="month">Месяц</button></div><div class="mt" style="color:var(--fg)">'+y+'</div><div class="r"><div class="calendar-history-actions">'+calendarHistoryButton('undo','Отменить последнее действие',H.length<2)+calendarHistoryButton('redo','Вернуть',RH.length===0)+'</div><button aria-label="Вперёд" class="os-round os-step calendar-step-btn" data-a="next">'+osIcon('next')+'</button></div></div><div class="ym">';
   for(let i=0;i<12;i++){
    const n=new Date(y,i+1,0).getDate(),off=(new Date(y,i,1).getDay()+6)%7,cur=y==now.getFullYear()&&i==now.getMonth();
    let g='';for(let k=0;k<off;k++)g+='<span></span>';
@@ -6178,41 +6457,41 @@ function render0(){
    h+='<div class="mm" data-a="pick" data-i="'+i+'"><h5 class="'+(cur?'cur':'')+'">'+RU[i]+'</h5><div class="mg">'+g+'</div></div>'}
   t.innerHTML=h+'</div>';return}
  const M=MO(y,m),names=jobNameIndex(),n=new Date(y,m+1,0).getDate(),off=(new Date(y,m,1).getDay()+6)%7,sum={};
- let h='<div class="top" style="justify-content:space-between;align-items:center"><span class="calendar-mode-label">Календарь заработка</span><button class="pill" data-a="stats">Статистика</button></div><div class="nav"><div class="l"><button class="calendar-step-btn" data-a="prev">‹</button><button class="pill" data-a="year">Год</button></div><div class="mt month-only-title">'+RU[m]+'</div><div class="r"><div class="calendar-history-actions">'+calendarHistoryButton('undo','Отменить последнее действие',H.length<2)+calendarHistoryButton('redo','Вернуть',RH.length===0)+'</div><button class="calendar-step-btn" data-a="next">›</button></div></div><div class="wd">'+'пвсчпсв'.split('').map(x=>'<div>'+x+'</div>').join('')+'</div><div class="grid'+(incomeSwipeDirection>0?' income-swipe-next':incomeSwipeDirection<0?' income-swipe-prev':'')+'">';
+ let h='<div class="top" style="justify-content:space-between;align-items:center"><span class="calendar-mode-label">Календарь заработка</span><button class="pill" data-a="stats">Статистика</button></div><div class="nav"><div class="l"><button aria-label="Назад" class="os-round os-step calendar-step-btn" data-a="prev">'+osIcon('prev')+'</button><button class="pill" data-a="year">Год</button></div><div class="mt month-only-title">'+RU[m]+'</div><div class="r"><div class="calendar-history-actions">'+calendarHistoryButton('undo','Отменить последнее действие',H.length<2)+calendarHistoryButton('redo','Вернуть',RH.length===0)+'</div><button aria-label="Вперёд" class="os-round os-step calendar-step-btn" data-a="next">'+osIcon('next')+'</button></div></div><div class="wd">'+'пвсчпсв'.split('').map(x=>'<div>'+x+'</div>').join('')+'</div><div class="grid'+(incomeSwipeDirection>0?' income-swipe-next':incomeSwipeDirection<0?' income-swipe-prev':'')+'">';
  for(let k=0;k<off;k++)h+='<div class="c" style="cursor:default"></div>';
  for(let d=1;d<=n;d++){
   const x=S.d[dk(d)]||{},o=M.o.find(q=>q.id===x.o),wd=(off+d-1)%7>4,td=y==now.getFullYear()&&m==now.getMonth()&&d==now.getDate();
   const fr=!o&&isFree(x),extra=fr?0:Number(x.sj)||0,pv=o?dp(x,o):(fr?Number(x.m):0),dateISO=archiveISO(new Date(y,m,d,12)),flexEntries=incomeEntriesForDate(dateISO),flexDayTotal=flexEntries.reduce((a,e)=>a+(Number(e.amount)||0),0);if(o)sum[o.id]=(sum[o.id]||0)+pv;if(fr)sum.f=(sum.f||0)+pv;if(extra)sum.f=(sum.f||0)+extra;if(flexDayTotal)sum.flex=(sum.flex||0)+flexDayTotal;
   const tl=o?(((o.u&&o.u!=='d'&&o.u!=='h')||(false))?'':win(x,o).map(tm).join('–')):(fr&&(x.f!=null||x.t!=null)?(x.f!=null?tm(x.f):'…')+'–'+(x.t!=null?tm(x.t):'…'):(flexEntries.length?'Доход по сфере':''));
   const dayHasMarks=!!(o||fr||extra||flexEntries.length||x.nt||x.p);
-  const dayCaption='<small>'+tl+(x.p?' 📎':'')+'</small>';
+  const dayCaption='<small>'+tl+(x.p?' '+osIcon('clip'):'')+'</small>';
   const dayMoney=((o||fr||(!extra&&x.m!=null))?'<span class="am" style="--oc:'+(o?o.c:(x.fc||'#8e8e93'))+'">'+money(pv)+'</span>':'')+(extra?'<span class="am" style="--oc:#8e8e93">'+(o?'+':'')+money(extra)+'</span>':'')+(flexDayTotal?'<span class="am" style="--oc:#c5a66a">+'+money(flexDayTotal)+'</span>':'');
   h+='<div class="c'+(wd?' we':'')+(td?' td':'')+(S.sel==d?' sel':'')+'" data-a="day" data-d="'+d+'"><span class="n">'+d+'</span>'+(dayHasMarks?'<i class="dot'+(o?'':' ring')+'"'+(o?' style="background:'+o.c+'"':(x.fc?' style="border-color:'+x.fc+'"':''))+'></i>'+dayCaption+dayMoney+(x.nt?'<span class="nt2"'+(o?'':' wh')+'>'+E(x.nt)+'</span>':''):'')+'</div>'}
 
  const fm=sum.f||0,flexTotal=sum.flex||0,tot=Object.keys(sum).filter(k=>k!=='f').reduce((a,k)=>a+sum[k],0)+fm;
  const gtHtml=tot?'<div class="gt"><span>Общий доход за месяц</span><b>'+fmt(tot)+' ₽</b></div>':'';
  const freeHtml=(fm||Array.from({length:n},(_,i)=>isFree(S.d[dk(i+1)])).some(Boolean))?'<div class="to"><div class="t1"><span class="tn"><span class="rg"></span><input class="fn" data-fn="1" maxlength="30" value="'+E(S.free.name)+'"></span><div class="mid"><span class="abt fbt"></span></div><div class="tt"><small>Итого:</small><b>'+fmt(fm)+' ₽</b></div></div></div>':'';const flexTotals=Object.create(null);(S.incomeEntries||[]).forEach(e=>{if(!e.date.startsWith(y+'-'+String(m+1).padStart(2,'0')+'-'))return;const sp=incomeSphereById(e.sphereId),name=sp?.name||'Сфера заработка';flexTotals[name]=(flexTotals[name]||0)+(Number(e.amount)||0)});const flexHtml=Object.keys(flexTotals).length?'<div class="to"><div class="t1"><span class="tn">Доход по сферам</span><div class="mid"></div><div class="tt"><small>Итого:</small><b>'+fmt(flexTotal)+' ₽</b></div></div>'+Object.entries(flexTotals).map(([name,value])=>'<div class="flex-income-month-row"><span>'+E(name)+'</span><b>'+fmt(value)+' ₽</b></div>').join('')+'</div>':'';
- h+='</div><div class="tot">'+gtHtml+(M.o.map((o,i)=>{const e=sum[o.id]||0,ed=S.adv[o.id]==='edit',at=allT(K(S.y,S.m),o);if(!e&&!o.av&&!ed&&!at.e)return'';const nm='<span class="tn"><span style="color:'+o.c+'">●</span> '+E(jobLabel(o,names))+'</span>',tt=x=>'<div class="tt"><small>Итого:</small><b>'+fmt(e)+' ₽</b>'+x+'</div>';if(o.paid)return'<div class="to"><div class="t1 paid-row">'+nm+'<div class="mid"><button class="pb on" data-a="paid" data-i="'+i+'">✓ Выплачено</button></div>'+tt('')+'</div></div>';return'<div class="to"><div class="t1'+((o.av||ed)?' ed':'')+'">'+nm+'<div class="mid">'+((o.av||ed)?'<div class="ab">Аванс:<input class="av" inputmode="numeric" data-ag="'+i+'" data-k="av" value="'+(o.av||'')+'" placeholder="0"'+(o.done?' disabled':'')+'><input class="ad" inputmode="numeric" maxlength="2" data-ag="'+i+'" data-k="ad" value="'+(o.ad||S.adf[o.id]||'')+'" placeholder="дд"'+(o.done?' disabled':'')+'><span class="abt">'+advBts(o,i)+'</span></div>':'<button class="wb" data-a="advadd" data-i="'+i+'"'+(o.done?' disabled':'')+'>Добавить аванс</button>')+'</div>'+tt('')+'</div><div class="t3"><span>Остаток за все месяцы: <b>'+(dashboard.masked()?'•••':(Finance.left(o,undefined,at)/100).toLocaleString('ru-RU'))+' ₽</b></span><button class="pb" data-a="paid" data-i="'+i+'">Выплачено</button></div></div>'}).join('')+ghosts(M).map(g=>{const at=allT(g.k,g.o);return'<div class="to"><div class="t1"><span class="tn"><span style="color:'+g.o.c+'">○</span> '+E(g.o.n)+'</span><div class="mid"></div><div class="tt"><small>Итого:</small><b>0 ₽</b></div></div><div class="t3"><span>К получению с учётом аванса за все месяцы: <b>'+fmt(at.e-at.av)+' ₽</b></span><button class="pb" data-a="gpaid" data-gk="'+g.k+'" data-id="'+g.o.id+'">Выплачено</button></div></div>'}).join('')||(freeHtml?'':'<span style="color:var(--mut)">Итоги появятся после отметок</span>'))+freeHtml+flexHtml+'</div>';
- h+='<div class="leg"><h4>Работы (этот месяц)</h4>'+M.o.map((o,i)=>'<div class="ob'+(o.done?' dn':'')+'"><div class="row"><button class="cd" style="background:'+o.c+'" data-a="col" data-i="'+i+'"'+(o.done?' disabled':'')+'></button><input class="nm" maxlength="60" data-g="'+i+'" data-k="nm" value="'+E(jobLabel(o,names))+'"'+(o.done?' disabled':'')+'><div class="rw"><button class="un" data-a="unit" data-i="'+i+'" data-g="'+i+'" data-k="u" data-v="'+(o.u||'d')+'"'+(o.done?' disabled':'')+'>'+UL[o.u||'d']+'</button><input class="rt" inputmode="numeric" maxlength="10" data-g="'+i+'" data-k="rt" value="'+o.r+'"'+(o.u==='c'?' style="visibility:hidden"':'')+(o.done?' disabled':'')+'></div><div class="bt">'+bts(o,i)+'</div></div>'+(S.open[o.id]?'<div class="row r2">График с <input class="sc" inputmode="numeric" data-g="'+i+'" data-k="ss" value="'+tm(sch(o)[0])+'"'+(o.done?' disabled':'')+'> до <input class="sc" inputmode="numeric" data-g="'+i+'" data-k="se" value="'+tm(sch(o)[1])+'"'+(o.done?' disabled':'')+'><span class="fb"><button class="fin'+(o.done?' on':'')+'" data-a="fin" data-i="'+i+'">'+(o.done?'✓ Завершено':'Завершено')+'</button></span></div>':'')+'</div>').join('')+'<button class="add" data-a="add"'+(free(M,null)?'>+ Добавить работу':' disabled style="opacity:.5">Нет свободных цветов')+'</button></div>';
+ h+='</div><div class="tot">'+gtHtml+(M.o.map((o,i)=>{const e=sum[o.id]||0,ed=S.adv[o.id]==='edit',at=allT(K(S.y,S.m),o);if(!e&&!o.av&&!ed&&!at.e)return'';const nm='<span class="tn"><span style="color:'+o.c+'">●</span> '+E(jobLabel(o,names))+'</span>',tt=x=>'<div class="tt"><small>Итого:</small><b>'+fmt(e)+' ₽</b>'+x+'</div>';if(o.paid)return'<div class="to"><div class="t1 paid-row">'+nm+'<div class="mid"><button class="pb on" data-a="paid" data-i="'+i+'">'+osIcon('check')+' Выплачено</button></div>'+tt('')+'</div></div>';return'<div class="to"><div class="t1'+((o.av||ed)?' ed':'')+'">'+nm+'<div class="mid">'+((o.av||ed)?'<div class="ab">Аванс:<input class="av" inputmode="numeric" data-ag="'+i+'" data-k="av" value="'+(o.av||'')+'" placeholder="0"'+(o.done?' disabled':'')+'><input class="ad" inputmode="numeric" maxlength="2" data-ag="'+i+'" data-k="ad" value="'+(o.ad||S.adf[o.id]||'')+'" placeholder="дд"'+(o.done?' disabled':'')+'><span class="abt">'+advBts(o,i)+'</span></div>':'<button class="wb" data-a="advadd" data-i="'+i+'"'+(o.done?' disabled':'')+'>Добавить аванс</button>')+'</div>'+tt('')+'</div><div class="t3"><span>Остаток за все месяцы: <b>'+(dashboard.masked()?'•••':(Finance.left(o,undefined,at)/100).toLocaleString('ru-RU'))+' ₽</b></span><button class="pb" data-a="paid" data-i="'+i+'">Выплачено</button></div></div>'}).join('')+ghosts(M).map(g=>{const at=allT(g.k,g.o);return'<div class="to"><div class="t1"><span class="tn"><span style="color:'+g.o.c+'">○</span> '+E(g.o.n)+'</span><div class="mid"></div><div class="tt"><small>Итого:</small><b>0 ₽</b></div></div><div class="t3"><span>К получению с учётом аванса за все месяцы: <b>'+fmt(at.e-at.av)+' ₽</b></span><button class="pb" data-a="gpaid" data-gk="'+g.k+'" data-id="'+g.o.id+'">Выплачено</button></div></div>'}).join('')||(freeHtml?'':'<span style="color:var(--mut)">Итоги появятся после отметок</span>'))+freeHtml+flexHtml+'</div>';
+ h+='<div class="leg"><h4>Работы (этот месяц)</h4>'+M.o.map((o,i)=>'<div class="ob'+(o.done?' dn':'')+'"><div class="row"><button class="cd" style="background:'+o.c+'" data-a="col" data-i="'+i+'"'+(o.done?' disabled':'')+'></button><input class="nm" maxlength="60" data-g="'+i+'" data-k="nm" value="'+E(jobLabel(o,names))+'"'+(o.done?' disabled':'')+'><div class="rw"><button class="un" data-a="unit" data-i="'+i+'" data-g="'+i+'" data-k="u" data-v="'+(o.u||'d')+'"'+(o.done?' disabled':'')+'>'+UL[o.u||'d']+'</button><input class="rt" inputmode="numeric" maxlength="10" data-g="'+i+'" data-k="rt" value="'+o.r+'"'+(o.u==='c'?' style="visibility:hidden"':'')+(o.done?' disabled':'')+'></div><div class="bt">'+bts(o,i)+'</div></div>'+(S.open[o.id]?'<div class="row r2">График с <input class="sc" inputmode="numeric" data-g="'+i+'" data-k="ss" value="'+tm(sch(o)[0])+'"'+(o.done?' disabled':'')+'> до <input class="sc" inputmode="numeric" data-g="'+i+'" data-k="se" value="'+tm(sch(o)[1])+'"'+(o.done?' disabled':'')+'><span class="fb"><button class="fin'+(o.done?' on':'')+'" data-a="fin" data-i="'+i+'">'+(o.done?osIcon('check')+' Завершено':'Завершено')+'</button></span></div>':'')+'</div>').join('')+'<button class="add" data-a="add"'+(free(M,null)?'>+ Добавить работу':' disabled style="opacity:.5">Нет свободных цветов')+'</button></div>';
  t.innerHTML=h;incomeSwipeDirection=0}
 function sheet(){
  const sh=$('#sheet');
  if(!S.sel){sh.classList.remove('on');return}
  const M=MO(S.y,S.m),x=S.d[dk(S.sel)]||{},o=M.o.find(q=>q.id===x.o),jobLocked=!!(o&&o.done),r=o||M.o.find(q=>!q.done)||{},[s,e]=sch(r),cr=o&&o.u&&o.u!=='d'&&o.u!=='h';
  const row=(l,c)=>'<div class="sh2"><span>'+l+'</span><div class="ctl">'+c+'</div></div>',inp=(a,v,ph)=>'<input class="ti" inputmode="numeric" maxlength="'+(['f','t'].includes(a)?5:10)+'" data-a="'+a+'" value="'+v+'" placeholder="'+ph+'">',hasT=(isFree(x))||(o&&(!o.u||o.u==='d'||o.u==='h'));
- const dateISO=archiveISO(new Date(S.y,S.m,S.sel,12)),flexRows=incomeEntriesForDate(dateISO).map(entry=>{const sphere=incomeSphereById(entry.sphereId);return '<div class="flex-income-row"><div class="flex-income-info"><b>'+E(sphere?.name||'Сфера')+'</b><span>'+fmt(Number(entry.amount)||0)+' ₽</span>'+(entry.note?'<small>'+E(entry.note)+'</small>':'')+'</div><div class="flex-income-actions"><button class="p-action" data-a="edit-income-entry" data-id="'+E(entry.id)+'">Изменить</button><button class="p-action p-danger" data-a="delete-income-entry" data-id="'+E(entry.id)+'">×</button></div></div>'}).join('');
+ const dateISO=archiveISO(new Date(S.y,S.m,S.sel,12)),flexRows=incomeEntriesForDate(dateISO).map(entry=>{const sphere=incomeSphereById(entry.sphereId);return '<div class="flex-income-row"><div class="flex-income-info"><b>'+E(sphere?.name||'Сфера')+'</b><span>'+fmt(Number(entry.amount)||0)+' ₽</span>'+(entry.note?'<small>'+E(entry.note)+'</small>':'')+'</div><div class="flex-income-actions"><button class="p-action" data-a="edit-income-entry" data-id="'+E(entry.id)+'">Изменить</button><button aria-label="Удалить" class="os-round os-remove p-action p-danger" data-a="delete-income-entry" data-id="'+E(entry.id)+'">'+osIcon('close')+'</button></div></div>'}).join('');
  const activeSpheres=activeIncomeSpheres();
  const incomeQuickButtons=activeSpheres.map(sp=>'<button class="p-action flex-sphere-quick" data-a="new-income-entry" data-sphere-id="'+E(sp.id)+'">'+E(sp.name)+'</button>').join('');
  const activeSphereManager=activeSpheres.map(sp=>'<div class="flex-sphere-manage-row"><button class="flex-sphere-chip" data-a="rename-income-sphere" data-id="'+E(sp.id)+'">'+E(sp.name)+' · изменить</button><button class="flex-sphere-remove" data-a="archive-income-sphere" data-id="'+E(sp.id)+'">Удалить</button></div>').join('');
  const incomePanel='<div class="flex-income-panel"><div class="flex-income-title"><b>Доход по сферам</b><span>без графика и фиксированной ставки</span></div>'+(flexRows||'<div class="p-muted">Пока нет записей по созданным сферам заработка.</div>')+'<div class="flex-income-add-row"><button class="p-action p-primary" data-a="new-income-entry">+ Добавить доход</button>'+incomeQuickButtons+'</div>'+(activeSphereManager?'<div class="flex-sphere-manage">'+activeSphereManager+'</div>':'')+'</div>';
- sh.innerHTML='<div class="sheet-topbar"><button type="button" class="sheet-close" data-a="close-date-sheet" aria-label="Закрыть панель даты" title="Закрыть">×</button></div>' +(jobLocked?'':'<div class="dots">'+M.o.filter(q=>!q.done).map(q=>'<button data-a="setc" data-id="'+q.id+'" class="'+(x.o===q.id?'on':'')+'" style="background:'+q.c+'"></button>').join('')+'</div>')+(jobLocked||!isFree(x)?'':'<div class="fgrp"><span>Доп. доход · прежний учёт</span><button data-a="setf" class="ringb"'+(x.o===0&&!x.fc?' on':'')+'></button>'+FC.map(c=>'<button data-a="setf" data-fc="'+c+'" class="ringb"'+(x.o===0&&x.fc===c?' on':'')+' style="border-color:'+c+'"></button>').join('')+'</div>')+incomePanel
- +(jobLocked?'<div class="p-muted" style="margin:12px 0">Эта смена уже завершена и защищена от изменений. Доход по сферам можно добавлять отдельно.</div><div class="sx"><button class="no" data-a="close-date-sheet">Закрыть</button></div>':((hasT?row('Время',inp('f',x.f!=null?tm(x.f):'',o?tm(s):'')+'<span>–</span>'+inp('t',x.t!=null?tm(x.t):'',o?tm(e):'')):'')
+ sh.innerHTML='<div class="sheet-topbar">'+(jobLocked?'<b class="sheet-day">'+E(calDateLabel(dateISO))+'</b>':'')+'<button type="button" class="os-round sheet-close" data-a="close-date-sheet" aria-label="Закрыть панель даты" title="Закрыть">'+osIcon('close')+'</button></div>' +(jobLocked?'':'<div class="dots">'+M.o.filter(q=>!q.done).map(q=>'<button data-a="setc" aria-label="'+E(q.n)+'" aria-pressed="'+(x.o===q.id)+'" data-id="'+q.id+'" class="'+(x.o===q.id?'on':'')+'" style="background:'+q.c+'"></button>').join('')+'</div>')+(jobLocked||!isFree(x)?'':'<div class="fgrp"><span>Доп. доход · прежний учёт</span><button data-a="setf" class="ringb"'+(x.o===0&&!x.fc?' on':'')+'></button>'+FC.map(c=>'<button data-a="setf" data-fc="'+c+'" class="ringb"'+(x.o===0&&x.fc===c?' on':'')+' style="border-color:'+c+'"></button>').join('')+'</div>')+incomePanel
+ +(jobLocked?'<div class="p-muted" style="margin:12px 0">Эта смена уже завершена и защищена от изменений. Доход по сферам можно добавлять отдельно.</div>':((hasT?row('Время',inp('f',x.f!=null?tm(x.f):'',o?tm(s):'')+'<span>–</span>'+inp('t',x.t!=null?tm(x.t):'',o?tm(e):'')):'')
  +((isFree(x)||(o&&o.u==='c'))?row(o?'Сумма за день, ₽':'Дополнительный доход, ₽',inp('m',x.m!=null?x.m:'',o?'0':'Сумма')):'')
  +(o&&(o.u==='p'||o.u==='%')?row(o.u==='%'?'Оборот за день, ₽':'Количество',inp('q',x.q!=null?x.q:'','0')):'')
  +(x.o?row('Доплата / штраф','<span>+</span>'+inp('bp',x.bp||'','0')+'<span>−</span>'+inp('bm',x.bm||'','0')):'')
  +(x.o&&Number(x.sj)>0?row('Доп. доход за день, ₽',inp('sj',x.sj,'0')):'')
  +(o?row('Итого за работу','<b id="dt">'+fmt(dp(x,o))+' ₽</b>'):'')
- +'<div class="sx"><input class="nt" data-a="nt" maxlength="120" value="'+E(x.nt||'')+'" placeholder="Заметка: за что"><label><input type="file" accept="image/*" data-a="ph" hidden><button class="ph" style="pointer-events:none">'+(x.p?'📎 ✓':'📎')+'</button></label>'+(x.p?'<button class="ph" data-a="vph">👁</button>':'')+'<button class="ok" data-a="done">✓</button><button class="no" data-a="cancelday">✕</button></div>'));
+ +'<div class="sx"><input class="nt" data-a="nt" maxlength="120" value="'+E(x.nt||'')+'" placeholder="Заметка: за что"><label class="os-attach"><input type="file" accept="image/*" data-a="ph" aria-label="Прикрепить фото" class="os-file"><span class="os-round ph'+(x.p?' has-photo':'')+'" aria-hidden="true">'+osIcon('clip')+'</span></label>'+(x.p?'<button class="os-round ph" aria-label="Посмотреть фото" data-a="vph">'+osIcon('eye')+'</button>':'')+'<button aria-label="Сохранить день" class="os-round os-confirm ok" data-a="done">'+osIcon('check')+'</button><button aria-label="Отмена" class="os-round no" data-a="cancelday">'+osIcon('close')+'</button></div>'));
  sh.classList.add('on')}
 const rndC=M=>{let f=PAL.filter(c=>!M.o.some(q=>q.c===c));if(!f.length)return null;const g=f.filter(c=>c!==S.lastc);if(g.length)f=g;const c=f[Math.floor(Math.random()*f.length)];S.lastc=c;return c};
 const recolor=o=>{const ms=Object.keys(S.mo).filter(k=>S.mo[k].o.some(q=>q.id===o.id)),used=new Set();ms.forEach(k=>S.mo[k].o.forEach(q=>{if(q.id!==o.id)used.add(q.c)}));const st=PAL.indexOf(o.c);let c=null;for(let j=1;j<=PAL.length&&!c;j++){const x=PAL[(st+j)%PAL.length];if(!used.has(x))c=x}if(!c)return;ms.forEach(k=>S.mo[k].o.forEach(q=>{if(q.id===o.id)q.c=c}));if(!o.own)o.n=jobLabel(o,jobNameIndex());o.own=true};
@@ -6345,7 +6624,7 @@ function goalCalendarDayButton(y,m,d,selected,extra=''){const value=goalCalendar
 function goalCalendarMonth(y,m,selected,compact=false){const first=new Date(y,m-1,1),offset=(first.getDay()+6)%7,total=new Date(y,m,0).getDate(),names=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];let html='<div class="goal-cal-month'+(compact?' compact':'')+'"><div class="goal-cal-month-title">'+first.toLocaleDateString('ru-RU',{month:'long'})+'</div><div class="goal-cal-grid">'+names.map(x=>'<span class="goal-cal-weekday">'+(compact?x[0]:x)+'</span>').join('');for(let i=0;i<offset;i++)html+='<span class="goal-cal-empty"></span>';for(let d=1;d<=total;d++)html+=goalCalendarDayButton(y,m,d,selected);return html+'</div></div>'}
 function goalPeriodBounds(type,value){const d=goalCalendarDate(value);if(!d)return null;const y=d.getFullYear(),m=d.getMonth(),day=d.getDate();let start,end;if(type==='week'){start=new Date(y,m,day,12);start.setDate(start.getDate()-((start.getDay()+6)%7));end=new Date(start);end.setDate(start.getDate()+6)}else if(type==='month'){start=new Date(y,m,1,12);end=new Date(y,m+1,0,12)}else if(type==='year'){start=new Date(y,0,1,12);end=new Date(y,11,31,12)}else return null;const iso=x=>goalCalendarISO(x.getFullYear(),x.getMonth()+1,x.getDate());return {start:iso(start),end:iso(end)}}
 let goalPickerMonth=null;
-function goalPeriodPickerHTML(type,value,monthDate){const d=monthDate||goalCalendarDate(value)||new Date(),y=d.getFullYear(),m=d.getMonth()+1,first=new Date(y,m-1,1),offset=(first.getDay()+6)%7,total=new Date(y,m,0).getDate(),bounds=goalPeriodBounds(type,value),selected=value;let h='<div class="goal-period-picker-head"><button type="button" data-a="goal-date-prev" aria-label="Предыдущий месяц">‹</button><b>'+first.toLocaleDateString('ru-RU',{month:'long',year:'numeric'})+'</b><button type="button" data-a="goal-date-next" aria-label="Следующий месяц">›</button></div><div class="goal-period-picker-grid">'+['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].map(x=>'<span>'+x+'</span>').join('');for(let i=0;i<offset;i++)h+='<span></span>';for(let day=1;day<=total;day++){const iso=goalCalendarISO(y,m,day),inside=!!(bounds&&iso>=bounds.start&&iso<=bounds.end),cls=[inside?'in-period':'',bounds&&iso===bounds.start?'period-start':'',bounds&&iso===bounds.end?'period-end':'',iso===selected?'selected':''].filter(Boolean).join(' ');h+='<button type="button" class="'+cls+'" data-a="goal-date-select" data-date="'+iso+'">'+day+'</button>'}return h+'</div>'}
+function goalPeriodPickerHTML(type,value,monthDate){const d=monthDate||goalCalendarDate(value)||new Date(),y=d.getFullYear(),m=d.getMonth()+1,first=new Date(y,m-1,1),offset=(first.getDay()+6)%7,total=new Date(y,m,0).getDate(),bounds=goalPeriodBounds(type,value),selected=value;let h='<div class="goal-period-picker-head"><button class="os-round os-step" type="button" data-a="goal-date-prev" aria-label="Предыдущий месяц">'+osIcon('prev')+'</button><b>'+first.toLocaleDateString('ru-RU',{month:'long',year:'numeric'})+'</b><button class="os-round os-step" type="button" data-a="goal-date-next" aria-label="Следующий месяц">'+osIcon('next')+'</button></div><div class="goal-period-picker-grid">'+['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].map(x=>'<span>'+x+'</span>').join('');for(let i=0;i<offset;i++)h+='<span></span>';for(let day=1;day<=total;day++){const iso=goalCalendarISO(y,m,day),inside=!!(bounds&&iso>=bounds.start&&iso<=bounds.end),cls=[inside?'in-period':'',bounds&&iso===bounds.start?'period-start':'',bounds&&iso===bounds.end?'period-end':'',iso===selected?'selected':''].filter(Boolean).join(' ');h+='<button type="button" class="'+cls+'" data-a="goal-date-select" data-date="'+iso+'">'+day+'</button>'}return h+'</div>'}
 function renderGoalPeriodCalendar(){const type=$('#pf-period')?.value,input=$('#pf-period-date'),wrap=$('#pf-period-range'),field=$('#pf-period-date-field');if(!input||!wrap)return;const raw=input.value.trim(),value=validDueDate(raw)?raw.split('.').reverse().join('-'):goalLocalTodayISO(),bounds=goalPeriodBounds(type,value);if(field)field.style.display='flex';if(!type){wrap.textContent='';wrap.style.display='none';return}wrap.style.display='block';if(bounds)wrap.textContent='Период: '+formatDueDate(bounds.start)+' — '+formatDueDate(bounds.end)}
 function updateGoalPeriodCalendarBounds(){renderGoalPeriodCalendar()}
 document.addEventListener('change',e=>{if(e.target?.name==='habit-type'){document.querySelectorAll('.habit-type-choice').forEach(el=>el.classList.toggle('selected',!!el.querySelector('input:checked')))}});
@@ -6697,7 +6976,7 @@ document.addEventListener('click',e=>{
  else if(a==='year'){closeS();S.v='y';render()}
  else if(a==='stats'||a==='cal'||a==='data'){closeS();$('#dr').classList.remove('on');S.v={stats:'s',data:'d'}[a]||'m';S.cf=0;render()}
 
- else if(a==='vph'){const k=dk(S.sel);pget(k).then(r=>{const pv=$('#pv');pv.dataset.k=k;pv.innerHTML=r?'<img src="'+URL.createObjectURL(r.b)+'"><button data-a="phdel">🗑 Удалить фото</button>':'<p>Фото нет на этом устройстве</p><button data-a="phdel">Убрать отметку</button>';pv.classList.add('on')}).catch(()=>{})}
+ else if(a==='vph'){const k=dk(S.sel);pget(k).then(r=>{const pv=$('#pv');pv.dataset.k=k;pv.innerHTML=r?'<img src="'+URL.createObjectURL(r.b)+'"><button class="p-action p-danger" data-a="phdel">'+osIcon('trash')+' Удалить фото</button>':'<p>Фото нет на этом устройстве</p><button class="p-action p-danger" data-a="phdel">Убрать отметку</button>';pv.classList.add('on')}).catch(()=>{})}
  else if(a==='phdel'){const pv=$('#pv'),k=pv.dataset.k;pget(k).then(record=>{if(record)cacheCalendarPhotoVersion(k,record);return pdel(k)}).then(()=>{if(S.d[k]){delete S.d[k].p;save()}pv.classList.remove('on');pv.innerHTML='';sheet();render()}).catch(err=>{console.warn('Calendar photo delete failed:',err);dmsg('Не удалось удалить фото. Попробуй ещё раз.')})}
  else if(a==='month'){S.v='m';rememberCalendarMode('m');render()}
  else if(a==='pick'){S.m=i;S.v='m';rememberCalendarMode('m');render()}
@@ -6741,7 +7020,7 @@ document.addEventListener('change',e=>{
  save()});
 document.addEventListener('focusout',e=>{const t=e.target;if(!t||!t.matches)return;if(t.matches('.plan-ex-weight,.ws-actual-weight')&&!String(t.value||'').trim())t.value='0'});
 document.addEventListener('input',e=>{const t=e.target;if(t.id==='backup-file')return;if(t.id==='backup-input')return resetBackupChoice();if(t.closest('.dg'))return;if(String(t.tagName).toLowerCase()==='textarea')fitTextarea(t);if(t.matches?.('.plan-ex-weight,.ws-actual-weight,.we-weight')){t.classList.remove('err','ws-invalid');t.setCustomValidity?.('')}if(t.id==='pf-date'){const formatted=maskDueDate(t.value);t.value=formatted;t.setSelectionRange(formatted.length,formatted.length);t.setCustomValidity(formatted.length===10&&!validDueDate(formatted)?'Несуществующая дата':'' );return}const M=MO(S.y,S.m);
- if(t.dataset.fn!=null){t.closest('.to').querySelector('.fbt').innerHTML='<button class="gb" data-a="fnok">✓</button><button class="rb" data-a="fnno">✕</button>';return}
+ if(t.dataset.fn!=null){t.closest('.to').querySelector('.fbt').innerHTML='<button aria-label="Подтвердить" class="os-round os-confirm gb" data-a="fnok">'+osIcon('check')+'</button><button aria-label="Отмена" class="os-round rb" data-a="fnno">'+osIcon('close')+'</button>';return}
  if(t.dataset.g!=null){const i=+t.dataset.g,o=M.o[i];if(S.st[o.id]!=='edit'){S.st[o.id]='edit';t.closest('.ob').querySelector('.bt').innerHTML=bts(o,i)}}
  else if(t.dataset.ag!=null){const i=+t.dataset.ag,o=M.o[i],to=t.closest('.to');if(S.adv[o.id]!=='edit'){S.adv[o.id]='edit';to.querySelector('.abt').innerHTML=advBts(o,i)}to.querySelectorAll('.err').forEach(n=>{n.classList.remove('err');n.setCustomValidity?.('')})}});
 const tg=window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initData?Telegram.WebApp:null;
@@ -7765,9 +8044,9 @@ function habitsView(){
  if(archived){const q=String(S.habitArchiveSearch||'').trim().toLocaleLowerCase('ru-RU'),filter=S.habitArchiveFilter||'all',sort=S.habitArchiveSort||'newest';if(filter==='overcome')items=items.filter(h=>h.type===HABIT_REDUCE&&h.recovery?.status==='overcome');else if(filter==='archived')items=items.filter(h=>!(h.type===HABIT_REDUCE&&h.recovery?.status==='overcome'));if(q)items=items.filter(h=>[h.name,h.description].join(' ').toLocaleLowerCase('ru-RU').includes(q));items.sort((a,b)=>sort==='name'?String(a.name||'').localeCompare(String(b.name||''),'ru'):timelineTimestamp(b.archivedAt||b.updatedAt||b.createdAt)-timelineTimestamp(a.archivedAt||a.updatedAt||a.createdAt));}
  else items.sort((a,b)=>timelineTimestamp(b.updatedAt||b.createdAt)-timelineTimestamp(a.updatedAt||a.createdAt));
  const build=items.filter(h=>h.type!==HABIT_REDUCE),reduce=items.filter(h=>h.type===HABIT_REDUCE);
- const archiveTools=archived?'<div class="habit-archive-tools"><input id="habit-archive-search" class="habit-archive-search" type="search" placeholder="Найти привычку в архиве" value="'+E(S.habitArchiveSearch||'')+'"><div class="habit-archive-filter-row"><button class="habit-archive-filter '+((S.habitArchiveFilter||'all')==='all'?'active':'')+'" data-a="habit-archive-filter" data-filter="all">Все</button><button class="habit-archive-filter '+(S.habitArchiveFilter==='overcome'?'active':'')+'" data-a="habit-archive-filter" data-filter="overcome">Преодолённые</button><button class="habit-archive-filter '+(S.habitArchiveFilter==='archived'?'active':'')+'" data-a="habit-archive-filter" data-filter="archived">Архивированные</button><select id="habit-archive-sort" class="habit-archive-sort"><option value="newest" '+((S.habitArchiveSort||'newest')==='newest'?'selected':'')+'>Сначала недавно архивированные</option><option value="name" '+(S.habitArchiveSort==='name'?'selected':'')+'>По названию</option></select></div></div>':'';
+ const archiveTools=archived?'<div class="habit-archive-tools"><input id="habit-archive-search" class="habit-archive-search" type="search" placeholder="Найти привычку в архиве" value="'+E(S.habitArchiveSearch||'')+'"><div class="habit-archive-filter-row"><div class="os-tabs habit-filters"><button class="habit-archive-filter '+((S.habitArchiveFilter||'all')==='all'?'active':'')+'" data-a="habit-archive-filter" data-filter="all">Все</button><button class="habit-archive-filter '+(S.habitArchiveFilter==='overcome'?'active':'')+'" data-a="habit-archive-filter" data-filter="overcome">Преодолённые</button><button class="habit-archive-filter '+(S.habitArchiveFilter==='archived'?'active':'')+'" data-a="habit-archive-filter" data-filter="archived">Архивированные</button></div><select id="habit-archive-sort" class="habit-archive-sort"><option value="newest" '+((S.habitArchiveSort||'newest')==='newest'?'selected':'')+'>Сначала недавно архивированные</option><option value="name" '+(S.habitArchiveSort==='name'?'selected':'')+'>По названию</option></select></div></div>':'';
  return personalHeader('Привычки','Фиксируй действия и отслеживай изменения без ежедневных отчётов')+
- '<div class="habit-toolbar"><div class="habit-view-tabs"><button class="p-action '+(!archived?'active':'')+'" data-a="habit-show-active">Активные · '+activeCount+'</button><button class="p-action '+(archived?'active':'')+'" data-a="habit-show-archived">Архив · '+archivedCount+'</button></div><div class="habit-toolbar-actions">'+sectionHistoryControls('habits')+(!archived?'<button class="p-action p-primary" data-a="new-habit">+ Новая привычка</button>':'')+'</div></div>'+
+ '<div class="habit-toolbar"><div class="habit-view-tabs os-tabs"><button class="p-action '+(!archived?'active':'')+'" data-a="habit-show-active" aria-pressed="'+!archived+'">Активные · '+activeCount+'</button><button class="p-action '+(archived?'active':'')+'" data-a="habit-show-archived" aria-pressed="'+archived+'">Архив · '+archivedCount+'</button></div><div class="habit-toolbar-actions">'+sectionHistoryControls('habits')+(!archived?'<button class="p-action p-primary" data-a="new-habit">+ Новая привычка</button>':'')+'</div></div>'+
  habitCalendarHTML()+(archived?'<div class="habit-archive-explainer p-card"><b>Архив привычек</b><div class="p-muted">Преодолённые привычки сохраняют счётчик времени. Их историю попыток, срывов, рубежей и рекордов можно открыть внутри карточки.</div></div>'+archiveTools:'')+
  '<div class="habit-groups">'+v1907HabitGroup('build',build,archived)+v1907HabitGroup('reduce',reduce,archived)+'</div>'+
  (archived&&!items.length?'<div class="p-card habit-archive-empty">По выбранным условиям привычки не найдены.</div>':'');
@@ -7779,8 +8058,8 @@ function habitCalendarHTML(){
  if(!S.habitCalendarSelectedDate||S.habitCalendarSelectedDate.slice(0,7)!==monthKey)S.habitCalendarSelectedDate=monthKey===currentMonth?today:monthKey+'-'+String(total).padStart(2,'0');if(S.habitCalendarSelectedDate>today)S.habitCalendarSelectedDate=today;
  const selected=S.habitCalendarSelectedDate;let grid=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].map(x=>'<div class="habit-cal-weekday">'+x+'</div>').join('');for(let i=0;i<offset;i++)grid+='<span class="habit-cal-empty"></span>';
  for(let day=1;day<=total;day++){const iso=year+'-'+String(month).padStart(2,'0')+'-'+String(day).padStart(2,'0'),logs=habitRecordsOnDate(iso),unique=[];logs.forEach(x=>{if(!unique.some(y=>String(y.id)===String(x.habit.id)))unique.push(x.habit)});const dots=unique.slice(0,5).map(h=>'<i class="habit-cal-dot" style="background:'+v1907SafeColor(h.color)+'" title="'+E(h.name||'Привычка')+'"></i>').join(''),extra=unique.length>5?'<small class="habit-cal-more">+'+(unique.length-5)+'</small>':'';grid+='<button type="button" class="habit-cal-day'+(iso===selected?' selected':'')+(iso===today?' today':'')+(logs.length?' has-records':'')+'" data-a="habit-calendar-day" data-date="'+iso+'" '+(iso>today?'disabled':'')+' aria-label="'+day+' '+first.toLocaleDateString('ru-RU',{month:'long'})+', привычек: '+unique.length+'"><b>'+day+'</b><span class="habit-cal-dots">'+dots+extra+'</span></button>'}
- const logs=habitRecordsOnDate(selected),logHTML=logs.length?'<div class="habit-day-records">'+logs.map(x=>'<div class="habit-day-record"><span class="habit-day-record-mark" style="--habit-color:'+v1907SafeColor(x.habit.color)+';background:'+v1907SafeColor(x.habit.color)+'"></span><div><b>'+E(x.habit.name||'Привычка')+'</b><small>'+(x.record.kind==='overcome'?'Отмечена как преодолённая':x.habit.type===HABIT_REDUCE?'Зафиксирован срыв':'Полезное действие')+(x.habit.archivedAt?' · В архиве':'')+(x.record.note?' · '+E(x.record.note):'')+'</small></div>'+(x.record.kind==='relapse'?'':'<button class="habit-remove-record" data-a="remove-habit-record" data-id="'+E(x.habit.id)+'" data-record-id="'+E(x.record.id)+'" aria-label="Удалить фиксацию" title="Удалить фиксацию">×</button>')+'</div>').join('')+'</div>':'<div class="habit-day-empty">На эту дату фиксаций нет. Пустой день не означает ни успех, ни неудачу.</div>';
- const monthLabel=first.toLocaleDateString('ru-RU',{month:'long',year:'numeric'});return '<section class="habit-calendar p-card"><div class="habit-calendar-head"><div><b>Календарь привычек</b><small>Цвет каждой точки соответствует конкретной привычке · отметки видны и после архивирования</small></div><div class="habit-calendar-nav"><button type="button" class="p-action" data-a="habit-calendar-prev" aria-label="Предыдущий месяц">‹</button><button type="button" class="p-action" data-a="habit-calendar-next" aria-label="Следующий месяц" '+(monthKey>=currentMonth?'disabled':'')+'>›</button></div></div><div class="habit-calendar-month">'+E(monthLabel)+'</div><div class="habit-calendar-grid">'+grid+'</div><div class="habit-day-panel"><div class="habit-day-panel-head"><b>Выбранная дата</b><span>'+E(appDateLabel(selected))+'</span></div>'+logHTML+'</div></section>';
+ const logs=habitRecordsOnDate(selected),logHTML=logs.length?'<div class="habit-day-records">'+logs.map(x=>'<div class="habit-day-record"><span class="habit-day-record-mark" style="--habit-color:'+v1907SafeColor(x.habit.color)+';background:'+v1907SafeColor(x.habit.color)+'"></span><div><b>'+E(x.habit.name||'Привычка')+'</b><small>'+(x.record.kind==='overcome'?'Отмечена как преодолённая':x.habit.type===HABIT_REDUCE?'Зафиксирован срыв':'Полезное действие')+(x.habit.archivedAt?' · В архиве':'')+(x.record.note?' · '+E(x.record.note):'')+'</small></div>'+(x.record.kind==='relapse'?'':'<button class="os-round os-remove habit-remove-record" data-a="remove-habit-record" data-id="'+E(x.habit.id)+'" data-record-id="'+E(x.record.id)+'" aria-label="Удалить фиксацию" title="Удалить фиксацию">'+osIcon('close')+'</button>')+'</div>').join('')+'</div>':'<div class="habit-day-empty">На эту дату фиксаций нет. Пустой день не означает ни успех, ни неудачу.</div>';
+ const monthLabel=first.toLocaleDateString('ru-RU',{month:'long',year:'numeric'});return '<section class="habit-calendar p-card"><div class="habit-calendar-head"><div><b>Календарь привычек</b><small>Цвет каждой точки соответствует конкретной привычке · отметки видны и после архивирования</small></div><div class="habit-calendar-nav"><button type="button" class="os-round os-step p-action" data-a="habit-calendar-prev" aria-label="Предыдущий месяц">'+osIcon('prev')+'</button><button type="button" class="os-round os-step p-action" data-a="habit-calendar-next" aria-label="Следующий месяц" '+(monthKey>=currentMonth?'disabled':'')+'>'+osIcon('next')+'</button></div></div><div class="habit-calendar-month">'+E(monthLabel)+'</div><div class="habit-calendar-grid">'+grid+'</div><div class="habit-day-panel"><div class="habit-day-panel-head"><b>Выбранная дата</b><span>'+E(appDateLabel(selected))+'</span></div>'+logHTML+'</div></section>';
 }
 habitCalendarHTML=habitCalendarHTML;
 function v1907ColorPicker(selected){return '<div class="habit-color-section"><label class="habit-form-caption">Цвет привычки</label><div class="habit-form-help">Цвет назначается автоматически. Здесь его можно изменить.</div><div class="habit-color-picker">'+V1907_HABIT_COLORS.map(c=>'<label class="habit-color-option"><input type="radio" name="habit-color" value="'+c+'" '+(c.toUpperCase()===v1907SafeColor(selected).toUpperCase()?'checked':'')+'><span style="--swatch:'+c+'"></span></label>').join('')+'</div></div>'}
@@ -7900,13 +8179,13 @@ habitRowHTML=function(h,archived){
  if(!archived){
   if(reduce){
    action=relapseToday?'<button class="p-action habit-quick-action" type="button" disabled title="Срыв уже зафиксирован сегодня">Срыв отмечен</button>':'<button class="p-action habit-quick-action" data-a="habit-relapse" data-id="'+E(h.id)+'" title="Зафиксировать срыв">Срыв</button>';
-  }else action='<button class="p-action habit-quick-action '+(buildDone?'is-complete':'')+'" data-a="habit-daily-toggle" data-id="'+E(h.id)+'" data-date="'+E(selectedDate)+'" aria-pressed="'+(buildDone?'true':'false')+'">'+(buildDone?'✓':'Отметить')+'</button>';
+  }else action='<button class="p-action habit-quick-action '+(buildDone?'is-complete':'')+'" data-a="habit-daily-toggle" data-id="'+E(h.id)+'" data-date="'+E(selectedDate)+'" aria-pressed="'+(buildDone?'true':'false')+'">'+(buildDone?osIcon('check'):'Отметить')+'</button>';
   action+=iconAction('edit-habit','Настройки','⚙');
   action+=iconAction('archive-habit','В архив','▣');
-  if(reduce&&!r.needsStartSetup&&r.status!=='overcome')action+=iconAction('habit-overcome','Я окончательно отказался','✓','habit-icon-action-soft');
+  if(reduce&&!r.needsStartSetup&&r.status!=='overcome')action+=iconAction('habit-overcome','Я окончательно отказался',osIcon('check'),'os-round os-confirm habit-icon-action-soft');
  }else if(overcome){
   action+=(relapseToday?'<button class="p-action habit-quick-action" type="button" disabled title="Срыв уже зафиксирован сегодня">Срыв отмечен</button>':'<button class="p-action habit-quick-action" data-a="habit-relapse" data-id="'+E(h.id)+'" title="Зафиксировать срыв">Срыв</button>')+iconAction('edit-habit','Настройки','⚙');
- }else action='<button class="p-action" data-a="restore-habit" data-id="'+E(h.id)+'">Вернуть</button>'+iconAction('delete-archived-personal','Удалить окончательно','×','habit-icon-action-danger').replace('data-id="'+E(h.id)+'"','data-id="'+E(h.id)+'" data-type="habit"');
+ }else action='<button class="p-action" data-a="restore-habit" data-id="'+E(h.id)+'">Вернуть</button>'+iconAction('delete-archived-personal','Удалить окончательно',osIcon('close'),'os-round os-remove habit-icon-action-danger').replace('data-id="'+E(h.id)+'"','data-id="'+E(h.id)+'" data-type="habit"');
  const details=[];
  if(h.description)details.push('<div class="habit-row-description">'+E(h.description)+'</div>');
  if(linked.length)details.push('<div class="habit-row-meta">'+linked.map(x=>'<span>'+E(x)+'</span>').join('')+'</div>');
@@ -8013,19 +8292,19 @@ function hxCard(h){
  hxEnsure(h);const reduce=h.type===HABIT_REDUCE,arch=!!h.archivedAt,records=hxSortDates(h.records).reverse(),last=records[0],links=hxLinks(h),name=hxEsc(h.name||'Привычка'),selectedDate=S.habitCalendarSelectedDate||hxToday(),marked=!reduce&&h.records.some(r=>r.date===selectedDate);let stats='';
  if(reduce){const cur=hxCurrentAttempt(h),milestones=hxMilestones(h),record=hxPersonalRecord(h);stats='<div class="hx-stat-grid"><div><small>'+(h.archiveStatus==='overcome'?'Последняя попытка':'Текущая попытка')+'</small><b>'+hxEsc(hxDurationLabel(cur?.days||0))+'</b></div><div><small>Попыток</small><b>'+hxAttempts(h).length+'</b></div><div><small>Личный рекорд</small><b>'+hxEsc(hxDurationLabel(record))+'</b></div></div><div class="hx-milestones">'+milestones.map(m=>'<span class="'+(m.done?'done':'')+'">'+m.days+' дн.</span>').join('')+'</div>'+(h.archiveStatus==='overcome'?'<div class="hx-status">Преодолена · '+hxEsc(appDateLabel(h.quitDate))+'</div>':(arch?'<div class="hx-status">Архивирована</div>':''))+(last?'<div class="hx-muted">Последний срыв: '+hxEsc(appDateLabel(last.date))+(last.reason?' · '+hxEsc(last.reason):'')+'</div>':'');}
  else{const frequency=h.frequency||{type:'daily'},freqLabel=frequency.type==='daily'?'Каждый день':frequency.type==='weekdays'?('Дни: '+(frequency.days||[]).map(n=>['','Пн','Вт','Ср','Чт','Пт','Сб','Вс'][n]).join(', ')):frequency.type==='rolling'?(frequency.count||1)+' раз за 7 дней':'';const period=h.periodStarts[h.periodStarts.length-1]?.date||h.initialPeriodStartDate;stats=(freqLabel?'<div class="hx-muted">'+hxEsc(freqLabel)+'</div>':'')+'<div class="hx-muted">'+(arch?'Последний период с ':'Текущий период с ')+hxEsc(appDateLabel(period))+(arch?'':' · Отметок: '+new Set(records.map(r=>r.date)).size)+'</div>'+(h.archiveStatus==='formed'?'<div class="hx-status">Сформирована · '+hxEsc(appDateLabel(h.formedDate))+'</div>':h.archiveStatus==='stopped'?'<div class="hx-status">Отслеживание прекращено · '+hxEsc(appDateLabel(h.stoppedDate))+'</div>'+(h.stoppedEvents?.[h.stoppedEvents.length-1]?.reason?'<div class="hx-muted">Причина: '+hxEsc(h.stoppedEvents[h.stoppedEvents.length-1].reason)+'</div>':''):(arch?'<div class="hx-status">Архивирована</div>':''));}
- const lifecycle=hxLifecycleHTML(h),history=reduce?hxAttemptHTML(h):'';const archiveMeta=arch?'<div class="hx-muted">Дата архивирования: '+hxEsc(appDateLabel(h.archiveDate||h.quitDate||h.stoppedDate||h.formedDate))+'</div>':'';const actions=arch?((reduce&&h.archiveStatus==='overcome'?'<button class="p-action" data-hx="quit-date-open" data-id="'+hxEsc(h.id)+'">Изменить дату отказа</button>':'')+'<button class="p-action p-primary" data-hx="restore-open" data-id="'+hxEsc(h.id)+'">Восстановить</button><button class="p-action p-danger" data-hx="delete-open" data-id="'+hxEsc(h.id)+'">Удалить окончательно</button>'):reduce?'<button class="p-action p-primary" data-hx="slip-open" data-id="'+hxEsc(h.id)+'">Зафиксировать срыв</button><button class="p-action" data-hx="quit-open" data-id="'+hxEsc(h.id)+'">Я окончательно отказался</button><button class="p-action" data-hx="archive" data-id="'+hxEsc(h.id)+'">В архив</button><button class="p-action" data-hx="edit-open" data-id="'+hxEsc(h.id)+'">Изменить</button>':'<button class="p-action p-primary '+(marked?'is-complete':'')+'" data-hx="mark-toggle" data-id="'+hxEsc(h.id)+'" data-date="'+hxEsc(selectedDate)+'" aria-pressed="'+(marked?'true':'false')+'">'+(marked?'✓':'Отметить')+'</button><button class="p-action" data-hx="formed-open" data-id="'+hxEsc(h.id)+'">Привычка сформирована</button><button class="p-action" data-hx="stopped-open" data-id="'+hxEsc(h.id)+'">Прекратить отслеживание</button><button class="p-action" data-hx="edit-open" data-id="'+hxEsc(h.id)+'">Изменить</button>';
+ const lifecycle=hxLifecycleHTML(h),history=reduce?hxAttemptHTML(h):'';const archiveMeta=arch?'<div class="hx-muted">Дата архивирования: '+hxEsc(appDateLabel(h.archiveDate||h.quitDate||h.stoppedDate||h.formedDate))+'</div>':'';const actions=arch?((reduce&&h.archiveStatus==='overcome'?'<button class="p-action" data-hx="quit-date-open" data-id="'+hxEsc(h.id)+'">Изменить дату отказа</button>':'')+'<button class="p-action p-primary" data-hx="restore-open" data-id="'+hxEsc(h.id)+'">Восстановить</button><button class="p-action p-danger" data-hx="delete-open" data-id="'+hxEsc(h.id)+'">Удалить окончательно</button>'):reduce?'<button class="p-action p-primary" data-hx="slip-open" data-id="'+hxEsc(h.id)+'">Зафиксировать срыв</button><button class="p-action" data-hx="quit-open" data-id="'+hxEsc(h.id)+'">Я окончательно отказался</button><button class="p-action" data-hx="archive" data-id="'+hxEsc(h.id)+'">В архив</button><button class="p-action" data-hx="edit-open" data-id="'+hxEsc(h.id)+'">Изменить</button>':'<button class="p-action p-primary '+(marked?'is-complete':'')+'" data-hx="mark-toggle" data-id="'+hxEsc(h.id)+'" data-date="'+hxEsc(selectedDate)+'" aria-pressed="'+(marked?'true':'false')+'">'+(marked?osIcon('check'):'Отметить')+'</button><button class="p-action" data-hx="formed-open" data-id="'+hxEsc(h.id)+'">Привычка сформирована</button><button class="p-action" data-hx="stopped-open" data-id="'+hxEsc(h.id)+'">Прекратить отслеживание</button><button class="p-action" data-hx="edit-open" data-id="'+hxEsc(h.id)+'">Изменить</button>';
  return '<article id="hx-card-'+hxEsc(h.id)+'" class="p-card hx-card" style="--hx-color:'+hxColor(h)+'"><div class="hx-card-head"><span class="hx-kind">'+(reduce?'ВРЕДНАЯ ПРИВЫЧКА':'ПОЛЕЗНАЯ ПРИВЫЧКА')+'</span><h3>'+name+'</h3></div>'+(h.description?'<p class="hx-description">'+hxEsc(h.description)+'</p>':'')+(links.length?'<div class="hx-links">'+links.map(x=>'<span>'+hxEsc(x)+'</span>').join('')+'</div>':'')+stats+archiveMeta+(last&&!reduce?'<div class="hx-muted">Последняя отметка: '+hxEsc(appDateLabel(last.date))+'</div>':'')+'<div class="hx-actions">'+actions+'</div>'+(history?history:'')+'<details class="hx-details"><summary>История жизненного цикла <span>'+(h.lifecycle||[]).length+'</span></summary>'+lifecycle+'</details></article>';
 }
 function hxCalendar(){
  const today=hxToday(),currentMonth=today.slice(0,7);let monthKey=S.habitCalendarMonth||currentMonth;if(monthKey>currentMonth)monthKey=currentMonth;S.habitCalendarMonth=monthKey;const [y,m]=monthKey.split('-').map(Number),first=new Date(y,m-1,1,12),offset=(first.getDay()+6)%7,total=new Date(y,m,0).getDate();let selected=S.habitCalendarSelectedDate||today;if(selected.slice(0,7)!==monthKey||selected>today)selected=monthKey===currentMonth?today:monthKey+'-'+String(total).padStart(2,'0');S.habitCalendarSelectedDate=selected;const all=hxAll();let grid=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].map(x=>'<div class="habit-cal-weekday">'+x+'</div>').join('');for(let i=0;i<offset;i++)grid+='<span class="habit-cal-empty"></span>';
  for(let d=1;d<=total;d++){const date=y+'-'+String(m).padStart(2,'0')+'-'+String(d).padStart(2,'0'),logs=[];all.forEach(h=>{hxEnsure(h);const rs=h.records.filter(r=>r.date===date);if(rs.length)logs.push({h,r:rs[0]})});const unique=[...new Map(logs.map(x=>[String(x.h.id),x])).values()],dots=unique.slice(0,7).map(x=>'<i style="background:'+hxColor(x.h)+'"></i>').join(''),extra=unique.length>7?'<small>+'+(unique.length-7)+'</small>':'';grid+='<button class="habit-cal-day '+(date===selected?'selected':'')+(date===today?' today':'')+'" data-a="habit-calendar-day" data-date="'+date+'" '+(date>today?'disabled':'')+'><b>'+d+'</b><span class="habit-cal-dots">'+dots+extra+'</span></button>'}
- const logs=[],ordered=all.slice().sort((a,b)=>Number(a.order)-Number(b.order));ordered.forEach(h=>{const r=h.records.find(x=>x.date===selected);if(r)logs.push({h,r})});logs.sort((a,b)=>(a.h.type===b.h.type?ordered.indexOf(a.h)-ordered.indexOf(b.h):(a.h.type===HABIT_BUILD?-1:1)));const list=logs.length?logs.map(({h,r})=>'<div class="hx-day-row"><i style="background:'+hxColor(h)+'"></i><div><button class="hx-text-button" data-hx="view-habit" data-id="'+hxEsc(h.id)+'">'+hxEsc(h.name)+'</button><small>'+(h.type===HABIT_REDUCE?'Срыв':'Полезное действие')+(h.archivedAt?' · В архив':'')+'</small>'+(r.reason?'<small>'+hxEsc(r.reason)+'</small>':'')+'</div>'+(h.archivedAt?'':'<button type="button" class="hx-day-action p-action" data-hx="record-edit" data-id="'+hxEsc(h.id)+'" data-record="'+hxEsc(r.id)+'">Изменить</button><button type="button" class="hx-day-action hx-day-delete p-action" data-hx="record-delete" data-a="hx-remove-record" data-id="'+hxEsc(h.id)+'" data-record="'+hxEsc(r.id)+'">×</button>')+'</div>').join(''):'<div class="hx-muted">На эту дату записей нет.</div>';
+ const logs=[],ordered=all.slice().sort((a,b)=>Number(a.order)-Number(b.order));ordered.forEach(h=>{const r=h.records.find(x=>x.date===selected);if(r)logs.push({h,r})});logs.sort((a,b)=>(a.h.type===b.h.type?ordered.indexOf(a.h)-ordered.indexOf(b.h):(a.h.type===HABIT_BUILD?-1:1)));const list=logs.length?logs.map(({h,r})=>'<div class="hx-day-row"><i style="background:'+hxColor(h)+'"></i><div><button class="hx-text-button" data-hx="view-habit" data-id="'+hxEsc(h.id)+'">'+hxEsc(h.name)+'</button><small>'+(h.type===HABIT_REDUCE?'Срыв':'Полезное действие')+(h.archivedAt?' · В архив':'')+'</small>'+(r.reason?'<small>'+hxEsc(r.reason)+'</small>':'')+'</div>'+(h.archivedAt?'':'<button type="button" class="hx-day-action p-action" data-hx="record-edit" data-id="'+hxEsc(h.id)+'" data-record="'+hxEsc(r.id)+'">Изменить</button><button type="button" class="os-round os-remove hx-day-action hx-day-delete p-action" data-hx="record-delete" data-a="hx-remove-record" aria-label="Удалить отметку" data-id="'+hxEsc(h.id)+'" data-record="'+hxEsc(r.id)+'">'+osIcon('close')+'</button>')+'</div>').join(''):'<div class="hx-muted">На эту дату записей нет.</div>';
  const available=all.filter(h=>!h.archivedAt&&!hxHasRecord(h,selected)),quick=available.length?available.map(h=>'<div class="hx-day-row"><i style="background:'+hxColor(h)+'"></i><b>'+hxEsc(h.name)+'</b><button class="p-action" data-hx="quick-record" data-id="'+hxEsc(h.id)+'" data-date="'+selected+'">'+(h.type===HABIT_REDUCE?'Зафиксировать случай':'Зафиксировать действие')+'</button></div>').join(''):'<div class="hx-muted">Нет активных привычек без записи на эту дату.</div>';
- return '<section class="habit-calendar p-card"><div class="habit-calendar-head"><div><b>Календарь привычек</b><small>Только фактические отметки и срывы</small></div><div class="habit-calendar-nav"><button class="p-action" data-a="habit-calendar-prev">‹</button><button class="p-action" data-a="habit-calendar-next" '+(monthKey>=today.slice(0,7)?'disabled':'')+'>›</button></div></div><div class="habit-calendar-month">'+hxEsc(first.toLocaleDateString('ru-RU',{month:'long',year:'numeric'}))+'</div><div class="habit-calendar-grid">'+grid+'</div><div class="hx-day-panel"><div class="habit-day-panel-head"><b>Выбранная дата</b><span>'+hxEsc(appDateLabel(selected))+'</span></div>'+list+'</div></section>';
+ return '<section class="habit-calendar p-card"><div class="habit-calendar-head"><div><b>Календарь привычек</b><small>Только фактические отметки и срывы</small></div><div class="habit-calendar-nav"><button aria-label="Назад" class="os-round os-step p-action" data-a="habit-calendar-prev">'+osIcon('prev')+'</button><button aria-label="Вперёд" class="os-round os-step p-action" data-a="habit-calendar-next" '+(monthKey>=today.slice(0,7)?'disabled':'')+'>'+osIcon('next')+'</button></div></div><div class="habit-calendar-month">'+hxEsc(first.toLocaleDateString('ru-RU',{month:'long',year:'numeric'}))+'</div><div class="habit-calendar-grid">'+grid+'</div><div class="hx-day-panel"><div class="habit-day-panel-head"><b>Выбранная дата</b><span>'+hxEsc(appDateLabel(selected))+'</span></div>'+list+'</div></section>';
 }
 function habitsView(){
  const all=hxAll(),archived=S.habitShowArchived===true,query=String(S.habitSearch||'').trim().toLocaleLowerCase('ru-RU'),sort=S.habitSort||'order',archiveFilter=S.habitArchiveFilter||'all';let items=all.filter(h=>!!h.archivedAt===archived&&(!query||String(h.name||'').toLocaleLowerCase('ru-RU').includes(query))&&(!archived||archiveFilter==='all'||(archiveFilter==='overcome'?h.type===HABIT_REDUCE&&h.archiveStatus==='overcome':h.type===HABIT_REDUCE&&h.archiveStatus!=='overcome')));if(archived){if(sort==='name')items.sort((a,b)=>String(a.name).localeCompare(String(b.name),'ru'));else items.sort((a,b)=>timelineTimestamp(b.archivedAt)-timelineTimestamp(a.archivedAt))}else items.sort((a,b)=>Number(a.order)-Number(b.order));
- const active=all.filter(h=>!h.archivedAt).length,arc=all.filter(h=>h.archivedAt).length;return personalHeader('Привычки','Фиксируй реальные действия и события — без обязательных ежедневных отчётов')+'<div class="habit-toolbar"><div class="habit-view-tabs"><button class="p-action '+(!archived?'active':'')+'" data-a="habit-show-active">Активные · '+active+'</button><button class="p-action '+(archived?'active':'')+'" data-a="habit-show-archived">Архив · '+arc+'</button></div><div class="habit-toolbar-actions">'+sectionHistoryControls('habits')+(!archived?'<button class="p-action p-primary" data-hx="new-open">+ Новая привычка</button>':'')+'</div></div>'+(archived?'<div class="hx-archive-tools"><input id="hx-search" placeholder="Поиск по названию" value="'+hxEsc(S.habitSearch||'')+'"><select id="hx-sort"><option value="date" '+(sort!=='name'?'selected':'')+'>Сначала последние архивированные</option><option value="name" '+(sort==='name'?'selected':'')+'>Название А–Я</option></select>'+(all.some(h=>h.type===HABIT_REDUCE&&h.archivedAt)?'<select id="hx-archive-filter"><option value="all" '+(archiveFilter==='all'?'selected':'')+'>Все категории</option><option value="overcome" '+(archiveFilter==='overcome'?'selected':'')+'>Преодолённые</option><option value="archived" '+(archiveFilter==='archived'?'selected':'')+'>Архивированные</option></select>':'')+'</div>':'')+hxCalendar()+(items.length?items.map(hxCard).join(''):'<div class="p-card p-empty">'+(archived?'В архиве пока нет привычек.':'Пока нет привычек. Добавь первую, когда будешь готов.')+'</div>');
+ const active=all.filter(h=>!h.archivedAt).length,arc=all.filter(h=>h.archivedAt).length;return personalHeader('Привычки','Фиксируй реальные действия и события — без обязательных ежедневных отчётов')+'<div class="habit-toolbar"><div class="habit-view-tabs os-tabs"><button class="p-action '+(!archived?'active':'')+'" data-a="habit-show-active" aria-pressed="'+!archived+'">Активные · '+active+'</button><button class="p-action '+(archived?'active':'')+'" data-a="habit-show-archived" aria-pressed="'+archived+'">Архив · '+arc+'</button></div><div class="habit-toolbar-actions">'+sectionHistoryControls('habits')+(!archived?'<button class="p-action p-primary" data-hx="new-open">+ Новая привычка</button>':'')+'</div></div>'+(archived?'<div class="hx-archive-tools"><input id="hx-search" placeholder="Поиск по названию" value="'+hxEsc(S.habitSearch||'')+'"><select id="hx-sort"><option value="date" '+(sort!=='name'?'selected':'')+'>Сначала последние архивированные</option><option value="name" '+(sort==='name'?'selected':'')+'>Название А–Я</option></select>'+(all.some(h=>h.type===HABIT_REDUCE&&h.archivedAt)?'<select id="hx-archive-filter"><option value="all" '+(archiveFilter==='all'?'selected':'')+'>Все категории</option><option value="overcome" '+(archiveFilter==='overcome'?'selected':'')+'>Преодолённые</option><option value="archived" '+(archiveFilter==='archived'?'selected':'')+'>Архивированные</option></select>':'')+'</div>':'')+hxCalendar()+(items.length?items.map(hxCard).join(''):'<div class="p-card p-empty">'+(archived?'В архиве пока нет привычек.':'Пока нет привычек. Добавь первую, когда будешь готов.')+'</div>');
 }
 function hxOpenModal(html){const pv=$('#pv');pv.innerHTML='<div class="p-modal hx-modal">'+html+'</div>';pv.classList.add('on');requestAnimationFrame(()=>fitTextareas(pv))}
 function hxHabitColorPicker(selected){
@@ -8290,7 +8569,7 @@ ensurePersonal();render();
     };
     const archiveTools=archived?'<div class="hx-archive-tools"><input id="hx-search" placeholder="Поиск по названию" value="'+hxEsc(S.habitSearch||'')+'"><select id="hx-sort"><option value="date" '+(sort!=='name'?'selected':'')+'>Сначала последние архивированные</option><option value="name" '+(sort==='name'?'selected':'')+'>Название А–Я</option></select><select id="hx-archive-filter"><option value="all" '+(filter==='all'?'selected':'')+'>Все категории</option><option value="overcome" '+(filter==='overcome'?'selected':'')+'>Преодолённые</option><option value="archived" '+(filter==='archived'?'selected':'')+'>Архивированные</option></select></div>':'';
     return personalHeader('Привычки','Фиксируй реальные действия и события — без обязательных ежедневных отчётов')+
-      '<div class="habit-toolbar"><div class="habit-view-tabs"><button class="p-action '+(!archived?'active':'')+'" data-a="habit-show-active">Активные · '+activeCount+'</button><button class="p-action '+(archived?'active':'')+'" data-a="habit-show-archived">Архив · '+archiveCount+'</button></div><div class="habit-toolbar-actions">'+sectionHistoryControls('habits')+(!archived?'<button class="p-action p-primary" data-hx="new-open">+ Новая привычка</button>':'')+'</div></div>'+
+      '<div class="habit-toolbar"><div class="habit-view-tabs os-tabs"><button class="p-action '+(!archived?'active':'')+'" data-a="habit-show-active" aria-pressed="'+!archived+'">Активные · '+activeCount+'</button><button class="p-action '+(archived?'active':'')+'" data-a="habit-show-archived" aria-pressed="'+archived+'">Архив · '+archiveCount+'</button></div><div class="habit-toolbar-actions">'+sectionHistoryControls('habits')+(!archived?'<button class="p-action p-primary" data-hx="new-open">+ Новая привычка</button>':'')+'</div></div>'+
       (archived?'<div class="hx-archive-intro p-card"><b>Архив привычек</b><p class="p-muted">Здесь хранятся завершённые и отложенные привычки. История, отметки и периоды сохранены. Верни привычку в активные, чтобы продолжить отслеживание.</p></div>':'')+archiveTools+(archived?'':hxCalendar())+'<div class="habit-groups">'+group('build',build)+group('reduce',reduce)+'</div>';
   };
 
@@ -8356,7 +8635,7 @@ ensurePersonal();render();
       const freq=f.type==='daily'?'Каждый день':f.type==='weekdays'?'По выбранным дням':f.type==='rolling'?(f.count||1)+' раз за 7 дней': 'Без расписания';
       summary=freq+' · Отметок: '+new Set(records.map(r=>r.date)).size;
       if(arch)summary+=(h.archiveStatus==='formed'?' · Сформирована':h.archiveStatus==='stopped'?' · Отслеживание прекращено':' · В архиве');
-      if(!arch)primary='<button class="p-action p-primary '+(marked?'is-complete':'')+'" data-hx="mark-toggle" data-id="'+esc(h.id)+'" data-date="'+esc(selectedDate)+'" aria-pressed="'+(marked?'true':'false')+'">'+(marked?'✓':'Отметить')+'</button>';
+      if(!arch)primary='<button class="p-action p-primary '+(marked?'is-complete':'')+'" data-hx="mark-toggle" data-id="'+esc(h.id)+'" data-date="'+esc(selectedDate)+'" aria-pressed="'+(marked?'true':'false')+'">'+(marked?osIcon('check'):'Отметить')+'</button>';
       else primary='<button class="p-action p-primary" data-hx="restore-open" data-id="'+esc(h.id)+'">Восстановить</button>';
     }
     return '<article id="hx-card-'+esc(h.id)+'" class="p-card hx-card hx-compact-card" style="--hx-color:'+hxColor(h)+'" data-habit-row data-search="'+esc([h.name,h.description].join(' ').toLocaleLowerCase('ru-RU'))+'"><div class="hx-compact-main"><span class="hx-compact-dot"></span><div class="hx-compact-copy"><h3>'+name+'</h3><small>'+esc(summary)+'</small></div>'+primary+'</div></article>';
@@ -8409,7 +8688,7 @@ ensurePersonal();render();
     if(!isMarked) return markup;
     return markup.replace(/<button\b([^>]*data-hx="mark-toggle"[^>]*)>([\s\S]*?)<\/button>/, function(_, attrs){
       attrs = attrs.replace(/\sdisabled(?:="[^"]*")?/g, '').replace(/\saria-disabled="[^"]*"/g, '').replace(/\saria-pressed="[^"]*"/g, '');
-      return '<button' + attrs + ' disabled aria-disabled="true" aria-pressed="true">Отмечено</button>';
+      return '<button' + attrs + ' disabled aria-disabled="true" aria-pressed="true">'+osIcon('check')+' Отмечено</button>';
     });
   };
   const style = document.createElement('style');
@@ -8646,8 +8925,8 @@ ensurePersonal();render();
     hxEnsure(h);
     const reduce = h.type === HABIT_REDUCE;
     const status = reduce
-      ? (h.archiveStatus === 'overcome' ? '<span class="hx-archive-status is-success">✓ Преодолена</span>' : '<span class="hx-archive-status">Вредная привычка</span>')
-      : (h.archiveStatus === 'formed' ? '<span class="hx-archive-status is-success">✓ Сформирована</span>' : '<span class="hx-archive-status">Полезная привычка</span>');
+      ? (h.archiveStatus === 'overcome' ? '<span class="hx-archive-status is-success">'+osIcon('check')+' Преодолена</span>' : '<span class="hx-archive-status">Вредная привычка</span>')
+      : (h.archiveStatus === 'formed' ? '<span class="hx-archive-status is-success">'+osIcon('check')+' Сформирована</span>' : '<span class="hx-archive-status">Полезная привычка</span>');
     const links = hxLinks(h);
     const recordsCount = (h.records || []).length;
     const archiveDate = h.archiveDate || h.quitDate || h.stoppedDate || h.formedDate;
@@ -8683,7 +8962,7 @@ ensurePersonal();render();
       : timelineTimestamp(b.archivedAt||b.updatedAt)-timelineTimestamp(a.archivedAt||a.updatedAt));
     const archiveTools = '<div class="hx-archive-tools"><input id="hx-search" placeholder="Поиск по названию" value="'+esc(S.habitSearch||'')+'"><select id="hx-sort"><option value="date" '+(sort!=='name'?'selected':'')+'>Сначала последние архивированные</option><option value="name" '+(sort==='name'?'selected':'')+'>Название А–Я</option></select><select id="hx-archive-filter"><option value="all" '+(filter==='all'?'selected':'')+'>Все категории</option><option value="overcome" '+(filter==='overcome'?'selected':'')+'>Преодолённые</option><option value="archived" '+(filter==='archived'?'selected':'')+'>Архивированные</option></select></div>';
     return personalHeader('Привычки','Фиксируй реальные действия и события — без обязательных ежедневных отчётов')+
-      '<div class="habit-toolbar"><div class="habit-view-tabs"><button class="p-action" data-a="habit-show-active">Активные · '+activeCount+'</button><button class="p-action active" data-a="habit-show-archived">Архив · '+archiveCount+'</button></div><div class="habit-toolbar-actions">'+sectionHistoryControls('habits')+'</div></div>'+
+      '<div class="habit-toolbar"><div class="habit-view-tabs os-tabs"><button class="p-action" data-a="habit-show-active" aria-pressed="false">Активные · '+activeCount+'</button><button class="p-action active" data-a="habit-show-archived" aria-pressed="true">Архив · '+archiveCount+'</button></div><div class="habit-toolbar-actions">'+sectionHistoryControls('habits')+'</div></div>'+
       '<div class="hx-archive-intro p-card"><b>Архив привычек</b><p class="p-muted">Завершённые и отложенные привычки. Вся дополнительная информация и история доступны при раскрытии строки.</p></div>'+
       archiveTools+'<div class="hx-archive-list">'+(items.length?items.map(archivedHabitRow).join(''):'<div class="p-card p-empty">'+(archiveItems.length?'По заданным условиям ничего не найдено.':'В архиве пока нет привычек.')+'</div>')+'</div>';
   };
