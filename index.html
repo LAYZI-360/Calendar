@@ -2,7 +2,7 @@
 <html lang="ru"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-<title>Personal OS v190.90</title>
+<title>Personal OS v190.91</title>
 <meta name="theme-color" content="#0c0c0e">
 <meta name="application-name" content="Personal OS">
 <meta name="apple-mobile-web-app-title" content="Personal OS">
@@ -2062,7 +2062,7 @@ dialog.fndir[open]{display:flex;flex-direction:column;max-height:min(80dvh,670px
 }
 </style></head><body>
 <div id="app" aria-label="Personal OS"></div><div id="global-history-toast" role="status" aria-live="polite"><span class="ght-message"></span><button type="button" data-global-history-toast-undo hidden>Отменить</button></div><nav id="bottom-nav"><button data-a="tab" data-v="home"><b>⌂</b>Главная</button><button data-a="tab" data-v="m" title="Переключить календарь доходов и событий" aria-label="Календарь: нажмите, чтобы переключить календарь доходов и событий"><b class="nav-calendar-icon">▦</b>Календарь</button><button data-a="menu"><b>☰</b>Меню</button></nav><div id="sheet"></div>
-<div id="dr"><div><div style="display:flex;justify-content:space-between;align-items:center;margin:0 4px 18px"><b style="font-size:20px">Меню</b><button aria-label="Закрыть меню" class="os-round" data-a="close-menu"><svg class="os-mark" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><button type="button" class="p-action menu-search" data-dash="search" aria-haspopup="dialog"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10" cy="10" r="6.6"/><path d="m15 15 6 6"/></svg>Поиск по приложению</button><section class="menu-group"><div class="menu-group-title">МОЯ ЖИЗНЬ</div><p data-a="activity">Сферы жизни и цели</p><p data-a="habits">Привычки</p><p data-a="skills">Навыки</p><p data-a="journal">Дневник</p><p data-a="workouts">Тренировки</p><p data-a="finance">Финансы</p><p data-a="archive">Мой путь</p></section><section class="menu-group menu-group-system"><div class="menu-group-title">ПРИЛОЖЕНИЕ</div><p data-a="appearance">Оформление</p><p data-a="data">Данные и резервные копии</p></section><p class="m" style="margin-top:18px;border-top:1px solid var(--line)">Статистика календаря находится внутри календаря.</p></div></div><div id="pv"></div>
+<div id="dr"><div><div style="display:flex;justify-content:space-between;align-items:center;margin:0 4px 18px"><b style="font-size:20px">Меню</b><button aria-label="Закрыть меню" class="os-round" data-a="close-menu"><svg class="os-mark" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><button type="button" class="p-action menu-search" data-dash="search" aria-haspopup="dialog"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10" cy="10" r="6.6"/><path d="m15 15 6 6"/></svg>Поиск по приложению</button><section class="menu-group"><div class="menu-group-title">МОЯ ЖИЗНЬ</div><p data-a="activity">Сферы жизни и цели</p><p data-a="habits">Привычки</p><p data-a="skills">Навыки</p><p data-a="journal">Дневник</p><p data-a="workouts">Тренировки</p><p data-a="finance">Финансы</p><p data-a="archive">Мой путь</p></section><section class="menu-group menu-group-system"><div class="menu-group-title">ПРИЛОЖЕНИЕ</div><p data-a="appearance">Оформление</p><p data-a="data">Данные</p><button class="gate91" data-a="gate-settings">Защита входа<small id="gate-state"></small></button></section><p class="m" style="margin-top:18px;border-top:1px solid var(--line)">Статистика календаря находится внутри календаря.</p></div></div><div id="pv"></div>
 <script>
 const FC=['#2ec4b6','#f72585','#c8b6ff'];
 const RU=['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
@@ -2172,7 +2172,7 @@ const persist=()=>{const j=JSON.stringify({v:2,ts:Date.now(),mo:S.mo,d:S.d,free:
   interruptTab();
   try{
    const draft=backupFileText();parseBackupFile(draft);localStorage.setItem(draftKey,draft);
-   syncNotice('Основная версия не изменена. Ваша копия сохранена в «Данные → Копии из других вкладок». Закройте другие вкладки и обновите страницу.');return;
+   syncNotice('Основная версия не изменена. Ваша копия сохранена в «Данные → Восстановление → Копии из других вкладок». Закройте другие вкладки и обновите страницу.');return;
   }catch{}
  }
  syncNotice('Не удалось сохранить на устройстве. Создайте резервную копию до закрытия.');return}cloudSave(j)};
@@ -2586,7 +2586,7 @@ async function exportBackup(){
     return;
    }
   }
-  showBackupText(text,'Передача файла недоступна. Скопируй весь текст в защищённую заметку. Для восстановления вставь его ниже.');
+  showBackupText(text,'Передача файла недоступна. Скопируй весь текст в защищённую заметку. В разделе «Восстановление» выбери «Вставить текст копии».');
   return;
  }
  try{
@@ -2610,7 +2610,7 @@ async function copyBackup(){
 }
 function resetBackupChoice(){
  pendingBackupImport=null;
- $('#unlock').hidden=true;$('#unlock').onclick=null;
+ $('#password-read').hidden=true;$('#unlock').hidden=true;$('#unlock').onclick=null;
  $('#backup-pending').hidden=true;
  dmsg('');
  return ++backupReadId;
@@ -2625,7 +2625,7 @@ async function previewBackup(text,label,local=false){
    if(id!==backupReadId||!box.isConnected)return;
   }
   if(locked){
-   $('#password-read').open=true;
+   $('#password-read').hidden=false;
    const field=$('#read-secret');
    if(!field.value){
     $('#unlock').hidden=false;
@@ -2638,7 +2638,7 @@ async function previewBackup(text,label,local=false){
   }
   const q=parseBackupFile(text);
   $('#unlock').hidden=true;
-  $('#password-read').open=false;
+  $('#password-read').hidden=true;
   const transfer=!!owner&&owner!==backupOwner();
   $('#transfer').hidden=!transfer;$('#transfer-ok').checked=false;
   label+=local?'':account?' · Этот аккаунт Telegram':(locked?(transfer?' · Другой аккаунт или вход вне Telegram':owner?' · Telegram ID совпадает':' · Без Telegram ID'):' · Старая копия без защиты. Используй только доверенный файл');
@@ -2708,15 +2708,29 @@ document.addEventListener('input',e=>{
   $('#backup-output').value='';$('#send-backup').hidden=true;$('#backup-fallback').hidden=true;
  }
 });
+let dataStep='';
+function navigateData(action){
+ const prev=dataStep;
+ dataStep=action==='data-back'?'':action;
+ render();scrollTo(0,0);
+ const target=dataStep?$('#data-heading'):document.querySelector('#app [data-a="'+prev+'"]');
+ target?.focus({preventScroll:true});
+}
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&!e.defaultPrevented&&S.v==='d'&&dataStep&&!document.querySelector('dialog[open],#dr.on,#pv.on,#sheet.on')){
+  e.preventDefault();navigateData('data-back');
+ }
+});
 function dataView(){
  pendingBackupImport=null;backupReadId++;
- const account=canUseAccountFile();
- return `<div class="data90">
- <button class="pill" data-a="month">‹ Календарь</button>
- <h2>Данные и резервные копии</h2>
- <p class="hn">Синхронизация, файлы и история</p>
- ${accountPanel()}${draftPanel()}
- <section class="leg dg"><h4>Резервная копия (файл)</h4>
+ if(!dataStep)return `<div class="data90 data-home"><h2>Данные</h2>
+ <button data-a="data-sync"><strong>Синхронизация</strong><span>Сохранить записи и скачать копию</span></button>
+ <button data-a="data-restore"><strong>Восстановление</strong><span>Из файла или с этого устройства</span></button></div>`;
+ const account=canUseAccountFile(),sync=dataStep==='data-sync';
+ const header=`<div class="data90"><button class="pill" data-a="data-back">‹ Данные</button>
+ <h2 id="data-heading" tabindex="-1">${sync?'Синхронизация':'Восстановление'}</h2>`;
+ if(sync)return header+accountPanel()+`
+ <details class="leg dg" id="file91"><summary>Скачать резервную копию</summary>
  <p class="hn">Сохрани записи в отдельный файл перед обновлением. Фото в него не входят.</p>
  <div class="methods">
  ${account?'<p class="hn">Для открытия нужен ключ Telegram. Используй тот же аккаунт и того же бота.</p><button class="p-primary" data-a="accountbackup">Подготовить файл без пароля</button>':''}
@@ -2728,25 +2742,26 @@ function dataView(){
  <p class="hn" id="backup-hint" role="status"></p>
  <div id="send-backup" hidden><button class="p-primary" data-a="expfile">Скачать резервную копию</button>
  <button data-a="change-method">Подготовить другой файл</button></div>
- <div id="backup-fallback" hidden><textarea id="backup-output" aria-label="Текст копии" readonly></textarea><button data-a="copybackup">Скопировать текст копии</button></div></section>
- <section class="leg dg"><h4>Восстановление из файла</h4>
- <p class="hn">Выбери файл .swmbackup или .txt до 17 МБ. Сначала увидишь дату и состав копии.</p>
+ <div id="backup-fallback" hidden><textarea id="backup-output" aria-label="Текст копии" readonly></textarea><button data-a="copybackup">Скопировать текст копии</button></div></details>
+ <details class="leg dg" id="save91"><summary>Сохранить на устройстве</summary>
+ <p class="hn">До трёх копий без фото. Их можно открыть в «Восстановлении». Очистка данных приложения удалит их.</p>
+ <button data-a="localbackup">Сохранить копию на устройстве</button><p class="hn" role="status" id="local-hint"></p></details></div>`;
+ return header+`<section class="leg dg">
+ <p class="hn">Файл .swmbackup или .txt до 17 МБ. Сначала покажем состав копии.</p>
  <p class="hn">После подтверждения записи заменятся на устройстве, а при синхронизации и в Telegram. Местные фото останутся.</p>
  <input id="backup-file" type="file" data-a="backupfile" hidden><button data-a="pickbackup">Выбрать файл</button>
- <details id="password-read"><summary>Пароль от копии</summary><input id="read-secret" aria-label="Пароль от копии" type="password" placeholder="Введи пароль" autocomplete="off"><div id="unlock" hidden><button type="button">Открыть копию</button></div></details>
+ <div id="password-read" hidden><label for="read-secret">Пароль от копии</label><input id="read-secret" aria-label="Пароль от копии" type="password" placeholder="Введи пароль" autocomplete="off"><div id="unlock" hidden><button type="button">Открыть копию</button></div></div>
  <details><summary>Вставить текст копии</summary><textarea id="backup-input" aria-label="Вставь текст копии"></textarea><button data-a="pastebackup">Проверить копию</button></details>
  <p id="dmsg" class="hn" role="status"></p>
  <div id="backup-pending" hidden><h4>Проверь копию</h4><p id="backup-file-name" class="hn"></p>
  <p class="hn">До замены приложение сохранит текущие записи на устройстве без шифрования.</p>
  <div id="transfer" hidden><label><input type="checkbox" id="transfer-ok"> Подтверждаю перенос с другого аккаунта</label></div>
  <button data-a="applybackup">Подтвердить замену данных</button><button data-a="cancelbackup">Отмена</button></div></section>
- <section class="leg dg"><h4>Локальные копии и история</h4>
- <p class="hn">Только на этом устройстве, без фото. При очистке данных приложения копии исчезнут.</p>
- <button data-a="localbackup">Сохранить копию на устройстве</button><p class="hn" role="status" id="local-hint"></p>
- <details><summary>Ручные копии</summary><p class="hn">До трёх последних копий. Нажми на дату для просмотра перед восстановлением.</p><div id="local-versions" class="hn"></div></details>
+ <details class="leg dg" id="local91"><summary>Копии на устройстве</summary>
+ <p class="hn">Только на этом устройстве, без фото. При очистке данных приложения копии исчезнут.</p> <details><summary>Ручные копии</summary><p class="hn">До трёх последних копий. Нажми на дату для просмотра перед восстановлением.</p><div id="local-versions" class="hn"></div></details>
  <details><summary>Автокопии</summary><p class="hn">После изменений, не чаще раза в сутки. Выбери одну из трёх последних дат для просмотра.</p><div id="daily-list" class="hn"></div></details>
- <details><summary>До последнего восстановления</summary><p class="hn">Одна предыдущая версия без шифрования. Её можно вернуть после проверки.</p><button data-a="rollback">Проверить предыдущую версию</button></details></section>
- <section class="leg dg"><h4>Защита входа</h4><p class="hn" id="gate-state"></p><button data-a="gate-settings">Настроить вход</button></section></div>`;
+ <details><summary>До последнего восстановления</summary><p class="hn">Одна предыдущая версия без шифрования. Её можно вернуть после проверки.</p><button data-a="rollback">Проверить предыдущую версию</button></details></details>
+ ${draftPanel()}</div>`;
 }
 function upDT(){const e=$('#dt');if(!e||!S.sel)return;const x=S.d[dk(S.sel)]||{},o=MO(S.y,S.m).o.find(q=>q.id===x.o);if(o)e.textContent=fmt(dp(x,o))+' ₽'}
 function after(){upDT();const am={finance:S.v==='finance',activity:S.v==='activity',habits:S.v==='habits',skills:S.v==='skills',journal:S.v==='journal',workouts:S.v==='workouts',archive:S.v==='archive',appearance:S.v==='appearance',data:S.v==='d',cal:S.v==='m'||S.v==='y'||S.v==='planner',stats:S.v==='s'};document.querySelectorAll('#dr p[data-a]').forEach(p=>p.classList.toggle('a',!!am[p.dataset.a]));if(tg&&tg.isVersionAtLeast('6.1'))S.v==='m'?tg.BackButton.hide():tg.BackButton.show()}
@@ -6683,6 +6698,8 @@ document.addEventListener('click',e=>{
  if(a==='pickbackup'){resetBackupChoice();$('#backup-file').click();return}
  if(a==='backupfile')return;
  if(a==='sync-now')return checkAccount();
+ if(a==='data-sync'||a==='data-restore'||a==='data-back')return navigateData(a);
+ if(a==='menu')screenGate.status();
  if(a==='gate-settings')return screenGate.configure();
  if(a==='localbackup')return saveLocalVersion(b);
  if(a==='accountbackup')return prepareBackup(b,true);
@@ -6872,7 +6889,7 @@ document.addEventListener('click',e=>{
  else if(a==='archive-year-next'){if(archiveSelectedYear<Math.max(new Date().getFullYear(),archiveLatestDate().getFullYear()))archiveSelectedYear++;render()}
  else if(a==='prev'||a==='next'){closeS();const s=a==='next'?1:-1;if(S.v==='y'||S.v==='s')S.y+=s;else{S.m+=s;if(S.m<0){S.m=11;S.y--}if(S.m>11){S.m=0;S.y++}}render()}
  else if(a==='year'){closeS();S.v='y';render()}
- else if(a==='stats'||a==='cal'||a==='data'){closeS();$('#dr').classList.remove('on');S.v={stats:'s',data:'d'}[a]||'m';S.cf=0;render()}
+ else if(a==='stats'||a==='cal'||a==='data'){dataStep='';if(a==='data')scrollTo(0,0);closeS();$('#dr').classList.remove('on');S.v={stats:'s',data:'d'}[a]||'m';S.cf=0;render()}
 
  else if(a==='vph'){const k=dk(S.sel);pget(k).then(r=>{const pv=$('#pv');pv.dataset.k=k;pv.innerHTML=r?'<img src="'+URL.createObjectURL(r.b)+'"><button class="p-action p-danger" data-a="phdel">'+osIcon('trash')+' Удалить фото</button>':'<p>Фото нет на этом устройстве</p><button class="p-action p-danger" data-a="phdel">Убрать отметку</button>';pv.classList.add('on')}).catch(()=>{})}
  else if(a==='phdel'){const pv=$('#pv'),k=pv.dataset.k;pget(k).then(record=>{if(record)cacheCalendarPhotoVersion(k,record);return pdel(k)}).then(()=>{if(S.d[k]){delete S.d[k].p;save()}pv.classList.remove('on');pv.innerHTML='';sheet();render()}).catch(err=>{console.warn('Calendar photo delete failed:',err);dmsg('Не удалось удалить фото. Попробуй ещё раз.')})}
@@ -7297,7 +7314,7 @@ function scheduleDaily(){
  },1200);
 }
 function accountPanel(){
- return `<section class="leg dg"><h4>Синхронизация с Telegram</h4>
+ return `<section class="leg dg"><h4>Telegram</h4>
  <b id="account-status" role="status"></b><div class="hn" id="last-verified"></div>
  ${cs?'<p class="hn">Для общих записей на двух устройствах открой этого бота в одном аккаунте. Фото останутся на устройстве.</p><button class="p-primary" id="account-check" data-a="sync-now">Синхронизировать сейчас</button>':'<p class="hn">Для синхронизации открой бота в Telegram. Записи из браузера перенеси туда через файл.</p>'}</section>`;
 }
@@ -7416,7 +7433,7 @@ const screenGate=(()=>{
  return {lock,status,configure:()=>active()?challenge(options):options(),blocked:()=>dlg.open};
 })();
 dashboard.init();screenGate.lock();
-if(tg){tg.ready();tg.expand();const th=()=>{document.documentElement.dataset.theme=tg.colorScheme};th();tg.onEvent('themeChanged',th);if(tg.isVersionAtLeast('7.7'))tg.disableVerticalSwipes();if(tg.isVersionAtLeast('6.1')){tg.BackButton.onClick(()=>{if(screenGate.blocked()||Life.back())return;S.v=S.v==='appearance'?(appearanceReturnView||'home'):'m';render()});document.addEventListener('click',e=>{if(e.target.closest('[data-a]'))tg.HapticFeedback.selectionChanged()})}}
+if(tg){tg.ready();tg.expand();const th=()=>{document.documentElement.dataset.theme=tg.colorScheme};th();tg.onEvent('themeChanged',th);if(tg.isVersionAtLeast('7.7'))tg.disableVerticalSwipes();if(tg.isVersionAtLeast('6.1')){tg.BackButton.onClick(()=>{if(screenGate.blocked()||Life.back())return;if(S.v==='d'&&dataStep)return navigateData('data-back');S.v=S.v==='appearance'?(appearanceReturnView||'home'):'m';render()});document.addEventListener('click',e=>{if(e.target.closest('[data-a]'))tg.HapticFeedback.selectionChanged()})}}
 ['gesturestart','gesturechange','gestureend'].forEach(n=>document.addEventListener(n,e=>e.preventDefault()));
 document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
 ensurePersonal();render();
@@ -9548,4 +9565,23 @@ input.manual-date-entry[aria-invalid="true"],input#pf-date[aria-invalid="true"]{
 #app .data90 .dg:has(#send-backup:not([hidden])) .methods{display:none}
 #app .data90 #backup-pending{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
 #app .data90 :is(#dmsg,#send-backup,#backup-pending){scroll-margin-block:90px}
+</style>
+
+<style>
+#app .data-home{padding-top:10px}
+#app .data-home h2{font-size:26px;margin-bottom:22px}
+#app .data-home button{display:grid;grid-template-columns:minmax(0,1fr) 16px;gap:5px 8px;align-items:center;text-align:left;width:100%;min-height:92px;height:auto;padding:18px 16px;margin-bottom:12px;border:1px solid var(--line-strong,var(--line));background:var(--card);color:var(--fg);border-radius:17px;white-space:normal}
+#app .data-home strong{font-size:18px;letter-spacing:-.35px}
+#app .data-home span{font-size:13px;color:var(--mut);grid-area:2/1;line-height:1.4}
+#app .data-home button:after{content:'';grid-area:1/2/3/3;width:9px;height:9px;border-right:2px solid var(--accent);border-top:2px solid var(--accent);transform:rotate(45deg)}
+#app .data-home button:active{background:var(--surface)}
+#app .data90 details.dg{padding:5px 15px}
+#app .data90 details.dg>summary{font-weight:600;font-size:16px;color:var(--fg);padding:15px 0;list-style:none}
+#app .data90 details.dg>summary::-webkit-details-marker{display:none}
+#app .data90 details.dg>summary:after{content:'+';float:right;color:var(--accent-text,var(--accent))}
+#app .data90 details.dg[open]>summary:after{content:'−'}
+#app .data90 #password-read{margin:12px 0;font-size:14px}
+#app .data90 #data-heading:focus{outline:none}
+#dr .gate91{display:block;text-align:left;width:100%;min-height:46px;padding:10px 12px;background:transparent;color:var(--fg);border:none;font-size:15px;white-space:normal}
+#dr #gate-state{display:block;font-size:12px;color:var(--mut);margin-top:3px}
 </style>
