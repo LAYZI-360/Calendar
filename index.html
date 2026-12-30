@@ -2,7 +2,7 @@
 <html lang="ru"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-<title>Personal OS v190.87</title>
+<title>Personal OS v190.88</title>
 <meta name="theme-color" content="#0c0c0e">
 <meta name="application-name" content="Personal OS">
 <meta name="apple-mobile-web-app-title" content="Personal OS">
@@ -4782,7 +4782,7 @@ function workoutsView(){
   const days=S.workoutPlan||[];
   const cards=days.map((day,idx)=>{
    const exercises=(day.exercises||[]).map((ex,i)=>'<div class="plan-ex-item"><b>'+(i+1)+'. '+E(ex.name||'Упражнение')+'</b><small>'+[ex.sets?E(ex.sets)+' подх.':'',ex.reps?E(ex.reps)+' повт.':'',ex.weight?E(ex.weight):''].filter(Boolean).join(' · ')+'</small></div>').join('');
-   return '<div class="p-card plan-day-card"><div class="p-row" style="align-items:flex-start"><div style="flex:1;min-width:0"><h3>'+E(day.title||('День '+(idx+1)))+'</h3><div class="p-muted">'+E(day.subtitle||'')+'</div></div><span class="p-chip">'+(day.exercises||[]).length+' упр.</span></div>'+(day.notes?'<div class="plan-note-callout"><span class="plan-note-callout-label">Заметка ко всему тренировочному дню</span><div class="plan-note-callout-text">'+E(day.notes)+'</div></div>':'')+'<div class="plan-ex-list">'+(exercises||'<div class="p-muted">Упражнения пока не добавлены.</div>')+'</div><div class="plan-day-actions"><button class="p-action p-primary" data-a="start-plan-workout" data-id="'+E(day.id)+'">Начать тренировку</button><button class="p-action" data-a="edit-plan-day" data-id="'+E(day.id)+'">Изменить</button><button class="p-action os-round os-step" data-a="move-plan-day-up" data-id="'+E(day.id)+'" title="Переместить выше">'+osIcon('up')+'</button><button class="p-action os-round os-step" data-a="move-plan-day-down" data-id="'+E(day.id)+'" title="Переместить ниже">'+osIcon('down')+'</button><button class="p-action p-danger" data-a="delete-plan-day" data-id="'+E(day.id)+'">Удалить</button></div></div>';
+   return '<div class="p-card plan-day-card"><div class="p-row" style="align-items:flex-start"><div style="flex:1;min-width:0"><h3>'+E(day.title||('День '+(idx+1)))+'</h3><div class="p-muted plan-caption">'+E(day.subtitle||'')+'</div><span class="p-chip">'+(day.exercises||[]).length+' упр.</span></div><div class="plan-order"><button class="p-action os-round os-step" data-a="move-plan-day-up" data-id="'+E(day.id)+'" aria-label="Переместить выше">'+osIcon('up')+'</button><button class="p-action os-round os-step" data-a="move-plan-day-down" data-id="'+E(day.id)+'" aria-label="Переместить ниже">'+osIcon('down')+'</button></div></div>'+(day.notes?'<div class="plan-note-callout"><span class="plan-note-callout-label">Заметка ко всему тренировочному дню</span><div class="plan-note-callout-text">'+E(day.notes)+'</div></div>':'')+'<div class="plan-ex-list">'+(exercises||'<div class="p-muted">Упражнения пока не добавлены.</div>')+'</div><div class="plan-day-actions"><button class="p-action p-primary" data-a="start-plan-workout" data-id="'+E(day.id)+'" aria-label="Начать тренировку">Начать<span class="plan-long-label"> тренировку</span></button><button class="p-action" data-a="edit-plan-day" data-id="'+E(day.id)+'">Изменить</button><button class="p-action p-danger" aria-label="Удалить день плана" title="Удалить день плана" data-a="delete-plan-day" data-id="'+E(day.id)+'">'+osIcon('trash')+'</button></div></div>';
   }).join('');
   return personalHeader('Тренировки','Твоя программа и настройка упражнений')+tabs+
    '<div class="p-section"><h3>Моя программа</h3><div class="plan-section-actions">'+sectionHistoryControls('workouts')+'<button class="p-action p-primary" data-a="add-plan-day">+ Добавить день</button></div></div>'+
@@ -9462,3 +9462,16 @@ input.manual-date-entry[aria-invalid="true"],input#pf-date[aria-invalid="true"]{
  },true);
 })();
 </script>
+
+<style id="plan-actions-19088">
+.plan-day-card .plan-caption{overflow-wrap:anywhere}
+.plan-day-card h3{overflow-wrap:anywhere}
+.plan-day-card .plan-caption + .p-chip{display:inline-flex;margin-top:6px}
+.plan-day-card .plan-order{display:flex;gap:4px;flex:none}
+#app .plan-order button.os-round{--size:44px;min-width:44px;width:44px;height:44px;padding:0}
+#app .plan-day-actions{--os-control-height:44px;display:grid;grid-template-columns:minmax(0,1fr) auto 44px;gap:6px;align-items:stretch}
+#app .plan-day-actions .p-action{min-height:44px!important;height:auto!important;padding:8px;line-height:1.2;overflow-wrap:normal}
+#app .plan-day-actions [data-a="delete-plan-day"]{display:grid;place-items:center;width:44px;padding:0}
+#app .plan-day-actions .os-mark{width:20px!important;height:20px!important}
+@media(max-width:359px){.plan-day-actions .plan-long-label{display:none}}
+</style>
