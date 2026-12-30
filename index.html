@@ -2,7 +2,7 @@
 <html lang="ru"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-<title>Personal OS v190.89</title>
+<title>Personal OS v190.90</title>
 <meta name="theme-color" content="#0c0c0e">
 <meta name="application-name" content="Personal OS">
 <meta name="apple-mobile-web-app-title" content="Personal OS">
@@ -2062,7 +2062,7 @@ dialog.fndir[open]{display:flex;flex-direction:column;max-height:min(80dvh,670px
 }
 </style></head><body>
 <div id="app" aria-label="Personal OS"></div><div id="global-history-toast" role="status" aria-live="polite"><span class="ght-message"></span><button type="button" data-global-history-toast-undo hidden>Отменить</button></div><nav id="bottom-nav"><button data-a="tab" data-v="home"><b>⌂</b>Главная</button><button data-a="tab" data-v="m" title="Переключить календарь доходов и событий" aria-label="Календарь: нажмите, чтобы переключить календарь доходов и событий"><b class="nav-calendar-icon">▦</b>Календарь</button><button data-a="menu"><b>☰</b>Меню</button></nav><div id="sheet"></div>
-<div id="dr"><div><div style="display:flex;justify-content:space-between;align-items:center;margin:0 4px 18px"><b style="font-size:20px">Меню</b><button aria-label="Закрыть меню" class="os-round" data-a="close-menu"><svg class="os-mark" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><button type="button" class="p-action menu-search" data-dash="search" aria-haspopup="dialog"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10" cy="10" r="6.6"/><path d="m15 15 6 6"/></svg>Поиск по приложению</button><section class="menu-group"><div class="menu-group-title">МОЯ ЖИЗНЬ</div><p data-a="activity">Сферы жизни и цели</p><p data-a="habits">Привычки</p><p data-a="skills">Навыки</p><p data-a="journal">Дневник</p><p data-a="workouts">Тренировки</p><p data-a="finance">Финансы</p><p data-a="archive">Мой путь</p></section><section class="menu-group menu-group-system"><div class="menu-group-title">ПРИЛОЖЕНИЕ</div><p data-a="appearance">Оформление</p><p data-a="data">Данные и резервная копия</p></section><p class="m" style="margin-top:18px;border-top:1px solid var(--line)">Статистика календаря находится внутри календаря.</p></div></div><div id="pv"></div>
+<div id="dr"><div><div style="display:flex;justify-content:space-between;align-items:center;margin:0 4px 18px"><b style="font-size:20px">Меню</b><button aria-label="Закрыть меню" class="os-round" data-a="close-menu"><svg class="os-mark" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><button type="button" class="p-action menu-search" data-dash="search" aria-haspopup="dialog"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="10" cy="10" r="6.6"/><path d="m15 15 6 6"/></svg>Поиск по приложению</button><section class="menu-group"><div class="menu-group-title">МОЯ ЖИЗНЬ</div><p data-a="activity">Сферы жизни и цели</p><p data-a="habits">Привычки</p><p data-a="skills">Навыки</p><p data-a="journal">Дневник</p><p data-a="workouts">Тренировки</p><p data-a="finance">Финансы</p><p data-a="archive">Мой путь</p></section><section class="menu-group menu-group-system"><div class="menu-group-title">ПРИЛОЖЕНИЕ</div><p data-a="appearance">Оформление</p><p data-a="data">Данные и резервные копии</p></section><p class="m" style="margin-top:18px;border-top:1px solid var(--line)">Статистика календаря находится внутри календаря.</p></div></div><div id="pv"></div>
 <script>
 const FC=['#2ec4b6','#f72585','#c8b6ff'];
 const RU=['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
@@ -2398,7 +2398,7 @@ function parseBackupFile(raw){
  }
  return q;
 }
-const dmsg=s=>{const e=$('#dmsg');if(e)e.textContent=s};
+const dmsg=s=>{const e=$('#dmsg');if(e){e.textContent=s;if(s&&$('#backup-pending')?.hidden)e.scrollIntoView({block:'nearest'})}};
 let pendingBackupImport=null, backupReadId=0;
 function showBackupText(text,message){
  const field=$('#backup-output');
@@ -2558,8 +2558,8 @@ async function prepareBackup(button,account=false){
   if(!button.isConnected)return;
   pass.value=repeat.value='';
   $('#backup-output').value=sealed;
-  $('#send-backup').hidden=false;
-  hint.textContent=(account?'Файл для этого аккаунта готов. ':'Файл с паролем готов. ')+'Нажми «Сохранить файл». На iPhone выбери «Сохранить в Файлы».';
+  $('#send-backup').hidden=false;$('#send-backup').scrollIntoView({block:'nearest'});
+  hint.textContent=(account?'Файл для этого аккаунта готов. ':'Файл с паролем готов. ')+'На iPhone после скачивания выбери «Сохранить в Файлы».';
  }catch{hint.textContent=account?'Не удалось создать файл. Проверь подключение к Telegram или выбери файл с паролем.':'Не удалось зашифровать копию. Проверь размер данных и доступность Web Crypto.'}
  finally{actions.forEach(b=>b.disabled=false);pass.disabled=repeat.disabled=false}
 }
@@ -2638,6 +2638,7 @@ async function previewBackup(text,label,local=false){
   }
   const q=parseBackupFile(text);
   $('#unlock').hidden=true;
+  $('#password-read').open=false;
   const transfer=!!owner&&owner!==backupOwner();
   $('#transfer').hidden=!transfer;$('#transfer-ok').checked=false;
   label+=local?'':account?' · Этот аккаунт Telegram':(locked?(transfer?' · Другой аккаунт или вход вне Telegram':owner?' · Telegram ID совпадает':' · Без Telegram ID'):' · Старая копия без защиты. Используй только доверенный файл');
@@ -2645,7 +2646,7 @@ async function previewBackup(text,label,local=false){
   pendingBackupImport=q;
   $('#backup-pending').hidden=false;
   box.scrollIntoView({block:'center'});
-  dmsg('Копия проверена. Подтверждение заменит текущие данные на устройстве и при синхронизации в Telegram.');
+  dmsg('Копия проверена. После подтверждения текущие записи будут заменены'+(cs?' здесь и при синхронизации в Telegram.':'.'));
  }catch(error){
   if(id!==backupReadId||!box.isConnected)return;
   if(locked){$('#unlock').hidden=false;$('#unlock').onclick=()=>previewBackup(text,label)}
@@ -2709,16 +2710,44 @@ document.addEventListener('input',e=>{
 });
 function dataView(){
  pendingBackupImport=null;backupReadId++;
- return'<div class="top" style="justify-content:flex-start"><b style="font-size:22px">Данные</b></div><button class="pill" data-a="month" style="margin:4px 0 8px">‹ Календарь</button>'
- +accountPanel()+draftPanel()
- +'<div class="leg dg"><h4>Быстрая копия</h4><p class="hn">Последние 3 версии на этом устройстве. При очистке данных приложения они исчезнут. Фото не входят в копии.</p>'
- +'<button class="p-primary" data-a="localbackup">Сохранить без пароля</button><p class="hn" role="status" id="local-hint"></p><div id="local-versions" class="hn"></div></div>'
- +'<div class="leg dg"><h4>Файл для переноса</h4>'
- +(canUseAccountFile()?'<p class="hn">На другом телефоне открой этот же бот с тем же аккаунтом. Для восстановления нужен ключ из облака Telegram.</p><button class="p-primary" data-a="accountbackup">Создать файл без пароля</button>':'<p class="hn">В Telegram файл без пароля доступен через того же бота и аккаунт. В браузере создай файл с паролем.</p>')
- +'<details id="portable"'+(canUseAccountFile()?'':' open')+'><summary>Файл с паролем</summary><p class="hn">Для другого бота или аккаунта. Сохрани пароль в менеджере паролей. Без него восстановление невозможно.</p><input id="new-secret" type="password" autocomplete="new-password" placeholder="Пароль от 12 символов"><input id="repeat-secret" type="password" autocomplete="new-password" placeholder="Повтори пароль"><button data-a="preparebackup">Зашифровать копию</button></details><div id="send-backup" hidden><button data-a="expfile">Сохранить файл</button></div><p class="hn" id="backup-hint" role="status">В файл входят финансы, календари, цели и другие разделы.</p><div id="backup-fallback" hidden><textarea id="backup-output" aria-label="Текст копии" readonly></textarea><button data-a="copybackup">Скопировать копию</button></div></div>'
-+'<div class="leg dg"><h4>Восстановление</h4><details id="password-read"><summary>Пароль для защищённого файла</summary><input id="read-secret" type="password" placeholder="Пароль защищённой копии" autocomplete="off"><div id="unlock" hidden><button type="button">Открыть копию</button></div></details><input id="backup-file" type="file" data-a="backupfile" hidden><button data-a="pickbackup">Выбрать файл</button><p class="hn">Файл .swmbackup или .txt из Personal OS. Перед заменой проверь дату и подтверди восстановление. Местные фотографии сохранятся.</p>'
-+'<details><summary>Вставить текст копии</summary><textarea id="backup-input" aria-label="Вставь текст копии"></textarea><button data-a="pastebackup">Проверить копию</button></details>'
-+'<div id="backup-pending" hidden style="margin-top:10px"><p id="backup-file-name" class="hn"></p><div id="transfer" hidden><label><input type="checkbox" id="transfer-ok"> Подтверждаю перенос с другого аккаунта</label></div><button data-a="applybackup">Подтвердить замену данных</button><button data-a="cancelbackup">Отмена</button></div><p class="hn">Перед заменой сохраняется одна предыдущая версия на этом устройстве без шифрования, как и основные локальные данные.</p><button data-a="rollback">Проверить предыдущую версию</button></div><p id="dmsg" role="status" style="margin:10px 4px;font-size:13px"></p>'}
+ const account=canUseAccountFile();
+ return `<div class="data90">
+ <button class="pill" data-a="month">‹ Календарь</button>
+ <h2>Данные и резервные копии</h2>
+ <p class="hn">Синхронизация, файлы и история</p>
+ ${accountPanel()}${draftPanel()}
+ <section class="leg dg"><h4>Резервная копия (файл)</h4>
+ <p class="hn">Сохрани записи в отдельный файл перед обновлением. Фото в него не входят.</p>
+ <div class="methods">
+ ${account?'<p class="hn">Для открытия нужен ключ Telegram. Используй тот же аккаунт и того же бота.</p><button class="p-primary" data-a="accountbackup">Подготовить файл без пароля</button>':''}
+ <details id="portable" ${account?'':'open'}><summary>Файл с паролем</summary>
+ <p class="hn">Можно открыть и в другом аккаунте. Сохрани пароль отдельно. Без него файл не открыть.</p>
+ <input id="new-secret" aria-label="Пароль от 12 символов" type="password" autocomplete="new-password" placeholder="Пароль от 12 символов">
+ <input id="repeat-secret" aria-label="Повтори пароль" type="password" autocomplete="new-password" placeholder="Повтори пароль">
+ <button class="p-primary" data-a="preparebackup">Подготовить файл с паролем</button></details></div>
+ <p class="hn" id="backup-hint" role="status"></p>
+ <div id="send-backup" hidden><button class="p-primary" data-a="expfile">Скачать резервную копию</button>
+ <button data-a="change-method">Подготовить другой файл</button></div>
+ <div id="backup-fallback" hidden><textarea id="backup-output" aria-label="Текст копии" readonly></textarea><button data-a="copybackup">Скопировать текст копии</button></div></section>
+ <section class="leg dg"><h4>Восстановление из файла</h4>
+ <p class="hn">Выбери файл .swmbackup или .txt до 17 МБ. Сначала увидишь дату и состав копии.</p>
+ <p class="hn">После подтверждения записи заменятся на устройстве, а при синхронизации и в Telegram. Местные фото останутся.</p>
+ <input id="backup-file" type="file" data-a="backupfile" hidden><button data-a="pickbackup">Выбрать файл</button>
+ <details id="password-read"><summary>Пароль от копии</summary><input id="read-secret" aria-label="Пароль от копии" type="password" placeholder="Введи пароль" autocomplete="off"><div id="unlock" hidden><button type="button">Открыть копию</button></div></details>
+ <details><summary>Вставить текст копии</summary><textarea id="backup-input" aria-label="Вставь текст копии"></textarea><button data-a="pastebackup">Проверить копию</button></details>
+ <p id="dmsg" class="hn" role="status"></p>
+ <div id="backup-pending" hidden><h4>Проверь копию</h4><p id="backup-file-name" class="hn"></p>
+ <p class="hn">До замены приложение сохранит текущие записи на устройстве без шифрования.</p>
+ <div id="transfer" hidden><label><input type="checkbox" id="transfer-ok"> Подтверждаю перенос с другого аккаунта</label></div>
+ <button data-a="applybackup">Подтвердить замену данных</button><button data-a="cancelbackup">Отмена</button></div></section>
+ <section class="leg dg"><h4>Локальные копии и история</h4>
+ <p class="hn">Только на этом устройстве, без фото. При очистке данных приложения копии исчезнут.</p>
+ <button data-a="localbackup">Сохранить копию на устройстве</button><p class="hn" role="status" id="local-hint"></p>
+ <details><summary>Ручные копии</summary><p class="hn">До трёх последних копий. Нажми на дату для просмотра перед восстановлением.</p><div id="local-versions" class="hn"></div></details>
+ <details><summary>Автокопии</summary><p class="hn">После изменений, не чаще раза в сутки. Выбери одну из трёх последних дат для просмотра.</p><div id="daily-list" class="hn"></div></details>
+ <details><summary>До последнего восстановления</summary><p class="hn">Одна предыдущая версия без шифрования. Её можно вернуть после проверки.</p><button data-a="rollback">Проверить предыдущую версию</button></details></section>
+ <section class="leg dg"><h4>Защита входа</h4><p class="hn" id="gate-state"></p><button data-a="gate-settings">Настроить вход</button></section></div>`;
+}
 function upDT(){const e=$('#dt');if(!e||!S.sel)return;const x=S.d[dk(S.sel)]||{},o=MO(S.y,S.m).o.find(q=>q.id===x.o);if(o)e.textContent=fmt(dp(x,o))+' ₽'}
 function after(){upDT();const am={finance:S.v==='finance',activity:S.v==='activity',habits:S.v==='habits',skills:S.v==='skills',journal:S.v==='journal',workouts:S.v==='workouts',archive:S.v==='archive',appearance:S.v==='appearance',data:S.v==='d',cal:S.v==='m'||S.v==='y'||S.v==='planner',stats:S.v==='s'};document.querySelectorAll('#dr p[data-a]').forEach(p=>p.classList.toggle('a',!!am[p.dataset.a]));if(tg&&tg.isVersionAtLeast('6.1'))S.v==='m'?tg.BackButton.hide():tg.BackButton.show()}
 function render(){
@@ -6664,6 +6693,10 @@ document.addEventListener('click',e=>{
   const raw=localStorage.getItem(rollbackSlot());
   return raw?previewBackup(raw,'Локальная версия',true):dmsg('На этом устройстве пока нет предыдущей версии.');
  }
+ if(a==='change-method'){
+  $('#backup-output').value='';$('#send-backup').hidden=true;$('#backup-fallback').hidden=true;$('#backup-hint').textContent='';
+  document.querySelector('.methods button')?.focus();return;
+ }
  if(a==='expfile')return exportBackup();
  if(a==='copybackup')return copyBackup();
  if(a==='pastebackup'){resetBackupChoice();return previewBackup($('#backup-input').value,'Текст копии')}
@@ -7207,16 +7240,22 @@ function syncStatus(){
  const el=document.getElementById('account-status');
  if(!el)return;
  const btn=document.getElementById('account-check');
- if(btn)btn.disabled=cloudLoading||cloudBusy;
+ if(btn){
+  btn.disabled=cloudLoading||cloudBusy;
+  btn.textContent=syncProblem===syncConflict?'Проверить снова':'Синхронизировать сейчас';
+  btn.previousElementSibling.hidden=syncProblem===syncConflict;
+ }
  let stamp=lastContact;
  try{stamp||=Number(localStorage.getItem(syncStamp()))}catch{}
  const time=stamp?' · '+new Date(stamp).toLocaleString('ru-RU'):'';
- el.textContent=!cs?'Данные на этом устройстве':syncFailed?'Ошибка сохранения на устройстве':cloudLoading?'Проверяем облако…':
-  syncProblem?syncProblem:cloudBusy?'Сохраняем в Telegram…':cloudPending?'Есть несохранённые в облаке изменения':
+ el.textContent=syncFailed?'Ошибка сохранения на устройстве':!cs?'Записи только на этом устройстве':cloudLoading?'Проверяем облако…':
+  syncProblem===syncConflict?'Версии различаются. Сначала скачай файл на каждом устройстве. Повторная проверка не объединит записи.':syncProblem?syncProblem:navigator.onLine===false?'Нет сети. Повтори синхронизацию после подключения.':cloudBusy?'Сохраняем в Telegram…':cloudPending?'Есть несохранённые в облаке изменения':
   !cok?'Синхронизация остановлена':syncBase==='empty'?'В облаке пока нет записей':'Синхронизировано'+time;
  const prev=document.getElementById('last-verified');
- if(prev)prev.textContent=cs&&stamp&&(syncProblem||!cok||cloudBusy||cloudPending)?'Последняя успешная проверка'+time:'';
+ if(prev)prev.textContent=cs&&stamp&&(navigator.onLine===false||syncProblem||!cok||cloudBusy||cloudPending)?'Последняя успешная проверка'+time:'';
 }
+window.addEventListener('online',syncStatus);
+window.addEventListener('offline',syncStatus);
 function verifiedCloud(){
  syncProblem='';
  if(!cloudPending&&!syncFailed&&syncBase&&syncBase!=='empty'){
@@ -7258,11 +7297,9 @@ function scheduleDaily(){
  },1200);
 }
 function accountPanel(){
- return '<section class="leg dg"><h4>'+(cs?'Аккаунт Telegram':'Синхронизация')+'</h4><b id="account-status" role="status"></b><div class="hn" id="last-verified"></div>'+
- (cs?'<p class="hn">На другом телефоне войди в тот же аккаунт Telegram и открой этого бота. Записи загрузятся автоматически. Фото останутся здесь.</p><button class="p-primary" id="account-check" data-a="sync-now">Синхронизировать</button>':
- '<p class="hn">Для переноса без файла открывай Personal OS через одного бота в одном аккаунте Telegram на обоих устройствах. Данные этого браузера автоматически не переносятся.</p>')+'</section>'+
- '<section class="leg dg"><h4>Защита входа</h4><p class="hn" id="gate-state"></p><button data-a="gate-settings">Настроить вход</button></section>'+
- '<section class="leg dg"><h4>Автокопии</h4><p class="hn">После изменений, не чаще раза в сутки. Три последние версии хранятся на устройстве отдельно от ручных.</p><div id="daily-list" class="hn"></div></section>';
+ return `<section class="leg dg"><h4>Синхронизация с Telegram</h4>
+ <b id="account-status" role="status"></b><div class="hn" id="last-verified"></div>
+ ${cs?'<p class="hn">Для общих записей на двух устройствах открой этого бота в одном аккаунте. Фото останутся на устройстве.</p><button class="p-primary" id="account-check" data-a="sync-now">Синхронизировать сейчас</button>':'<p class="hn">Для синхронизации открой бота в Telegram. Записи из браузера перенеси туда через файл.</p>'}</section>`;
 }
 // Optional privacy screen for a particular WebView. The data format stays unchanged.
 const screenGate=(()=>{
@@ -9494,4 +9531,21 @@ input.manual-date-entry[aria-invalid="true"],input#pf-date[aria-invalid="true"]{
 #app .plan-day-actions [data-a="delete-plan-day"]{display:grid;place-items:center;width:44px;padding:0}
 #app .plan-day-actions .os-mark{width:20px!important;height:20px!important}
 @media(max-width:359px){.plan-day-actions .plan-long-label{display:none}}
+</style>
+
+<style>
+#app .data90{--os-control-height:46px}
+#app .data90 .dg input[type=password]{min-height:46px!important;height:auto!important}
+#app .data90 h2{font-size:clamp(19px,5.6vw,23px);line-height:1.2;margin:14px 0 4px;letter-spacing:-.5px}
+#app .data90 .dg{padding:15px;margin:12px 0;overflow-wrap:anywhere}
+#app .data90 .dg h4{font-size:16px;color:var(--fg);letter-spacing:0;text-transform:none;margin:0 0 8px}
+#app .data90 .hn{font-size:13px;line-height:1.45;text-align:left;margin:6px 0 10px;color:var(--mut)}
+#app .data90 .hn:empty{display:none}
+#app .data90 #account-status{display:block;font-size:14px;line-height:1.4}
+#app .data90 .dg button{min-height:46px!important;height:auto!important;padding:10px 9px!important;line-height:1.25;font-size:14px}
+#app .data90 details{margin:6px 0 0;border-top:1px solid var(--line)}
+#app .data90 summary{padding:13px 0;min-height:44px;box-sizing:border-box}
+#app .data90 .dg:has(#send-backup:not([hidden])) .methods{display:none}
+#app .data90 #backup-pending{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+#app .data90 :is(#dmsg,#send-backup,#backup-pending){scroll-margin-block:90px}
 </style>
