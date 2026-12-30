@@ -2,7 +2,7 @@
 <html lang="ru"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-<title>Personal OS v190.86</title>
+<title>Personal OS v190.87</title>
 <meta name="theme-color" content="#0c0c0e">
 <meta name="application-name" content="Personal OS">
 <meta name="apple-mobile-web-app-title" content="Personal OS">
@@ -2098,7 +2098,8 @@ const profileKey=(()=>{
  }catch{}
  return own;
 })();
-try{const s=localStorage.getItem(profileKey);if(s){const p=JSON.parse(s);if(p&&typeof p==='object'&&!Array.isArray(p)){const months=p.mo&&typeof p.mo==='object'&&!Array.isArray(p.mo)?p.mo:{};if(!p.v){const f=k=>{const[y,m]=k.split('-').map(Number);return y*12+m},seen=new Set();Object.keys(months).sort((a,b)=>f(a)-f(b)).forEach(k=>{const month=months[k];if(!month||!Array.isArray(month.o))return;month.o.forEach(o=>{if(o&&!seen.has(o.id))o.own=true});month.o.forEach(o=>{if(o)seen.add(o.id)})})}S.mo=months;S.d=p.d&&typeof p.d==='object'&&!Array.isArray(p.d)?p.d:{};if(p.free&&typeof p.free==='object'&&!Array.isArray(p.free)){S.free=p.free;if(S.free.name==='Подработка')S.free.name='Доп. доход · прежний учёт';}if(p.activity&&typeof p.activity==='object'&&!Array.isArray(p.activity))S.activity=p.activity;if(Array.isArray(p.incomeSpheres))S.incomeSpheres=p.incomeSpheres;if(Array.isArray(p.incomeEntries))S.incomeEntries=p.incomeEntries;if(Array.isArray(p.workouts))S.workouts=p.workouts;if(Array.isArray(p.workoutPlan))S.workoutPlan=p.workoutPlan;if(['month','week','day','list'].includes(p.calendarMode))S.calendarMode=p.calendarMode;if(/^\d{4}-\d{2}-\d{2}$/.test(p.calendarFocus||''))S.calendarFocus=p.calendarFocus}}}catch(e){console.warn('Saved app data could not be fully restored; defaults were kept:',e)}
+let loadedRaw=null;
+try{const s=loadedRaw=localStorage.getItem(profileKey);if(s){const p=JSON.parse(s);if(p&&typeof p==='object'&&!Array.isArray(p)){const months=p.mo&&typeof p.mo==='object'&&!Array.isArray(p.mo)?p.mo:{};if(!p.v){const f=k=>{const[y,m]=k.split('-').map(Number);return y*12+m},seen=new Set();Object.keys(months).sort((a,b)=>f(a)-f(b)).forEach(k=>{const month=months[k];if(!month||!Array.isArray(month.o))return;month.o.forEach(o=>{if(o&&!seen.has(o.id))o.own=true});month.o.forEach(o=>{if(o)seen.add(o.id)})})}S.mo=months;S.d=p.d&&typeof p.d==='object'&&!Array.isArray(p.d)?p.d:{};if(p.free&&typeof p.free==='object'&&!Array.isArray(p.free)){S.free=p.free;if(S.free.name==='Подработка')S.free.name='Доп. доход · прежний учёт';}if(p.activity&&typeof p.activity==='object'&&!Array.isArray(p.activity))S.activity=p.activity;if(Array.isArray(p.incomeSpheres))S.incomeSpheres=p.incomeSpheres;if(Array.isArray(p.incomeEntries))S.incomeEntries=p.incomeEntries;if(Array.isArray(p.workouts))S.workouts=p.workouts;if(Array.isArray(p.workoutPlan))S.workoutPlan=p.workoutPlan;if(['month','week','day','list'].includes(p.calendarMode))S.calendarMode=p.calendarMode;if(/^\d{4}-\d{2}-\d{2}$/.test(p.calendarFocus||''))S.calendarFocus=p.calendarFocus}}}catch(e){console.warn('Saved app data could not be fully restored; defaults were kept:',e)}
 Object.values(S.d).forEach(x=>{if(x&&typeof x==='object'&&x.fc){const i=['#ff9f0a','#64d2ff','#ff6482'].indexOf(x.fc);if(i>=0)x.fc=FC[i]}});
 const calendarHistorySnapshot=()=>JSON.stringify({mo:S.mo,d:S.d,free:S.free,incomeSpheres:S.incomeSpheres,incomeEntries:S.incomeEntries});
 const plannerHistorySnapshot=()=>JSON.stringify({calendarEvents:S.activity?.calendarEvents||[],calendarCategories:S.activity?.calendarCategories||[]});
@@ -2166,7 +2167,15 @@ function redoPlannerAction(){if(!PRH.length)return;const next=PRH.pop();PH.push(
 function calendarHistoryButton(action,label,disabled){
  return '<button class="os-round calendar-history-btn" type="button" data-a="'+action+'" aria-label="'+label+'" title="'+label+'" '+(disabled?'disabled':'')+'>'+osIcon(action)+'</button>';
 }
-const persist=()=>{const j=JSON.stringify({v:2,ts:Date.now(),mo:S.mo,d:S.d,free:S.free,activity:S.activity,incomeSpheres:S.incomeSpheres,incomeEntries:S.incomeEntries,workouts:S.workouts,workoutPlan:S.workoutPlan,calendarMode:S.calendarMode||'month',calendarFocus:S.calendarFocus||''});try{storeSnapshot(j)}catch(e){syncFailed=true;syncNotice('Не удалось сохранить на устройстве. Создайте резервную копию до закрытия.');return}cloudSave(j)};
+const persist=()=>{const j=JSON.stringify({v:2,ts:Date.now(),mo:S.mo,d:S.d,free:S.free,activity:S.activity,incomeSpheres:S.incomeSpheres,incomeEntries:S.incomeEntries,workouts:S.workouts,workoutPlan:S.workoutPlan,calendarMode:S.calendarMode||'month',calendarFocus:S.calendarFocus||''});try{storeSnapshot(j)}catch(e){syncFailed=true;
+ if(e.message===tabWarning){
+  interruptTab();
+  try{
+   const draft=backupFileText();parseBackupFile(draft);localStorage.setItem(draftKey,draft);
+   syncNotice('Основная версия не изменена. Ваша копия сохранена в «Данные → Копии из других вкладок». Закройте другие вкладки и обновите страницу.');return;
+  }catch{}
+ }
+ syncNotice('Не удалось сохранить на устройстве. Создайте резервную копию до закрытия.');return}cloudSave(j)};
 const save=()=>{if(S.v==='m'){const m0=S.mo[K(S.y,S.m)];if(m0)m0.auto=false}if(['m','y','s'].includes(S.v)){const j=calendarHistorySnapshot();if(j!==H[H.length-1]){H.push(j);if(H.length>100)H.shift();RH=[]}}else if(S.v==='planner'){const j=plannerHistorySnapshot();if(j!==PH[PH.length-1]){PH.push(j);if(PH.length>100)PH.shift();PRH=[]}}persist()};
 const K=(y,m)=>y+'-'+(m+1),$=s=>document.querySelector(s);
 const isFree=x=>!!x&&!x.o&&Number(x.m)>0;
@@ -2310,6 +2319,19 @@ const backupIdOk=v=>(typeof v==='string'&&v.length>0&&v.length<=160&&!/["'<>]/.t
 const backupStringOk=(v,max=10000,required=false)=>typeof v==='string'&&v.length<=max&&(!required||!!v.trim());
 const backupNumberOk=(v,min=0,max=1e12)=>typeof v==='number'&&Number.isFinite(v)&&v>=min&&v<=max;
 const backupSafeTree=(v,depth=0,state={count:0})=>{if(depth>20||++state.count>250000)return false;if(v===null||typeof v==='boolean')return true;if(typeof v==='string')return v.length<=20000;if(typeof v==='number')return Number.isFinite(v)&&Math.abs(v)<=1e15;if(Array.isArray(v))return v.length<=20000&&v.every(x=>backupSafeTree(x,depth+1,state));if(!isBackupRecord(v))return false;const entries=Object.entries(v);if(entries.length>5000)return false;return entries.every(([k,x])=>k.length<=120&&!['__proto__','prototype','constructor'].includes(k)&&backupSafeTree(x,depth+1,state))};
+// Legacy duplicates stay recoverable as metadata, never counted as extra days.
+function normalizeBuildDays(activity){
+ for(const h of Array.isArray(activity?.habits)?activity.habits:[]){
+  if(h?.type==='reduce'||!Array.isArray(h?.records))continue;
+  const seen=new Set(),keep=[],extra=[];
+  for(const r of h.records){
+   if(r?.date&&seen.has(r.date))extra.push(r);
+   else{keep.push(r);seen.add(r?.date)}
+  }
+  if(extra.length){h.records=keep;h.duplicateHistory=[...(Array.isArray(h.duplicateHistory)?h.duplicateHistory:[]),...extra]}
+ }
+}
+normalizeBuildDays(S.activity);
 const isValidBackupPayload=q=>{
  if(!isBackupRecord(q)||q.app!=='swm'||q.v!==4||!backupNumberOk(q.ts,1,1e15)||!isBackupRecord(q.mo)||!isBackupRecord(q.d)||!isBackupRecord(q.free)||!backupStringOk(q.free.name,60,true)||!isBackupRecord(q.activity)||!Array.isArray(q.incomeSpheres)||!Array.isArray(q.incomeEntries)||!Array.isArray(q.workouts)||!Array.isArray(q.workoutPlan))return false;
  if(!backupSafeTree(q)||('finance' in q.activity&&!Finance.valid(q.activity.finance)))return false;
@@ -2334,6 +2356,10 @@ const isValidBackupPayload=q=>{
  for(const cat of a.calendarCategories||[])if(!backupStringOk(cat.name,120,true))return false;
  for(const item of [...(a.habits||[]),...(a.skills||[])]){
   if(!backupStringOk(item.name,240,true))return false;
+  if((a.habits||[]).includes(item)&&item.type!=='reduce'&&Array.isArray(item.records)){
+   const days=item.records.map(r=>r?.date);
+   if(days.some(d=>!appDateFromISO(d))||new Set(days).size!==days.length)return false;
+  }
   for(const k of ['records','results','levelHistory','lifecycle','periodStarts','periodEnds','overcomeHistory'])if(item[k]!=null&&!records(item[k]))return false;
   for(const k of ['sphereIds','goalIds','habitIds'])if(item[k]!=null&&(!Array.isArray(item[k])||!item[k].every(backupIdOk)))return false;
  }
@@ -2466,6 +2492,7 @@ async function refreshVersions(daily=false){
 }
 async function saveLocalVersion(button){
  const hint=$('#local-hint');
+ if(!canCommit()){hint.textContent=tabWarning;return}
  if(cloudLoading){hint.textContent='Дождись загрузки из Telegram.';return}
  button.disabled=true;hint.textContent='Сохраняем…';
  try{
@@ -2658,7 +2685,7 @@ function confirmBackup(){
  if(cloudLoading)return dmsg('Дождись завершения загрузки из Telegram.');
  try{
   if(!$('#transfer').hidden&&!$('#transfer-ok').checked)return dmsg('Подтверди перенос с другого аккаунта.');
-  const before=backupFileText();
+  requireWriter();const before=backupFileText();
   parseBackupFile(before);
   const previous=localStorage.getItem(rollbackSlot());
   localStorage.setItem(rollbackSlot(),before);
@@ -2683,7 +2710,7 @@ document.addEventListener('input',e=>{
 function dataView(){
  pendingBackupImport=null;backupReadId++;
  return'<div class="top" style="justify-content:flex-start"><b style="font-size:22px">Данные</b></div><button class="pill" data-a="month" style="margin:4px 0 8px">‹ Календарь</button>'
- +accountPanel()
+ +accountPanel()+draftPanel()
  +'<div class="leg dg"><h4>Быстрая копия</h4><p class="hn">Последние 3 версии на этом устройстве. При очистке данных приложения они исчезнут. Фото не входят в копии.</p>'
  +'<button class="p-primary" data-a="localbackup">Сохранить без пароля</button><p class="hn" role="status" id="local-hint"></p><div id="local-versions" class="hn"></div></div>'
  +'<div class="leg dg"><h4>Файл для переноса</h4>'
@@ -2881,7 +2908,9 @@ function ensurePersonal(){
  if(!Array.isArray(S.workoutPlan)){S.workoutPlan=defaultWorkoutPlan();migrated=true;}
  S.workoutPlan.forEach(day=>{if(!Array.isArray(day.exercises))day.exercises=[]});
  S.activity.goals.forEach(g=>{if(g.status!=='done'&&g.status!=='active'){g.status='active';migrated=true;}if(g.status==='done'&&g.statusBeforeDone&&g.statusBeforeDone!=='active'){g.statusBeforeDone='active';migrated=true;}});
- if(migrated&&!cloudLoading)save();
+ if(migrated&&!cloudLoading){
+  if(tabOwns)save();else migrationPending=true;
+ }
 }
 function personalHeader(title,sub){return '<div class="page-head"><div><div class="eyebrow">PERSONAL OS</div><h2>'+title+'</h2>'+(sub?'<div class="p-muted">'+sub+'</div>':'')+'</div></div>'}
 function lifeSphereById(id){return (S.activity?.lifeSpheres||[]).find(x=>String(x.id)===String(id))||null}
@@ -3058,7 +3087,7 @@ const dashboard=(()=>{
   }catch{}
  }
  function commit(next){
-  try{localStorage.setItem(localSlot()+'_home',JSON.stringify(next))}
+  try{requireWriter();localStorage.setItem(localSlot()+'_home',JSON.stringify(next))}
   catch{alert('Не удалось сохранить настройку на устройстве.');return false}
   prefs=next;render();return true;
  }
@@ -3807,12 +3836,18 @@ const Diary=(()=>{
    '<div class="di-byline">'+E(journalEntryTypeLabel(entry.type))+(sphere?' · '+E(sphere.name):'')+'</div>'+
    '<div class="di-tools">'+localPinButtonHTML('journalEntry',entry)+'<button data-a="edit-journal-entry" data-id="'+E(entry.id)+'">Изменить</button><button data-a="delete-journal-entry" data-id="'+E(entry.id)+'">Удалить</button></div></article>';
  }
+ let diaryOffset=0,diaryTarget=null;const diaryPage=40;
  function entries(){
-  const q=query.trim().toLocaleLowerCase('ru-RU');
-  const list=S.activity.journalEntries.filter(e=>all?[e.title,e.body,moods[e.diaryMood],journalEntryTypeLabel(e.type),lifeSphereById(e.diarySphereId)?.name].join(' ').toLocaleLowerCase('ru-RU').includes(q):dayFor(e)===current())
+  const q=query.trim().toLocaleLowerCase('ru-RU'),today=current();
+  const list=S.activity.journalEntries.filter(e=>all?[e.title,e.body,moods[e.diaryMood],journalEntryTypeLabel(e.type),lifeSphereById(e.diarySphereId)?.name].join(' ').toLocaleLowerCase('ru-RU').includes(q):dayFor(e)===today)
    .sort((a,b)=>localPinnedFirst(a,b)||dayFor(b).localeCompare(dayFor(a))||timelineTimestamp(b.createdAt)-timelineTimestamp(a.createdAt));
+  if(diaryTarget!==null){
+   const idx=list.findIndex(x=>String(x.id)===String(diaryTarget));diaryTarget=null;
+   if(idx>=0)diaryOffset=Math.floor(idx/diaryPage)*diaryPage;
+  }
+  if(diaryOffset>=list.length)diaryOffset=Math.max(0,Math.floor((list.length-1)/diaryPage)*diaryPage);
   return '<div class="di-list-title"><h3>'+(all?'Все записи':'За день')+' <small>'+list.length+'</small></h3>'+(all?'<button data-diary="new">＋ Запись</button>':'')+'</div>'+
-   (list.length?list.map(card).join(''):'<div class="di-empty">'+(all&&q?'По запросу ничего не найдено.':all?'Первая запись появится здесь.':'За этот день пока нет записей.')+'</div>');
+   (list.length?(diaryOffset?'<button class="p-action" data-diary="earlier">Предыдущие записи</button>':'')+list.slice(diaryOffset,diaryOffset+diaryPage).map(card).join('')+(list.length>diaryOffset+diaryPage?'<button class="p-action" data-diary="more">Следующие записи</button>':''):'<div class="di-empty">'+(all&&q?'По запросу ничего не найдено.':all?'Первая запись появится здесь.':'За этот день пока нет записей.')+'</div>');
  }
  function week(d){
   const start=calShift(d,-(calParse(d).getDay()+6)%7),dates=new Set(S.activity.journalEntries.map(dayFor));
@@ -3865,12 +3900,17 @@ const Diary=(()=>{
   Object.assign(entry,{title,body,date,type,updatedAt:now});
   if(mood)entry.diaryMood=mood;else delete entry.diaryMood;
   if(sphereId)entry.diarySphereId=sphereId;else delete entry.diarySphereId;
-  if(S.v==='journal'){selected=date;all=false;query=''}
+  if(S.v==='journal'){selected=date;all=false;query='';diaryTarget=entry.id;diaryOffset=0}
   $('#pv').classList.remove('on');$('#pv').innerHTML='';save();render();if(S.v==='m'&&S.sel)sheet();
  }
  document.addEventListener('click',e=>{
   const btn=e.target.closest('[data-diary]');if(!btn)return;
   const key=btn.dataset.diary;
+  if(key==='more'||key==='earlier'){
+   diaryOffset=Math.max(0,diaryOffset+(key==='more'?diaryPage:-diaryPage));
+   const list=$('#di-list');list.innerHTML=entries();list.scrollIntoView({block:'start'});return;
+  }
+  diaryOffset=0;
   if(key==='linked')return openEntry(btn.dataset.id);
   if(key==='add-linked')return edit(null,0,btn.dataset.sid);
   if(key==='new'||key==='begin')return edit(null,Number(btn.dataset.n)||0);
@@ -3889,9 +3929,10 @@ const Diary=(()=>{
   if(key==='prev'||key==='next')selected=calShift(current(),key==='prev'?-7:7);
   all=key==='all';query='';render();window.scrollTo(0,0);
  });
- document.addEventListener('input',e=>{if(e.target.id==='di-search'){query=e.target.value;$('#di-list').innerHTML=entries()}});
+ document.addEventListener('input',e=>{if(e.target.id==='di-search'){diaryOffset=0;query=e.target.value;$('#di-list').innerHTML=entries()}});
  document.addEventListener('change',e=>{if(e.target.id==='di-pick'&&calParse(e.target.value)){selected=e.target.value;render()}});
  function openEntry(id){
+  diaryTarget=id;diaryOffset=0;
   const entry=S.activity.journalEntries.find(e=>String(e.id)===String(id));
   selected=entry?dayFor(entry):'';all=false;query='';S.v='journal';S.lifeSphereId=null;render();
   const el=[...document.querySelectorAll('.di-entry')].find(x=>x.dataset.entry===String(id));
@@ -6839,32 +6880,88 @@ function cloudChunks(j){const data=JSON.parse(j);for(const k in data.d||{})delet
  for(let i=0;i<raw.length;){let e=Math.min(i+3000,raw.length);const c=raw.charCodeAt(e-1);if(c>=0xD800&&c<=0xDBFF)e--;out.push(raw.slice(i,e));i=e}
  if(out.length>1023)throw new Error('Данные превышают лимит Telegram CloudStorage (1024 ключа)');return out;
 }
-let syncBase=null,syncLocal='',syncFailed=false,retryTimer=0;
+let syncBase=null,syncFailed=false,retryTimer=0;
 const syncConflict='На другом устройстве есть изменения. Синхронизация остановлена. Сохраните резервную копию на каждом устройстве.';
 function syncNotice(message){
  syncProblem=message;syncStatus();
  let bar=document.getElementById('sync-notice');
  if(!bar){
   bar=document.createElement('div');bar.id='sync-notice';bar.role='alert';
-  bar.style.cssText='position:fixed;top:env(safe-area-inset-top,0px);left:8px;right:8px;z-index:99999;background:#513312;color:white;padding:10px;border-radius:12px;font-size:13px;line-height:1.4';
-  bar.onclick=()=>bar.hidden=true;document.body.append(bar);
+  bar.style.cssText='position:sticky;top:env(safe-area-inset-top,0px);left:8px;right:8px;z-index:99999;background:#513312;color:white;padding:10px;border-radius:12px;font-size:13px;line-height:1.4';
+  bar.onclick=()=>bar.hidden=true;document.body.prepend(bar);
   bar.resetSwipe=swipeNotice(bar,()=>bar.hidden=true);
  }
  bar.resetSwipe();bar.textContent=message;bar.hidden=!message;
+
 }
+// Keep the read revision paired with S. Another tab may have advanced it
+// even while this document was suspended in the back-forward cache.
+const draftPrefix=profileKey+'_draft_';
+const draftKey=draftPrefix+Date.now()+'_'+Math.random().toString(36).slice(2);
+let migrationPending=false,tabOwns=false,releaseTab,tabEpoch=0,tabStale=false;
+const tabWarning='Другая вкладка открыла эти данные. Закройте её и обновите страницу перед редактированием.';
+function canCommit(){
+ return tabOwns&&!tabStale&&localStorage.getItem(profileKey)===loadedRaw;
+}
+function requireWriter(){
+ if(!canCommit())throw Error(tabWarning);
+}
+function commitLocal(raw){
+ requireWriter();
+ localStorage.setItem(profileKey,raw);
+ loadedRaw=raw;
+}
+function interruptTab(){
+ tabStale=true;cok=false;clearTimeout(ct);clearTimeout(retryTimer);
+ syncNotice(tabWarning);
+}
+window.addEventListener('storage',e=>{
+ if((e.key===profileKey||e.key===null)&&localStorage.getItem(profileKey)!==loadedRaw)interruptTab();
+});
+function acquireTab(start){
+ const epoch=++tabEpoch;
+ const enter=lock=>{
+  if(epoch!==tabEpoch)return;
+  if(!lock){cloudLoading=false;interruptTab();return}
+  tabOwns=true;
+  if(!canCommit()){interruptTab();tabOwns=false;cloudLoading=false;return}
+  const held=new Promise(resolve=>releaseTab=resolve);
+  if(migrationPending&&!cs){migrationPending=false;save()}
+  start();return held;
+ };
+ if(navigator.locks?.request){
+  navigator.locks.request('personal-os:'+profileKey,{ifAvailable:true},enter)
+    .catch(()=>{cloudLoading=false;interruptTab()});
+ }else enter(true); // legacy browsers still compare the exact read revision
+}
+window.addEventListener('pagehide',()=>{++tabEpoch;tabOwns=false;releaseTab?.()});
+window.addEventListener('pageshow',e=>{if(e.persisted)acquireTab(()=>{if(cs)checkAccount()})});
+function draftPanel(){
+ try{
+  const rows=Object.keys(localStorage).filter(k=>k.startsWith(draftPrefix)&&/^\d+_[a-z0-9]+$/.test(k.slice(draftPrefix.length)));
+  if(!rows.length)return '';
+  return '<section class="leg dg"><h4>Копии из других вкладок</h4><p class="hn">Перед заменой сохраните текущую версию в файл. Копии не объединяются автоматически.</p>'+
+    rows.sort().reverse().map(k=>'<button data-draft="'+E(k)+'">'+new Date(Number(k.slice(draftPrefix.length).split('_')[0])).toLocaleString('ru-RU')+' ›</button>').join('')+'</section>';
+ }catch{return ''}
+}
+document.addEventListener('click',e=>{
+ const key=e.target.closest('[data-draft]')?.dataset.draft;
+ if(key?.startsWith(draftPrefix)){resetBackupChoice();previewBackup(localStorage.getItem(key)||'','Из другой вкладки',true)}
+});
 function storeSnapshot(json){
+ requireWriter();
  const record=JSON.parse(json);
  if(cs){
   const old=JSON.parse(localStorage.getItem(profileKey)||'null');
   record.sync={base:syncBase??old?.sync?.base??(old&&!old.sync?"unknown":null),dirty:true};
+  if(old?.sync?.sent)record.sync.sent=old.sync.sent;
  }
  const raw=JSON.stringify(record);
- localStorage.setItem(profileKey,raw);
- syncLocal=raw;syncFailed=false;scheduleDaily();
+ commitLocal(raw);syncFailed=false;scheduleDaily();
 }
 function conflict(){throw new Error(syncConflict)}
 function cloudSave(j){
- if(!cs||!cok)return;
+ if(!cs||!cok||!canCommit())return;
  cloudPending=j;syncStatus();clearTimeout(ct);ct=setTimeout(cloudWrite,700);
 }
 // A unique commit key is published only after reading back all immutable parts.
@@ -6888,6 +6985,8 @@ async function remoteSnapshot(){
  const commits=keys.filter(k=>k.startsWith('pos_m_')).map(k=>k.match(commitPattern));
  if(commits.some(m=>!m))throw Error('Invalid commit');
  const parents=new Set(commits.map(m=>m[2]));
+ const chain=new Map(commits.map(m=>[m[1],m]));
+ if(chain.size!==commits.length)conflict();
  const heads=commits.filter(m=>!parents.has(m[1]));
  if(heads.length>1||(!heads.length&&commits.length))conflict();
  let legacy='',raw='';
@@ -6898,6 +6997,14 @@ async function remoteSnapshot(){
   legacy='legacy'+backupChecksum(raw);
  }
  const head=heads[0];
+ // Only a single connected chain can be retired. A missing older prefix
+ // is normal. A fork, duplicated ID or a disconnected cycle is not.
+ const ancestors=[],seen=new Set();
+ for(let at=head;at;at=chain.get(at[2])){
+  if(seen.has(at[1]))conflict();
+  seen.add(at[1]);if(at!==head)ancestors.unshift(at);
+ }
+ if(seen.size!==commits.length)conflict();
  let parts=[];
  if(head){
   const meta=JSON.parse(await cloudCall('getItem',head[0]));
@@ -6909,60 +7016,131 @@ async function remoteSnapshot(){
  }
  const data=raw?JSON.parse(raw):null;
  if(raw&&(!data||data.v!==2||!data.mo||!data.d||!Number.isFinite(Number(data.ts))))throw Error('Invalid snapshot');
- return {base:head?.[1]||legacy||'empty',legacy,head,parts,data,used:keys.length};
+ return {base:head?.[1]||legacy||'empty',legacy,head,parts,data,ancestors,used:keys.length};
 }
 async function removeParts(keys){
  for(let i=0;i<keys.length;i+=50)await cloudCall('removeItems',keys.slice(i,i+50));
 }
+// The cloud API has no compare-and-swap. Publish immutable data first.
+// Never collect a key just because it is missing from a single read.
+const retireSlot=profileKey+'_retiring';
+async function finishRetirement(){
+ requireWriter();
+ const item=JSON.parse(localStorage.getItem(retireSlot)||'null');
+ if(!item)return;
+ const m=String(item.key).match(commitPattern);
+ if(!m||!Number.isInteger(item.n)||item.n<1||item.n>1023)throw Error('Invalid retirement');
+ const list=await cloudCall('getKeys');
+ if(!Array.isArray(list))throw Error('Missing key list');
+ const referenced=list.some(k=>k.startsWith('pos_m_'+m[1]+'_'));
+ if(!referenced){
+  requireWriter();
+  await removeParts(partKeys(m[1],item.n));
+ }
+ requireWriter();localStorage.removeItem(retireSlot);
+}
+async function retireAncestors(snapshot){
+ await finishRetirement();
+ if(!snapshot.ancestors.length)return snapshot;
+ for(const candidate of snapshot.ancestors){
+  const meta=JSON.parse(await cloudCall('getItem',candidate[0]));
+  if(!Number.isInteger(meta?.n)||meta.n<1||meta.n>1023)throw Error('Invalid count');
+  const check=await remoteSnapshot();
+  if(check.base!==snapshot.base||check.ancestors[0]?.[0]!==candidate[0])conflict();
+  requireWriter();
+  // Keep the recovery manifest until marker and parts have been removed.
+  localStorage.setItem(retireSlot,JSON.stringify({key:candidate[0],n:meta.n}));
+  await cloudCall('removeItems',[candidate[0]]);
+  await finishRetirement();
+ }
+ const after=await remoteSnapshot();
+ if(after.base!==snapshot.base)conflict();
+ return after;
+}
+function sameCloudData(remote,json){
+ return !!remote.data&&JSON.stringify(remote.data)===cloudChunks(json).join('');
+}
+function acknowledge(remote){
+ requireWriter();
+ const local=JSON.parse(loadedRaw);
+ const {sync,...record}=local;
+ local.sync={base:remote.base,dirty:!sameCloudData(remote,JSON.stringify(record))};
+ commitLocal(JSON.stringify(local));syncBase=remote.base;
+}
+function reconcileAttempt(remote){
+ requireWriter();
+ const local=JSON.parse(loadedRaw||'null'),sent=local?.sync?.sent;
+ if(!sent||sent.id!==remote.head?.[1])return;
+ if(sent.parent!==remote.head[2]||sent.base!==local.sync.base||
+    sent.crc!==backupChecksum(JSON.stringify(remote.data)))conflict();
+ acknowledge(remote);
+}
 async function publish(json){
- const old=await remoteSnapshot();
+ requireWriter();
+ if(syncFailed||!cok)throw Error('Local changes pending');
+ let old=await remoteSnapshot();
+ reconcileAttempt(old);
  if(old.base!==syncBase)conflict();
+ if(old.ancestors.length||localStorage.getItem(retireSlot)){
+  old=await retireAncestors(old);
+  old=await remoteSnapshot();
+  if(old.base!==syncBase)conflict();
+ }
+ requireWriter();
+ if(cloudPending||syncFailed)return;
+ if(sameCloudData(old,json)){acknowledge(old);return}
  const chunks=cloudChunks(json);
  if(old.used+chunks.length+1>1024)throw Error('quota');
  const id=Array.from(crypto.getRandomValues(new Uint8Array(12)),v=>v.toString(16).padStart(2,'0')).join('');
  const keys=partKeys(id,chunks.length),raw=chunks.join('');
- const key='pos_m_'+id+'_'+(old.head?.[1]||'root');
+ const parent=old.head?.[1]||'root',key='pos_m_'+id+'_'+parent;
  try{
-  for(let i=0;i<keys.length;i++)await cloudCall('setItem',keys[i],chunks[i]);
+  for(let i=0;i<keys.length;i++){
+   requireWriter();
+   if(cloudPending||syncFailed){if(i)await removeParts(keys.slice(0,i));return}
+   await cloudCall('setItem',keys[i],chunks[i]);
+  }
   if(await readParts(keys)!==raw)throw Error('Write mismatch');
   if((await remoteSnapshot()).base!==syncBase)conflict();
+  requireWriter();
+  if(cloudPending||syncFailed){await removeParts(keys);return}
+  const local=JSON.parse(loadedRaw);
+  const {sync,...current}=local;
+  if(cloudChunks(JSON.stringify(current)).join('')!==raw)conflict();
+  // Persist the operation ID before sending the marker. A newer local edit
+  // carries it forward so restart can acknowledge without losing that edit.
+  local.sync={base:syncBase,dirty:true,sent:{id,parent,base:syncBase,crc:backupChecksum(raw)}};
+  commitLocal(JSON.stringify(local));
  }catch(error){
   await removeParts(keys).catch(()=>{});throw error;
  }
- // A lost acknowledgement may still mean the commit succeeded. Never delete its parts.
  await cloudCall('setItem',key,JSON.stringify({n:keys.length,crc:backupChecksum(raw),legacy:old.legacy}));
- if((await remoteSnapshot()).base!==id)conflict();
- syncBase=id;
- if(syncLocal&&localStorage.getItem(profileKey)===syncLocal){
-  const local=JSON.parse(syncLocal);
-  local.sync={base:id,dirty:!!cloudPending};
-  const next=JSON.stringify(local);localStorage.setItem(profileKey,next);syncLocal=next;
- }
- if(old.head){
-  // Only retire the previous revision after its own ancestors are gone.
-  const list=await cloudCall('getKeys');
-  if(!list.some(k=>k.startsWith('pos_m_')&&k!==key&&k!==old.head[0])){
-   await cloudCall('removeItems',[old.head[0]]);
-   await removeParts(old.parts);
-  }
- }
+ const result=await remoteSnapshot();
+ if(result.base!==id||!sameCloudData(result,json))conflict();
+ acknowledge(result);
+ await retireAncestors(result);
 }
 async function cloudWrite(){
- if(cloudBusy||!cloudPending||!cs||!cok)return;
+ if(cloudBusy||!cloudPending||!cs||!cok||!canCommit()||syncFailed)return;
  cloudBusy=true;syncStatus();clearTimeout(retryTimer);
  try{
   while(cloudPending){
    const json=cloudPending;cloudPending=null;
    try{await publish(json)}catch(error){cloudPending??=json;throw error}
   }
-  if(!syncFailed){syncNotice('');verifiedCloud()}
+  if(!syncFailed&&canCommit()){syncNotice('');verifiedCloud()}
  }catch(error){
-  if(error.message===syncConflict){cok=false;syncNotice(syncConflict)}
-  else if(error.message==='quota'||String(error).includes('1024'))syncNotice('В облаке мало места. Сохраните резервную копию.');
+  if(!canCommit()){if(tabOwns)interruptTab()}
+  else if(error.message===syncConflict){cok=false;syncNotice(syncConflict)}
+  else if(String(error?.message||error)==='quota'||String(error).includes('1024'))syncNotice('В облаке мало места. Сохраните резервную копию.');
   else{syncNotice('Облако недоступно. Повторим сохранение через 30 секунд.');retryTimer=setTimeout(cloudWrite,30000)}
  }finally{cloudBusy=false;syncStatus()}
 }
-window.addEventListener('online',cloudWrite);
+window.addEventListener('online',()=>{
+ if(!cs||!canCommit())return;
+ if(cok)cloudWrite();
+ else if(!cloudLoading&&syncProblem!==syncConflict)checkAccount();
+});
 window.addEventListener('pagehide',cloudWrite);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)cloudWrite()});
 async function cloudLoad(done){
@@ -6970,23 +7148,25 @@ async function cloudLoad(done){
  try{
   const remote=await remoteSnapshot(),p=remote.data;
   if(p?.activity?.finance&&!Finance.valid(p.activity.finance))throw Error('Invalid finance data');
-  const local=JSON.parse(localStorage.getItem(profileKey)||'null');
-  if(syncFailed)conflict();
-  syncLocal=localStorage.getItem(profileKey)||'';
+  requireWriter();if(syncFailed)conflict();
+  reconcileAttempt(remote);
+  const local=JSON.parse(loadedRaw||'null');
+
 
   if(local?.sync?.dirty&&local.sync.base!==remote.base&&(p||local.sync.base&&local.sync.base!=='unknown'))conflict();
   if(!p&&local?.sync?.base&&!['empty','unknown'].includes(local.sync.base))conflict();
   if(local&&!local.sync&&p&&cloudChunks(JSON.stringify(local)).join('')!==JSON.stringify(p))conflict();
   syncBase=remote.base;
-  if(local&&(!p||local.sync?.dirty)){
+  cloudPending=null;
+  if(local&&(!p||local.sync?.dirty||remote.ancestors.length&&local.sync?.base===remote.base||localStorage.getItem(retireSlot)&&local.sync?.base===remote.base)){
    const {sync,...record}=local;
    cloudPending=JSON.stringify(record);
   }else if(p&&(!local||local.sync?.base!==remote.base)){
    for(const [key,day] of Object.entries(S.d))if(day?.p)(p.d[key]??={}).p=day.p;
    const raw=JSON.stringify({...p,sync:{base:remote.base,dirty:false}});
-   localStorage.setItem(profileKey,raw);syncLocal=raw;
+   commitLocal(raw);
    for(const key of ['mo','d','free','activity','incomeSpheres','incomeEntries','workouts','workoutPlan'])if(p[key]!=null)S[key]=p[key];
-   globalUndoStack.length=0;ensurePersonal();H=[calendarHistorySnapshot()];RH=[];PH=[plannerHistorySnapshot()];PRH=[];
+   globalUndoStack.length=0;normalizeBuildDays(S.activity);ensurePersonal();H=[calendarHistorySnapshot()];RH=[];PH=[plannerHistorySnapshot()];PRH=[];
   }
  }catch(error){
   syncNotice(error.message===syncConflict?syncConflict:'Облако не удалось проверить. Синхронизация остановлена. Откройте приложение повторно.');
@@ -6997,7 +7177,7 @@ async function cloudLoad(done){
 }
 const idb=()=>new Promise((ok,no)=>{const r=indexedDB.open(profileKey==='wc2'?'wcp':'wcp_'+(profileId||'browser'),1);r.onupgradeneeded=()=>r.result.createObjectStore('p');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
 const pdo=(m,f)=>idb().then(db=>new Promise((ok,no)=>{const t=db.transaction('p',m),q=f(t.objectStore('p'));t.oncomplete=()=>{db.close();ok(q&&q.result)};t.onerror=()=>no(t.error)}));
-const pput=(k,v)=>pdo('readwrite',s=>s.put(v,k)),pget=k=>pdo('readonly',s=>s.get(k)),pdel=k=>pdo('readwrite',s=>s.delete(k)),pkeys=()=>pdo('readonly',s=>s.getAllKeys());
+const pput=(k,v)=>pdo('readwrite',s=>{requireWriter();return s.put(v,k)}),pget=k=>pdo('readonly',s=>s.get(k)),pdel=k=>pdo('readwrite',s=>{requireWriter();return s.delete(k)}),pkeys=()=>pdo('readonly',s=>s.getAllKeys());
 const shrink=f=>new Promise((ok,no)=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const z=Math.min(1,1280/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*z);c.height=Math.round(im.height*z);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?ok(b):no(),'image/jpeg',.72)};im.onerror=no;im.src=u});
 async function purge(){try{const lim=Date.now()-183*864e5;let ch=0;for(const k in S.d){const x=S.d[k];if(x.p===true||(x.p&&x.p<lim)){delete x.p;pdel(k);ch=1}}for(const k of await pkeys())if(!S.d[k]||!S.d[k].p)pdel(k);if(ch){save();render()}}catch(e){}}
 // Account status reflects verified cloud reads and writes, not just local edits.
@@ -7026,7 +7206,7 @@ function verifiedCloud(){
  syncStatus();
 }
 async function checkAccount(){
- if(!cs||cloudLoading||cloudBusy)return;
+ if(!cs||cloudLoading||cloudBusy||!canCommit())return;
  if(syncFailed){syncStatus();return}
  if(cloudPending&&cok){await cloudWrite();return}
  cloudLoading=true;syncStatus();
@@ -7045,7 +7225,7 @@ async function encryptedVersion(){
 function scheduleDaily(){
  clearTimeout(dailyTimer);
  dailyTimer=setTimeout(async()=>{
-  if(dailyBusy||syncFailed||cloudLoading)return;
+  if(dailyBusy||syncFailed||cloudLoading||!canCommit())return;
   dailyBusy=true;
   try{
    const [latest]=await localVersions(null,true);
@@ -7183,7 +7363,7 @@ if(tg){tg.ready();tg.expand();const th=()=>{document.documentElement.dataset.the
 ['gesturestart','gesturechange','gestureend'].forEach(n=>document.addEventListener(n,e=>e.preventDefault()));
 document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
 ensurePersonal();render();
-cloudLoad(st=>{cloudLoading=false;cok=st==='empty'||st==='loaded';if(cok)verifiedCloud();render();if(st!=='err')purge()});
+acquireTab(()=>cloudLoad(st=>{cloudLoading=false;cok=st==='empty'||st==='loaded';if(cok)verifiedCloud();render();if(st!=='err')purge()}));
 </script>
 <script>
 /* Keep one page position until the last overlay closes, including nested dialogs. */
@@ -9219,3 +9399,66 @@ input.manual-date-entry[aria-invalid="true"],input#pf-date[aria-invalid="true"]{
 :root[data-skin="lime"] #app .diary .di-tools button[data-a=delete-journal-entry],:root[data-skin="lime"] #app .di-tools button[data-a=delete-journal-entry]{color:#ffb4a9!important}
 :root[data-skin="light"] #pv .ws-index,:root[data-skin="light"] #pv .ws-reference-block.plan .ws-reference-label{color:#78500d!important}
 </style>
+
+<style id="release-19087">
+#app .area-card button.area-want{min-height:32px!important;padding:5px 0!important;margin-bottom:6px}
+#app .goal-card-compact .stage-grip,#app .stage-grip{width:32px!important;min-width:32px!important;height:32px!important;touch-action:none}
+#sync-notice{max-height:30vh;overflow:auto;margin:0 auto;max-width:464px;width:calc(100% - 16px);box-sizing:border-box}
+#pv :focus-visible,#sheet :focus-visible,#dr :focus-visible{outline:2px solid var(--accent,#67abfa);outline-offset:2px}
+</style>
+<script>
+(()=>{
+ const panels=['#pv','#sheet','#dr'].map(s=>document.querySelector(s));
+ const prior=new Map();
+ let active=null,opener=null;
+ const select=()=>document.querySelector('.ws-cancel-confirm.on')||panels.find(p=>p?.classList.contains('on'));
+ const items=p=>[...p.querySelectorAll('button,input,textarea,select,a[href],summary,[tabindex]')].filter(x=>
+  !x.disabled&&x.tabIndex>=0&&x.getClientRects().length&&getComputedStyle(x).visibility!=='hidden'&&!x.closest('[inert]'));
+ const move=x=>x?.focus({preventScroll:true});
+ function refresh(){
+  if(document.querySelector('dialog[open]'))return;
+  const panel=select();
+  if(panel!==active){
+   const old=active;active=panel;
+   if(old){
+    old.removeAttribute('aria-modal');
+    if(!panel||prior.has(panel)){
+     const el=prior.get(old);prior.delete(old);
+     if(el?.isConnected)move(el);
+    }
+   }
+   if(panel){
+    if(!prior.has(panel))prior.set(panel,opener?.isConnected?opener:document.activeElement);
+    panel.setAttribute('role','dialog');panel.setAttribute('aria-modal','true');panel.tabIndex=-1;
+   }else{prior.clear();opener=null}
+  }
+  if(panel&&!panel.contains(document.activeElement))move(panel);
+ }
+ document.addEventListener('click',e=>{opener=e.target.closest('button,input,a,[tabindex]')},true);
+ const observer=new MutationObserver(refresh);
+ for(const panel of panels)observer.observe(panel,{attributes:true,attributeFilter:['class'],childList:true});
+ document.addEventListener('focusin',e=>{
+  if(active&&select()===active&&!active.contains(e.target)&&!document.querySelector('dialog[open]'))move(active);
+ });
+ document.addEventListener('keydown',e=>{
+  if(e.isComposing||document.querySelector('dialog[open]')||!['Tab','Escape'].includes(e.key))return;
+  const panel=select();if(!panel)return;
+  if(e.key==='Escape'){
+   if(document.activeElement?.closest('details[open]')){document.activeElement.closest('details[open]').open=false;return}
+   e.preventDefault();e.stopPropagation();
+   if(panel.id==='ws-cancel-confirm'){hideWorkoutCancelConfirm();refresh();return}
+   if(panel.id==='sheet')return closeS();
+   if(panel.id==='dr'){panel.classList.remove('on');return}
+   if(panel.querySelector('.workout-session-modal')){showWorkoutCancelConfirm();refresh();return}
+   const cancel=panel.querySelector('[data-hx="close"],[data-a="cancel-delete"],[data-a="close-personal-form"]');
+   if(cancel)cancel.click();
+   else{clearPersonalDeleteCountdown();panel.classList.remove('on');panel.replaceChildren()}
+   return;
+  }
+  const list=items(panel),idx=list.indexOf(document.activeElement);
+  if(idx===-1||(e.shiftKey?idx===0:idx===list.length-1)){
+   e.preventDefault();(e.shiftKey?list.at(-1):list[0])?.focus();
+  }
+ },true);
+})();
+</script>
