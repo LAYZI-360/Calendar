@@ -2,7 +2,7 @@
 <html lang="ru"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-<title>Personal OS v190.91</title>
+<title>Personal OS v190.92</title>
 <meta name="theme-color" content="#0c0c0e">
 <meta name="application-name" content="Personal OS">
 <meta name="apple-mobile-web-app-title" content="Personal OS">
@@ -1375,11 +1375,12 @@ dialog.fnmodal{box-sizing:border-box;position:fixed;inset:0;margin:auto;width:mi
 .fnicons button{min-height:42px}
 .fnmodal [hidden]{display:none!important}
 .fnmodal button[aria-pressed=true]{color:var(--accent-text,var(--accent));border-color:var(--accent);background:rgba(var(--accent-rgb),.12);box-shadow:inset 0 0 0 1px var(--accent)}
-.fnlinks{display:flex;justify-content:space-between;align-items:center;gap:5px;margin:4px 0}
-.fnlinks button{border:0;background:transparent;color:var(--accent-text,var(--accent));padding:6px 3px;min-height:36px;font-size:13px}
-.fnchips+.fnlinks{margin:16px 0 8px}
-.fnlinks [data-new]{margin-left:auto;padding:0 12px;min-height:40px;border:1px solid var(--line);border-radius:11px;background:var(--bg)}
+.fnlinks{display:flex;align-items:center;gap:4px;margin:4px 0 8px;white-space:nowrap}
+.fnlinks>span{margin-right:auto}
+.fnlinks button{display:grid;place-items:center;flex:none;border:0;background:transparent;color:var(--accent-text,var(--accent));padding:0 4px;min-width:44px;min-height:44px;font-size:14px}
+.fnlinks [data-new]{width:44px;height:44px;padding:0;border:1px solid var(--line-strong,var(--line));border-radius:50%;background:var(--bg);font:400 24px/1 system-ui}
 .fnlinks [data-new][aria-expanded=true]{color:var(--fg);border-color:var(--mut)}
+.fnlinks button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 @media(max-width:365px){.fnicons{grid-template-columns:repeat(5,minmax(0,1fr))}.fnchips button{font-size:11px}}
 .fnperiod{position:relative;display:grid;place-items:center;min-height:40px;flex:1;background:var(--card);border-radius:11px;font-size:15px}.fnperiod input{position:absolute;inset:0;opacity:0}.fnperiod:focus-within{outline:2px solid var(--accent)}.wallet .fnplus{color:var(--green,#36ae91)}.wallet .fnmodal select,dialog.fnmodal select{padding-block:3px}.fnmodal form{margin:0}.fnmodal input.manual-date-entry{margin-top:5px}
 .fnchips .fnlabel{display:block;width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:12px;line-height:1.3}
@@ -2855,17 +2856,36 @@ function ensurePersonal(){
  const historyCountBefore=S.activity.goalHistory.length;
  migrateDeletedCompletedGoals();
  if(S.activity.goalHistory.length!==historyCountBefore)migrated=true;
- const familySphere=S.activity.lifeSpheres.find(x=>String(x.name||'').trim().toLocaleLowerCase('ru-RU')==='семья');
- if(familySphere){familySphere.name='Отношения';familySphere.description='Близкие отношения, общение и совместное время.';migrated=true;}
- const defaultLifeSpheres=[['Здоровье','Физическое и эмоциональное состояние, самочувствие и привычки.'],['Спорт','Спортивные направления, цели и результаты.'],['Отношения','Близкие отношения, общение и совместное время.'],['Деньги','Доходы, накопления, финансовые цели и устойчивость.']];
  if(!Array.isArray(S.activity.deletedDefaultLifeSphereIds))S.activity.deletedDefaultLifeSphereIds=[];
- const deletedDefaultSphereIds=new Set(S.activity.deletedDefaultLifeSphereIds.map(String));
- const existingSphereNames=new Set(S.activity.lifeSpheres.map(x=>String(x.name||'').trim().toLocaleLowerCase('ru-RU')));
- defaultLifeSpheres.forEach(([name,description],i)=>{
-  const defaultId='life_default_'+(i+1);
-  if(deletedDefaultSphereIds.has(defaultId))return;
-  if(!existingSphereNames.has(name.toLocaleLowerCase('ru-RU'))){S.activity.lifeSpheres.push({id:defaultId,name,description,createdAt:0,isDefault:true});existingSphereNames.add(name.toLocaleLowerCase('ru-RU'));migrated=true;}
- });
+ const spheres=S.activity.lifeSpheres;
+ // Older builds could append a second definition for the same ID. Keep the
+ // original lookup and every external link intact. Retain the other definitions
+ // verbatim, including their local state, and expose their entries in history.
+ const bySphereId=new Map();
+ for(const sphere of spheres){
+  const id=String(sphere.id),first=bySphereId.get(id);
+  if(!first){bySphereId.set(id,sphere);continue}
+  if(!Array.isArray(first.legacySphereVariants))first.legacySphereVariants=[];
+  first.legacySphereVariants.push(sphere);
+  const entries=[...(sphere.outlookHistory||[]),sphere.outlook].filter(Boolean);
+  if(entries.length)first.outlookHistory=[...(first.outlookHistory||[]),...entries];
+  migrated=true;
+ }
+ if(bySphereId.size!==spheres.length)S.activity.lifeSpheres=[...bySphereId.values()];
+ if(S.activity.defaultSpheresSeeded!==true){
+ const defaultLifeSpheres=[['Здоровье','Физическое и эмоциональное состояние, самочувствие и привычки.'],['Спорт','Спортивные направления, цели и результаты.'],['Отношения','Близкие отношения, общение и совместное время.'],['Деньги','Доходы, накопления, финансовые цели и устойчивость.']];
+  const removed=new Set(S.activity.deletedDefaultLifeSphereIds.map(String));
+  const names=new Set(S.activity.lifeSpheres.map(x=>String(x.name||'').trim().toLocaleLowerCase('ru-RU')));
+  defaultLifeSpheres.forEach(([name,description],i)=>{
+   const id='life_default_'+(i+1);
+   if(bySphereId.has(id)||removed.has(id)||S.activity.lifeSpheres.length>=500)return;
+   // A legacy profile may already have the same sphere under its own ID.
+   if(names.has(name.toLocaleLowerCase('ru-RU')))return;
+   S.activity.lifeSpheres.push({id,name,description,createdAt:0,isDefault:true});
+  });
+  S.activity.defaultSpheresSeeded=true;
+  migrated=true;
+ }
 
  // One-time migration: directions cease to be entities. Their goals, notes and events
  // are moved directly to the associated life sphere (or to the unassigned/general scope).
@@ -3578,6 +3598,7 @@ const Life=(()=>{
  function sphereHeader(s,active,completed){
   return '<section class="li-wrap"><div class="li-row"><button class="li-link" data-a="back-life-spheres">'+icon('back')+'Все сферы</button><button class="li-link"'+attr('detail',s)+'>Моя жизнь '+icon('right')+'</button></div>'+
    '<div class="li-hero area-intro">'+hills+'<div class="li-kicker">'+icon(s.id)+(s.priority?'В приоритете':'Сфера жизни')+'</div><h3>'+E(s.name)+'</h3><p>'+E(state(s).want||s.description||'')+'</p>'+
+   (Array.isArray(s.legacySphereVariants)&&s.legacySphereVariants.length?'<div class="p-muted">У этих карточек был общий ID. Записи остались вместе. Другие названия: '+s.legacySphereVariants.map(v=>E(String(v?.name||'—'))).join(', ')+'</div>':'')+
    '<small>В работе · '+active+'　 Достигнуто · '+completed+'</small>'+
    '<div class="li-foot"><button class="li-link" data-a="edit-life-sphere" data-id="'+E(s.id)+'">'+icon('edit')+'Изменить</button><button class="li-link" data-a="delete-life-sphere" data-id="'+E(s.id)+'">Удалить</button></div></div></section>';
  }
@@ -6045,12 +6066,14 @@ const Finance=(()=>{
   const sum=v=>input('sum',(bankEdit||kind==='account')?'Начальный остаток, ₽':kind==='limit'?'Лимит, ₽ · 0 снимает лимит':'Сумма, ₽',v,'required inputmode="decimal"')
   const icon=(i=0)=>'<input type="hidden" name="icon" value="'+i+'"><div class="fncaption">Значок</div><div class="fnicons" role="group" aria-label="Значок">'+icons.map((x,k)=>'<button type="button" aria-label="'+iconNames[k]+'" aria-pressed="'+(k===i)+'" data-pic="'+k+'">'+x+'</button>').join('')+'</div>'
   let selected=-1,creating=false
-  const newLabel=()=>creating?'Отменить добавление':'＋ Новая категория'
+  const newLabel=()=>creating?'Отменить добавление':kind==='in'?'Добавить источник дохода':'Добавить категорию расходов'
+  const newGlyph=()=>creating?'×':'+'
   function setCategory(i,create=false){
    selected=i
    creating=create
    const toggle=box.querySelector('[data-new]')
-   toggle.textContent=newLabel()
+   toggle.textContent=newGlyph()
+   toggle.setAttribute('aria-label',newLabel())
    toggle.setAttribute('aria-expanded',String(create))
    box.querySelector('.fnchips').innerHTML=chips()
    box.querySelector('.fnnew').hidden=!create
@@ -6128,8 +6151,10 @@ const Finance=(()=>{
     const latest=show.reduce((best,x)=>x.last>best.last?x:best,{i:-1,last:-1})
     selected=edit?f.cats.findIndex(c=>c.kind===kind&&c.name===edit.cat):latest.i
     creating=(!show.length||!!edit)&&selected<0
-    body+='<div class="fnlinks"><span>'+(kind==='in'?'Источник дохода':'Категория')+'</span><button type="button" data-expand>Все ›</button></div><div class="fnchips" role="group" aria-label="Категория">'+chips()+'</div><div class="fnlinks">'+
-     '<button type="button" data-new aria-expanded="'+creating+'">'+newLabel()+'</button></div>'+
+    const heading=kind==='in'?'Источник дохода':'Категория'
+    body+='<div class="fnlinks"><span>'+heading+'</span><button type="button" data-expand aria-haspopup="dialog">Все ›</button>'+
+     '<button type="button" data-new aria-label="'+newLabel()+'" aria-expanded="'+creating+'">'+newGlyph()+'</button></div>'+
+     '<div class="fnchips" role="group" aria-label="'+heading+'">'+chips()+'</div>'+
      '<div class="fnnew"'+(creating?'':' hidden')+'>'+input('cat','Название',edit&&selected<0?edit.cat:'')+icon(edit?.icon)+'</div>'
    }
    body+=accountInput('a',kind==='move'?'Откуда':'Счёт',a)+(kind==='move'?accountInput('to','Куда',edit?.to??visible.find(i=>i!==a)??a):'')+(job&&f.accounts.length>6?'<button type="button" class="p-action" data-skip>Не учитывать в финансах</button>':'')+
@@ -6802,7 +6827,7 @@ document.addEventListener('click',e=>{
  else if(a==='edit-life-sphere')openLifeSphereForm(b.dataset.id)
  else if(a==='save-life-sphere')saveLifeSphere(b.dataset.id||null)
  else if(a==='delete-life-sphere')requestDeleteLifeSphere(b.dataset.id)
- else if(a==='confirm-delete-life-sphere'){const id=String(b.dataset.id||'');if(!id)return;const sphereToDelete=lifeSphereById(id);if(sphereToDelete&&(sphereToDelete.isDefault===true||/^life_default_\d+$/.test(String(sphereToDelete.id)))){if(!Array.isArray(S.activity.deletedDefaultLifeSphereIds))S.activity.deletedDefaultLifeSphereIds=[];const defaultNames=['Здоровье','Спорт','Отношения','Деньги'];const canonicalIndex=defaultNames.findIndex(name=>String(sphereToDelete.name||'').trim().toLocaleLowerCase('ru-RU')===name.toLocaleLowerCase('ru-RU'));const idsToSuppress=[id,...(canonicalIndex>=0?['life_default_'+(canonicalIndex+1)]:[])];idsToSuppress.forEach(deletedId=>{if(!S.activity.deletedDefaultLifeSphereIds.map(String).includes(deletedId))S.activity.deletedDefaultLifeSphereIds.push(deletedId)})}S.activity.goals.forEach(goal=>{if(String(goal.lifeSphereId||'')===id)goal.lifeSphereId=null});S.activity.events.forEach(event=>{if(String(event.lifeSphereId||'')===id)event.lifeSphereId=null});S.activity.sphereNotes.forEach(note=>{if(String(note.lifeSphereId||'')===id)note.lifeSphereId=null});S.activity.habits.forEach(h=>{h.sphereIds=(h.sphereIds||[]).filter(sid=>String(sid)!==id)});S.activity.skills.forEach(sk=>{sk.sphereIds=(sk.sphereIds||[]).filter(sid=>String(sid)!==id)});S.activity.log.forEach(log=>{if(String(log.lifeSphereId||'')===id)log.lifeSphereId=null;if(log.directionSnapshot&&String(log.directionSnapshot.lifeSphereId||'')===id)log.directionSnapshot.lifeSphereId=null});S.activity.journalEntries.forEach(x=>{if(String(x.diarySphereId)===id)delete x.diarySphereId});S.activity.lifeSpheres=S.activity.lifeSpheres.filter(x=>String(x.id)!==id);if(String(S.lifeSphereId||'')===id)S.lifeSphereId=null;if(typeof archiveLifeSphereExpanded!=='undefined')archiveLifeSphereExpanded.delete(id);$('#pv').classList.remove('on');$('#pv').innerHTML='';save();render()}
+ else if(a==='confirm-delete-life-sphere'){const id=String(b.dataset.id||'');if(!id)return;const sphereToDelete=lifeSphereById(id);if(sphereToDelete&&(sphereToDelete.isDefault===true||/^life_default_\d+$/.test(String(sphereToDelete.id)))){if(!Array.isArray(S.activity.deletedDefaultLifeSphereIds))S.activity.deletedDefaultLifeSphereIds=[];if(!S.activity.deletedDefaultLifeSphereIds.map(String).includes(id))S.activity.deletedDefaultLifeSphereIds.push(id)}S.activity.goals.forEach(goal=>{if(String(goal.lifeSphereId||'')===id)goal.lifeSphereId=null});S.activity.events.forEach(event=>{if(String(event.lifeSphereId||'')===id)event.lifeSphereId=null});S.activity.sphereNotes.forEach(note=>{if(String(note.lifeSphereId||'')===id)note.lifeSphereId=null});S.activity.habits.forEach(h=>{h.sphereIds=(h.sphereIds||[]).filter(sid=>String(sid)!==id)});S.activity.skills.forEach(sk=>{sk.sphereIds=(sk.sphereIds||[]).filter(sid=>String(sid)!==id)});S.activity.log.forEach(log=>{if(String(log.lifeSphereId||'')===id)log.lifeSphereId=null;if(log.directionSnapshot&&String(log.directionSnapshot.lifeSphereId||'')===id)log.directionSnapshot.lifeSphereId=null});S.activity.journalEntries.forEach(x=>{if(String(x.diarySphereId)===id)delete x.diarySphereId});S.activity.lifeSpheres=S.activity.lifeSpheres.filter(x=>String(x.id)!==id);if(String(S.lifeSphereId||'')===id)S.lifeSphereId=null;if(typeof archiveLifeSphereExpanded!=='undefined')archiveLifeSphereExpanded.delete(id);$('#pv').classList.remove('on');$('#pv').innerHTML='';save();render()}
  else if(a==='save-entry-form')saveEntryForm(b.dataset.kind,b.dataset.id||null)
  else if(a==='new-income-entry')openIncomeEntryForm(archiveISO(new Date(S.y,S.m,S.sel,12)),null,b.dataset.sphereId)
  else if(a==='edit-income-entry')openIncomeEntryForm(archiveISO(new Date(S.y,S.m,S.sel,12)),b.dataset.id)
