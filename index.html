@@ -2,7 +2,7 @@
 <html lang="ru"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-<title>Personal OS v190.83</title>
+<title>Personal OS v190.84</title>
 <meta name="theme-color" content="#0c0c0e">
 <meta name="application-name" content="Personal OS">
 <meta name="apple-mobile-web-app-title" content="Personal OS">
@@ -574,11 +574,16 @@ textarea{resize:none!important;overflow-y:hidden}
 
 .flex-income-panel{margin:12px 0;padding:12px;border:1px solid var(--line);border-radius:13px;background:var(--card)}
 .flex-income-title{display:flex;flex-direction:column;gap:3px;margin-bottom:8px}.flex-income-title b{font-size:14px}.flex-income-title span,.income-form-hint{font-size:11px;color:var(--mut);line-height:1.4}
-.flex-income-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 0;border-top:1px solid var(--line)}.flex-income-info{display:flex;flex-direction:column;gap:3px;min-width:0}.flex-income-info b{font-size:13px}.flex-income-info span{font-size:12px;color:var(--gold,#c5a66a)}.flex-income-info small{font-size:11px;color:var(--mut);overflow-wrap:anywhere}.flex-income-actions{display:flex;gap:5px;flex-shrink:0}.flex-income-actions .p-action{min-height:30px;padding:0 8px;font-size:11px}
-.flex-income-add-row{display:flex;align-items:center;gap:6px;flex-wrap:nowrap;overflow-x:auto;margin-top:9px;padding-bottom:2px}
-.flex-income-add-row .p-action{height:32px;padding:0 9px;font-size:11px;white-space:nowrap;flex:0 0 auto}
+.flex-income-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 0;border-top:1px solid var(--line)}.flex-income-info{display:flex;flex-direction:column;gap:3px;min-width:0}.flex-income-info b{font-size:13px;overflow-wrap:anywhere}.flex-income-info span{font-size:12px;color:var(--gold,#c5a66a)}.flex-income-info small{font-size:11px;color:var(--mut);overflow-wrap:anywhere}.flex-income-actions{display:flex;gap:5px;flex-shrink:0}.flex-income-actions .p-action{min-height:30px;padding:0 8px}
+.flex-income-panel :is(.p-action:not(.os-round),.flex-sphere-chip,.flex-sphere-remove){font-size:16px;line-height:1.3}
+.flex-income-add-row{display:flex;flex-wrap:wrap;gap:6px;min-width:0;margin-top:9px;padding-bottom:2px}
+.flex-income-add-row .p-action{flex:1 1 132px;min-width:0;padding:6px;white-space:normal}
+.flex-income-add-row .p-primary{min-width:max-content}
 .flex-income-add-row .flex-sphere-quick{border-color:rgba(197,166,106,.3);color:#d5b875;background:rgba(197,166,106,.07)}
-.flex-sphere-manage{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.flex-sphere-chip{border:1px solid var(--line);background:var(--bg);color:var(--mut);border-radius:999px;padding:5px 8px;font:inherit;font-size:10px}
+.flex-sphere-manage{display:grid;gap:7px;margin-top:8px}
+.flex-sphere-manage-row{display:flex;align-items:center;gap:7px;min-width:0}
+.flex-sphere-chip{flex:1;min-width:0;min-height:38px;height:auto;white-space:normal;overflow-wrap:anywhere;text-align:left;border:1px solid var(--line);border-radius:19px;padding:7px 10px}
+.flex-sphere-remove{flex:none;white-space:nowrap}
 .income-sphere-create-wrap{margin:10px 0 4px}
 .income-form-hint{margin:-3px 0 12px}.income-form-error{font-size:11px;color:#ff6961;margin-top:5px;min-height:14px}
 .flex-income-month-row{padding:9px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:8px;font-size:12px}.flex-income-month-row:last-child{border-bottom:0}
@@ -830,9 +835,6 @@ body::before{display:none!important;content:none!important;background:none!impor
 .workout-session-modal.is-confirming .ws-exercise-list,.workout-session-modal.is-confirming .ws-footer{pointer-events:none!important;}
 html.modal-scroll-locked,body.modal-scroll-locked{overflow:hidden!important;overscroll-behavior:none!important;}
 
-.flex-sphere-manage{display:grid!important;gap:7px!important;}
-.flex-sphere-manage-row{display:flex;align-items:center;gap:7px;min-width:0;}
-.flex-sphere-manage-row .flex-sphere-chip{flex:1;min-width:0;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
 .flex-sphere-remove{background:rgba(190,75,75,.09)!important;border:1px solid rgba(190,75,75,.30)!important;color:#df9692!important;}
 :root[data-skin="midnight"] .flex-sphere-remove{background:rgba(190,75,75,.1)!important;}
 
@@ -1228,7 +1230,7 @@ html,body{overflow-x:hidden!important;overflow-x:clip!important;}
 .archive-record-title{margin-top:1px!important}
 .archive-record-status.is-complete{color:#8be3a5!important;background:rgba(46,170,86,.13)!important;border-color:rgba(93,211,129,.42)!important}
 </style>
-<meta name="personal-os-version" content="190.83">
+<meta name="personal-os-version" content="190.84">
 
 <style id="v137-sphere-directions-modal">
 #pv{padding:12px!important;}
@@ -6275,7 +6277,7 @@ function sheet(){
  const dateISO=archiveISO(new Date(S.y,S.m,S.sel,12)),flexRows=incomeEntriesForDate(dateISO).map(entry=>{const sphere=incomeSphereById(entry.sphereId);return '<div class="flex-income-row"><div class="flex-income-info"><b>'+E(sphere?.name||'Сфера')+'</b><span>'+fmt(Number(entry.amount)||0)+' ₽</span>'+(entry.note?'<small>'+E(entry.note)+'</small>':'')+'</div><div class="flex-income-actions"><button class="p-action" data-a="edit-income-entry" data-id="'+E(entry.id)+'">Изменить</button><button aria-label="Удалить" class="os-round os-remove p-action p-danger" data-a="delete-income-entry" data-id="'+E(entry.id)+'">'+osIcon('close')+'</button></div></div>'}).join('');
  const activeSpheres=activeIncomeSpheres();
  const incomeQuickButtons=activeSpheres.map(sp=>'<button class="p-action flex-sphere-quick" data-a="new-income-entry" data-sphere-id="'+E(sp.id)+'">'+E(sp.name)+'</button>').join('');
- const activeSphereManager=activeSpheres.map(sp=>'<div class="flex-sphere-manage-row"><button class="flex-sphere-chip" data-a="rename-income-sphere" data-id="'+E(sp.id)+'">'+E(sp.name)+' · изменить</button><button class="flex-sphere-remove" data-a="archive-income-sphere" data-id="'+E(sp.id)+'">Удалить</button></div>').join('');
+ const activeSphereManager=activeSpheres.map(sp=>'<div class="flex-sphere-manage-row"><button class="flex-sphere-chip" data-a="rename-income-sphere" data-id="'+E(sp.id)+'">'+E(sp.name)+' ·&nbsp;изменить</button><button class="flex-sphere-remove" data-a="archive-income-sphere" data-id="'+E(sp.id)+'">Удалить</button></div>').join('');
  const incomePanel='<div class="flex-income-panel"><div class="flex-income-title"><b>Доход по сферам</b><span>без графика и фиксированной ставки</span></div>'+(flexRows||'<div class="p-muted">Пока нет записей по созданным сферам заработка.</div>')+'<div class="flex-income-add-row"><button class="p-action p-primary" data-a="new-income-entry">+ Добавить доход</button>'+incomeQuickButtons+'</div>'+(activeSphereManager?'<div class="flex-sphere-manage">'+activeSphereManager+'</div>':'')+'</div>';
  sh.innerHTML='<div class="sheet-topbar">'+(jobLocked?'<b class="sheet-day">'+E(calDateLabel(dateISO))+'</b>':'')+'<button type="button" class="os-round sheet-close" data-a="close-date-sheet" aria-label="Закрыть панель даты" title="Закрыть">'+osIcon('close')+'</button></div>' +(jobLocked?'':'<div class="dots">'+M.o.filter(q=>!q.done).map(q=>'<button data-a="setc" aria-label="'+E(q.n)+'" aria-pressed="'+(x.o===q.id)+'" data-id="'+q.id+'" class="'+(x.o===q.id?'on':'')+'" style="background:'+q.c+'"></button>').join('')+'</div>')+(jobLocked||!isFree(x)?'':'<div class="fgrp"><span>Доп. доход · прежний учёт</span><button data-a="setf" class="ringb"'+(x.o===0&&!x.fc?' on':'')+'></button>'+FC.map(c=>'<button data-a="setf" data-fc="'+c+'" class="ringb"'+(x.o===0&&x.fc===c?' on':'')+' style="border-color:'+c+'"></button>').join('')+'</div>')+incomePanel
  +(jobLocked?'<div class="p-muted" style="margin:12px 0">Эта смена уже завершена и защищена от изменений. Доход по сферам можно добавлять отдельно.</div>':((hasT?row('Время',inp('f',x.f!=null?tm(x.f):'',o?tm(s):'')+'<span>–</span>'+inp('t',x.t!=null?tm(x.t):'',o?tm(e):'')):'')
@@ -7333,8 +7335,6 @@ button{box-sizing:border-box;max-width:100%;min-width:0;overflow-wrap:anywhere;l
 .plan-section-actions{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
 .plan-section-actions .p-action{height:auto;min-height:34px;white-space:normal;padding:7px 8px}
 .ws-period-picker .p-action,.archive-range-grid .p-action{height:auto;min-height:32px;white-space:normal;overflow-wrap:anywhere;line-height:1.1;padding:5px 3px}
-.flex-income-add-row{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
-.flex-income-add-row .p-action{height:auto;min-height:32px;white-space:normal;flex:1 1 120px;min-width:0}
 .direction-notes-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;min-width:0}
 .direction-notes-heading .p-action{white-space:normal;flex:0 1 auto;min-width:0}
 .workout-tabs{display:flex;gap:5px;min-width:0;overflow-x:auto;overscroll-behavior-x:contain}
