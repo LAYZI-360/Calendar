@@ -2,7 +2,7 @@
 <html lang="ru"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-<title>Personal OS v190.88</title>
+<title>Personal OS v190.89</title>
 <meta name="theme-color" content="#0c0c0e">
 <meta name="application-name" content="Personal OS">
 <meta name="apple-mobile-web-app-title" content="Personal OS">
@@ -3777,10 +3777,22 @@ function eventOriginLabel(event){
  const sphere=event?.lifeSphereId?lifeSphereById(event.lifeSphereId):null;return sphere?'Сфера: '+sphere.name:'Общая запись · без сферы жизни';
 }
 function pathTools(){
+ const counts=new Map(),seen=new Map();
+ const nameKey=s=>String(s.name).trim().toLocaleLowerCase('ru-RU');
+ for(const s of S.activity.lifeSpheres){
+  const k=nameKey(s);
+  counts.set(k,(counts.get(k)||0)+1);
+ }
+ function optionName(s){
+  const k=nameKey(s);
+  if(counts.get(k)<2)return E(s.name);
+  seen.set(k,(seen.get(k)||0)+1);
+  return E(s.name)+' · '+seen.get(k);
+ }
  return '<div class="feed80"><nav class="os-tabs" aria-label="Значимость"><button data-a="path-mode" data-mode="all" aria-pressed="'+!importantOnly+'">Все события</button><button data-a="path-mode" data-mode="important" aria-pressed="'+importantOnly+'">Важные моменты</button></nav>'+
  '<input type="search" id="path-search" aria-label="Поиск по истории" placeholder="Название, текст или дата" value="'+E(pathQuery)+'">'+
- '<select id="path-sphere" class="archive-filter-select" aria-label="Сфера жизни"><option value="">Все сферы</option>'+
- S.activity.lifeSpheres.map(s=>'<option value="'+E(s.id)+'" '+(String(s.id)===archiveSphereId?'selected':'')+'>'+E(s.name)+'</option>').join('')+'</select></div>';
+ '<label class="archive-filter-label" for="path-sphere" style="display:block;margin-top:12px">Сфера жизни</label><select id="path-sphere" class="archive-filter-select" aria-label="Сфера жизни"><option value="">Все сферы</option>'+
+ S.activity.lifeSpheres.map(s=>'<option value="'+E(s.id)+'" '+(String(s.id)===String(archiveSphereId)?'selected':'')+'>'+optionName(s)+'</option>').join('')+'</select></div>';
 }
 document.addEventListener('change',e=>{
  if(e.target.id==='path-sphere'){archiveSphereId=e.target.value||null;render()}
@@ -4427,9 +4439,17 @@ function archiveView(){
  const selectedSphere=archiveSphereId==null?null:lifeSphereById(archiveSphereId);
  if(!selectedSphere)archiveSphereId=null;
  const q=pathQuery.trim().toLowerCase().replace(/ё/g,'е');
- const periodItems=archiveTab==='history'?pathRows(allPeriodItems).filter(x=>
-  (archiveFilter==='all'||x.category===archiveFilter)&&(!selectedSphere||x.sphereIds?.includes(String(selectedSphere.id)))&&
-  (!importantOnly||importantMoment(x)||x.starred)&&(!q||[x.title,x.label,x.detail,x.sourceText,personalDateLabel(x.timestamp)].join(' ').toLowerCase().replace(/ё/g,'е').includes(q))):[];
+ // Build the menu from the same visible facts as the list, before search and importance.
+ const hidden=new Set(S.activity.hiddenTimelineKeys||[]);
+ const scoped=archiveTab==='history'?pathRows(allPeriodItems.filter(x=>
+  !hidden.has(x.key)&&!x.relatedKeys?.some(key=>hidden.has(key))&&
+  !(x.type==='started'&&(hidden.has('goal_'+x.goalId)||hidden.has('deleted_goal_'+x.goalId)))&&
+  (!selectedSphere||x.sphereIds?.includes(String(selectedSphere.id))))):[];
+ const available=selectedSphere&&archiveTab==='history'?new Set(['all',...scoped.map(x=>x.category)]):null;
+ if(available&&!available.has(archiveFilter))archiveFilter='all';
+ const periodItems=scoped.filter(x=>
+  (archiveFilter==='all'||x.category===archiveFilter)&&
+  (!importantOnly||importantMoment(x)||x.starred)&&(!q||[x.title,x.label,x.detail,x.sourceText,personalDateLabel(x.timestamp)].join(' ').toLowerCase().replace(/ё/g,'е').includes(q)));
  const groups={};periodItems.forEach(item=>{const d=new Date(item.timestamp),key=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');(groups[key]||(groups[key]=[])).push(item)});
  const monthNames=['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
  const rangeButtons=[['1m','1 мес.'],['3m','3 мес.'],['6m','6 мес.'],['12m','12 мес.'],['year','По годам'],['all','Всё время'],['custom','Даты']];
@@ -4454,8 +4474,8 @@ function archiveView(){
  }).join('');
  const tabs=[['summary','Итоги'],['spheres','Сферы'],['history','Хронология']];
  const history=pathTools()+'<div class="archive-filters"><label class="archive-filter-label" for="archive-filter">Раздел</label><select class="archive-filter-select" id="archive-filter">'+
-  Object.entries(archiveCategories).map(([key,title])=>'<option value="'+key+'" '+(archiveFilter===key?'selected':'')+'>'+title+'</option>').join('')+'</select></div><div id="path-results"><div class="p-muted">Записей · '+periodItems.length+'</div>'+
-  (timeline||'<div class="p-card p-empty">По выбранным условиям записей нет.</div>')+'</div>';
+  Object.entries(archiveCategories).filter(([key])=>!available||available.has(key)).map(([key,title])=>'<option value="'+key+'" '+(archiveFilter===key?'selected':'')+'>'+title+'</option>').join('')+'</select></div><div id="path-results"><div class="p-muted">Записей · '+periodItems.length+'</div>'+
+  (timeline||'<div class="p-card p-empty">'+(selectedSphere&&!scoped.length?'В этой сфере за выбранный период нет записей.':'По выбранным условиям записей нет.')+'</div>')+'</div>';
  const body=archiveTab==='history'?history:archiveTab==='spheres'?archiveLifeSphereSummaryHTML(bounds,allPeriodItems):archiveSummary(bounds,rows,allPeriodItems);
  return personalHeader('Мой путь','Итоги и история моей жизни')+
   '<div class="rv"><div class="rv-period"><div class="archive-range-grid os-tabs">'+rangeButtons.map(([key,title])=>'<button class="p-action'+(archiveRange===key?' active':'')+'" data-a="archive-range" data-range="'+key+'" aria-pressed="'+(archiveRange===key)+'">'+title+'</button>').join('')+'</div>'+
