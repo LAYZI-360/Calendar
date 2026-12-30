@@ -2,7 +2,7 @@
 <html lang="ru"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-<title>Personal OS v190.84</title>
+<title>Personal OS v190.85</title>
 <meta name="theme-color" content="#0c0c0e">
 <meta name="application-name" content="Personal OS">
 <meta name="apple-mobile-web-app-title" content="Personal OS">
@@ -1230,7 +1230,7 @@ html,body{overflow-x:hidden!important;overflow-x:clip!important;}
 .archive-record-title{margin-top:1px!important}
 .archive-record-status.is-complete{color:#8be3a5!important;background:rgba(46,170,86,.13)!important;border-color:rgba(93,211,129,.42)!important}
 </style>
-<meta name="personal-os-version" content="190.84">
+<meta name="personal-os-version" content="190.85">
 
 <style id="v137-sphere-directions-modal">
 #pv{padding:12px!important;}
@@ -6274,9 +6274,10 @@ function sheet(){
  if(!S.sel){sh.classList.remove('on');return}
  const M=MO(S.y,S.m),x=S.d[dk(S.sel)]||{},o=M.o.find(q=>q.id===x.o),jobLocked=!!(o&&o.done),r=o||M.o.find(q=>!q.done)||{},[s,e]=sch(r),cr=o&&o.u&&o.u!=='d'&&o.u!=='h';
  const row=(l,c)=>'<div class="sh2"><span>'+l+'</span><div class="ctl">'+c+'</div></div>',inp=(a,v,ph)=>'<input class="ti" inputmode="numeric" maxlength="'+(['f','t'].includes(a)?5:10)+'" data-a="'+a+'" value="'+v+'" placeholder="'+ph+'">',hasT=(isFree(x))||(o&&(!o.u||o.u==='d'||o.u==='h'));
- const dateISO=archiveISO(new Date(S.y,S.m,S.sel,12)),flexRows=incomeEntriesForDate(dateISO).map(entry=>{const sphere=incomeSphereById(entry.sphereId);return '<div class="flex-income-row"><div class="flex-income-info"><b>'+E(sphere?.name||'Сфера')+'</b><span>'+fmt(Number(entry.amount)||0)+' ₽</span>'+(entry.note?'<small>'+E(entry.note)+'</small>':'')+'</div><div class="flex-income-actions"><button class="p-action" data-a="edit-income-entry" data-id="'+E(entry.id)+'">Изменить</button><button aria-label="Удалить" class="os-round os-remove p-action p-danger" data-a="delete-income-entry" data-id="'+E(entry.id)+'">'+osIcon('close')+'</button></div></div>'}).join('');
+ const dateISO=archiveISO(new Date(S.y,S.m,S.sel,12)),dayEntries=incomeEntriesForDate(dateISO);
+ const flexRows=dayEntries.map(entry=>{const sphere=incomeSphereById(entry.sphereId);return '<div class="flex-income-row"><div class="flex-income-info"><b>'+E(sphere?.name||'Сфера')+'</b><span>'+fmt(Number(entry.amount)||0)+' ₽</span>'+(entry.note?'<small>'+E(entry.note)+'</small>':'')+'</div><div class="flex-income-actions"><button class="p-action" data-a="edit-income-entry" data-id="'+E(entry.id)+'">Изменить</button><button aria-label="Удалить" class="os-round os-remove p-action p-danger" data-a="delete-income-entry" data-id="'+E(entry.id)+'">'+osIcon('close')+'</button></div></div>'}).join('');
  const activeSpheres=activeIncomeSpheres();
- const incomeQuickButtons=activeSpheres.map(sp=>'<button class="p-action flex-sphere-quick" data-a="new-income-entry" data-sphere-id="'+E(sp.id)+'">'+E(sp.name)+'</button>').join('');
+ const incomeQuickButtons=availableIncomeSpheres(activeSpheres,dayEntries).map(sp=>'<button class="p-action flex-sphere-quick" data-a="new-income-entry" data-sphere-id="'+E(sp.id)+'">'+E(sp.name)+'</button>').join('');
  const activeSphereManager=activeSpheres.map(sp=>'<div class="flex-sphere-manage-row"><button class="flex-sphere-chip" data-a="rename-income-sphere" data-id="'+E(sp.id)+'">'+E(sp.name)+' ·&nbsp;изменить</button><button class="flex-sphere-remove" data-a="archive-income-sphere" data-id="'+E(sp.id)+'">Удалить</button></div>').join('');
  const incomePanel='<div class="flex-income-panel"><div class="flex-income-title"><b>Доход по сферам</b><span>без графика и фиксированной ставки</span></div>'+(flexRows||'<div class="p-muted">Пока нет записей по созданным сферам заработка.</div>')+'<div class="flex-income-add-row"><button class="p-action p-primary" data-a="new-income-entry">+ Добавить доход</button>'+incomeQuickButtons+'</div>'+(activeSphereManager?'<div class="flex-sphere-manage">'+activeSphereManager+'</div>':'')+'</div>';
  sh.innerHTML='<div class="sheet-topbar">'+(jobLocked?'<b class="sheet-day">'+E(calDateLabel(dateISO))+'</b>':'')+'<button type="button" class="os-round sheet-close" data-a="close-date-sheet" aria-label="Закрыть панель даты" title="Закрыть">'+osIcon('close')+'</button></div>' +(jobLocked?'':'<div class="dots">'+M.o.filter(q=>!q.done).map(q=>'<button data-a="setc" aria-label="'+E(q.n)+'" aria-pressed="'+(x.o===q.id)+'" data-id="'+q.id+'" class="'+(x.o===q.id?'on':'')+'" style="background:'+q.c+'"></button>').join('')+'</div>')+(jobLocked||!isFree(x)?'':'<div class="fgrp"><span>Доп. доход · прежний учёт</span><button data-a="setf" class="ringb"'+(x.o===0&&!x.fc?' on':'')+'></button>'+FC.map(c=>'<button data-a="setf" data-fc="'+c+'" class="ringb"'+(x.o===0&&x.fc===c?' on':'')+' style="border-color:'+c+'"></button>').join('')+'</div>')+incomePanel
@@ -6308,12 +6309,20 @@ function incomeSphereById(id){return (S.incomeSpheres||[]).find(x=>x.id===id)||n
 function incomeSphereIsActive(sphere){return !!sphere&&sphere.active!==false&&!sphere.archivedAt}
 function activeIncomeSpheres(){return (S.incomeSpheres||[]).filter(incomeSphereIsActive)}
 function incomeEntriesForDate(date){return (S.incomeEntries||[]).filter(x=>x.date===date)}
-function incomeEntryForDateSphere(date,sphereId){return incomeEntriesForDate(date).find(x=>x.sphereId===sphereId&&(Number(x.amount)||0)>0)||null}
+function availableIncomeSpheres(spheres,dayEntries,editingId){
+ const used=new Set(dayEntries.filter(entry=>entry.id!==editingId).map(entry=>entry.sphereId));
+ return spheres.filter(sphere=>!used.has(sphere.id));
+}
 function flexibleIncomeForDate(date){return incomeEntriesForDate(date).reduce((sum,x)=>sum+(Number(x.amount)||0),0)}
 function openIncomeEntryForm(date,id,preferredSphereId){
- ensurePersonal();let entry=id?S.incomeEntries.find(x=>x.id===id):null;if(id&&!entry)return;
- const spheres=activeIncomeSpheres(),existingSphere=entry?incomeSphereById(entry.sphereId):null,nextSphere=spheres.find(sp=>!incomeEntriesForDate(date).some(x=>x.sphereId===sp.id)),requested=entry?.sphereId||preferredSphereId||nextSphere?.id||'__new__',requestedSphere=incomeSphereById(requested),selected=(requestedSphere&&(incomeSphereIsActive(requestedSphere)||(entry&&entry.sphereId===requestedSphere.id)))?requested:'__new__';if(!entry&&preferredSphereId&&selected!=='__new__')entry=S.incomeEntries.find(x=>x.date===date&&x.sphereId===selected)||null;
- const offeredSpheres=existingSphere&&!incomeSphereIsActive(existingSphere)?[existingSphere,...spheres]:spheres;
+ ensurePersonal();
+ const entry=id?S.incomeEntries.find(x=>x.id===id):null;
+ if(id&&!entry)return;
+ const offeredSpheres=availableIncomeSpheres(activeIncomeSpheres(),incomeEntriesForDate(date),entry?.id);
+ const existingSphere=entry&&incomeSphereById(entry.sphereId);
+ if(existingSphere&&!incomeSphereIsActive(existingSphere))offeredSpheres.unshift(existingSphere);
+ if(preferredSphereId&&!offeredSpheres.some(sp=>sp.id===preferredSphereId)){sheet();return}
+ const selected=existingSphere?.id||preferredSphereId||(!entry&&offeredSpheres[0]?.id)||'__new__';
  const options=offeredSpheres.map(x=>'<option value="'+E(x.id)+'" '+(x.id===selected?'selected':'')+'>'+E(x.name)+(incomeSphereIsActive(x)?'':' · архивная')+'</option>').join('')+'<option value="__new__" '+(selected==='__new__'?'selected':'')+'>＋ Создать новую сферу</option>';
  const pv=$('#pv');
  pv.innerHTML='<div class="p-modal"><h3>'+(entry?'Изменить доход':'Новый доход по сфере')+'</h3><div class="income-form-hint">Эта запись не зависит от смен, графика или фиксированной ставки.</div><label>Сфера заработка</label><select id="income-sphere" class="archive-filter-select">'+options+'</select><div id="income-new-sphere-wrap" class="income-sphere-create-wrap" style="display:'+(selected==='__new__'?'block':'none')+'"><label>Название новой сферы</label><input id="income-new-sphere" maxlength="60" placeholder="Например, фриланс, продажи, проекты"></div><label>Заработано, ₽</label><input id="income-amount" type="text" inputmode="numeric" maxlength="10" placeholder="Сумма за этот день" value="'+(entry&&Number(entry.amount)?E(String(entry.amount)):'')+'"><label>Комментарий (необязательно)</label><input id="income-note" maxlength="180" placeholder="За что получен доход" value="'+E(entry?.note||'')+'"><div id="income-form-error" class="income-form-error"></div><div class="p-actions"><button class="p-action" data-a="close-personal-form">Отмена</button><button class="p-action p-primary" data-a="save-income-entry" data-id="'+E(entry?.id||id||'')+'" data-date="'+E(entry?.date||date)+'">Сохранить</button></div></div>';
@@ -6331,7 +6340,7 @@ function saveIncomeEntryForm(id,date){
   if(!sphere){sphere={id:'sphere_'+Date.now()+'_'+Math.random().toString(36).slice(2,7),name:newName,createdAt:Date.now(),active:true};S.incomeSpheres.push(sphere)}
  }else sphere=incomeSphereById(selected);
  if(!sphere||(!incomeSphereIsActive(sphere)&&(!existing||existing.sphereId!==sphere.id))){const e=$('#income-form-error');if(e)e.textContent='Эта сфера уже убрана из активных. Выбери действующую сферу или создай новую.';return}
- const duplicate=S.incomeEntries.find(x=>x.date===(existing?.date||date)&&x.sphereId===sphere.id&&x.id!==existing?.id);if(duplicate){const e=$('#income-form-error');if(e)e.textContent='На эту дату по выбранной сфере уже есть запись. Открой её кнопкой сферы и измени сумму.';return}
+ const duplicate=S.incomeEntries.find(x=>x.date===(existing?.date||date)&&x.sphereId===sphere.id&&x.id!==existing?.id);if(duplicate){const e=$('#income-form-error');if(e)e.textContent='На эту дату по выбранной сфере уже есть запись. Нажми «Изменить» рядом с суммой.';return}
  const record={id:existing?.id||('income_'+Date.now()+'_'+Math.random().toString(36).slice(2,7)),date:existing?.date||date,sphereId:sphere.id,amount,note:($('#income-note')?.value||'').trim(),createdAt:existing?.createdAt||Date.now(),updatedAt:Date.now()};
  if(existing)Object.assign(existing,record);else S.incomeEntries.push(record);
  $('#pv').classList.remove('on');$('#pv').innerHTML='';save();sheet();render();
@@ -6684,7 +6693,7 @@ document.addEventListener('click',e=>{
  else if(a==='delete-life-sphere')requestDeleteLifeSphere(b.dataset.id)
  else if(a==='confirm-delete-life-sphere'){const id=String(b.dataset.id||'');if(!id)return;const sphereToDelete=lifeSphereById(id);if(sphereToDelete&&(sphereToDelete.isDefault===true||/^life_default_\d+$/.test(String(sphereToDelete.id)))){if(!Array.isArray(S.activity.deletedDefaultLifeSphereIds))S.activity.deletedDefaultLifeSphereIds=[];const defaultNames=['Здоровье','Спорт','Отношения','Деньги'];const canonicalIndex=defaultNames.findIndex(name=>String(sphereToDelete.name||'').trim().toLocaleLowerCase('ru-RU')===name.toLocaleLowerCase('ru-RU'));const idsToSuppress=[id,...(canonicalIndex>=0?['life_default_'+(canonicalIndex+1)]:[])];idsToSuppress.forEach(deletedId=>{if(!S.activity.deletedDefaultLifeSphereIds.map(String).includes(deletedId))S.activity.deletedDefaultLifeSphereIds.push(deletedId)})}S.activity.goals.forEach(goal=>{if(String(goal.lifeSphereId||'')===id)goal.lifeSphereId=null});S.activity.events.forEach(event=>{if(String(event.lifeSphereId||'')===id)event.lifeSphereId=null});S.activity.sphereNotes.forEach(note=>{if(String(note.lifeSphereId||'')===id)note.lifeSphereId=null});S.activity.habits.forEach(h=>{h.sphereIds=(h.sphereIds||[]).filter(sid=>String(sid)!==id)});S.activity.skills.forEach(sk=>{sk.sphereIds=(sk.sphereIds||[]).filter(sid=>String(sid)!==id)});S.activity.log.forEach(log=>{if(String(log.lifeSphereId||'')===id)log.lifeSphereId=null;if(log.directionSnapshot&&String(log.directionSnapshot.lifeSphereId||'')===id)log.directionSnapshot.lifeSphereId=null});S.activity.journalEntries.forEach(x=>{if(String(x.diarySphereId)===id)delete x.diarySphereId});S.activity.lifeSpheres=S.activity.lifeSpheres.filter(x=>String(x.id)!==id);if(String(S.lifeSphereId||'')===id)S.lifeSphereId=null;if(typeof archiveLifeSphereExpanded!=='undefined')archiveLifeSphereExpanded.delete(id);$('#pv').classList.remove('on');$('#pv').innerHTML='';save();render()}
  else if(a==='save-entry-form')saveEntryForm(b.dataset.kind,b.dataset.id||null)
- else if(a==='new-income-entry'){const date=archiveISO(new Date(S.y,S.m,S.sel,12)),sphereId=b.dataset.sphereId||null,existing=sphereId?incomeEntryForDateSphere(date,sphereId):null;openIncomeEntryForm(date,existing?.id||null,sphereId)}
+ else if(a==='new-income-entry')openIncomeEntryForm(archiveISO(new Date(S.y,S.m,S.sel,12)),null,b.dataset.sphereId)
  else if(a==='edit-income-entry')openIncomeEntryForm(archiveISO(new Date(S.y,S.m,S.sel,12)),b.dataset.id)
  else if(a==='save-income-entry')saveIncomeEntryForm(b.dataset.id||null,b.dataset.date)
  else if(a==='delete-income-entry')requestDeleteIncomeEntry(b.dataset.id)
